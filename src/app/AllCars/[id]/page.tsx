@@ -1,10 +1,7 @@
 import Image from "next/image"
 import {
   Star as StarIcon,
-  ChevronUp as ChevronUpIcon,
   ChevronDown as ChevronDownIcon,
-  Phone as PhoneIcon,
-  MessageSquare as MessageSquareIcon,
   Info as InfoIcon,
   ChevronLeft as ChevronLeftIcon,
 } from "lucide-react"

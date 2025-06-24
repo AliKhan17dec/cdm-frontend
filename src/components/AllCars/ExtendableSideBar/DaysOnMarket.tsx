@@ -27,10 +27,10 @@ export default function DaysOnMarket() {
     if (dragging === null || !trackRef.current) return;
 
     const rect = trackRef.current.getBoundingClientRect();
-    let clientX = e.clientX;
+    const clientX = e.clientX;
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1);
     let value = Math.round(MIN + percent * (MAX - MIN));
-    let [min, max] = range;
+    const [min, max] = range;
 
     if (dragging === 0) {
       value = clamp(value, MIN, max - 1);
@@ -83,7 +83,7 @@ export default function DaysOnMarket() {
           >
             {/* Track */}
             <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-[#7800B0] rounded-full" />
-            {/* Selected range highlight (not required by screenshot, but adds clarity) */}
+            {/* Selected range highlight (optional) */}
             {/* <div
               className="absolute top-1/2 -translate-y-1/2 h-1 bg-[#7800B0] rounded-full"
               style={{

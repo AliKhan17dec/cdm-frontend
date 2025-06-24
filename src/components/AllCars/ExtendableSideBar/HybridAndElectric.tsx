@@ -37,7 +37,7 @@ function useDualSlider(min: number, max: number, step: number, initial: [number,
     let percent = (pointerX - rect.left) / rect.width;
     percent = clamp(percent, 0, 1);
     let rawVal = Math.round((min + percent * (max - min)) / step) * step;
-    let [v0, v1] = value;
+    const [v0, v1] = value;
     if (dragging === 0) {
       rawVal = clamp(rawVal, min, v1 - step);
       setValue([rawVal, v1]);

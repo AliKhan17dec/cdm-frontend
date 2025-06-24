@@ -1,4 +1,3 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
@@ -8,7 +7,7 @@ export default function CarPricing() {
 
       {/* Heading */}
       <div className="text-center mb-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Car Pricing That's Driving The Market</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Car Pricing That&apos;s Driving The Market</h1>
         <div className="w-32 h-1 bg-[#7800B0] mx-auto mb-4"></div>
         <p className="text-gray-600 max-w-3xl mx-auto">
           Check out the vehicles significantly impacting the market because of recent price changes.

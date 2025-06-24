@@ -29,7 +29,7 @@ export default function FinanceContactSection() {
       <div className="flex justify-center items-center min-h-[300px]">
         <div className="bg-[#EFE3F5] rounded-xl p-6 md:p-8 max-w-2xl w-full">
           <h2 className="text-center text-xl font-medium text-gray-800 mb-2">
-            Didn't get your question answered?
+            Didn&apos;t get your question answered?
           </h2>
           <p className="text-center text-gray-700 mb-4">
             Reach out to our participating lenders directly.

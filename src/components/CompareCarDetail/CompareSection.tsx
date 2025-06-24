@@ -150,59 +150,59 @@ const ratingsReviewsData = [
   },
 ];
 
-const featuresData = [
-  {
-    group: "Engine",
-    rows: [
-      { label: "Engine", values: ["1.5L 158 hp I4", "2.5L 225 hp I4 Hybrid"], isHeader: true },
-      { label: "Drive Train", values: ["FWD", "FWD"] },
-      { label: "Seating Capacity", values: ["5", "5"] },
-      { label: "EV Battery Capacity", values: ["---", "101 kWh"] },
-      { label: "MPG City", values: ["29", "53"] },
-      { label: "MPG Highway", values: ["39", "50"] },
-      { label: "MPG City", values: ["29", "53"] },
-    ],
-  },
-  {
-    group: "Engine",
-    rows: [
-      { label: "Engine Name", values: ["1.5L 158 hp I4", "2.5L 225 hp I4 Hybrid"], isHeader: true },
-      { label: "Drivetrain", values: ["FWD", "FWD"] },
-    ],
-  },
-  {
-    group: "Fuel Economy",
-    rows: [
-      { label: "EV Battery Capacity", values: ["---", "101 kWh"] },
-      { label: "MPG City", values: ["29", "53"] },
-      { label: "MPG Highway", values: ["39", "50"] },
-    ],
-  },
-  {
-    group: "Interior",
-    rows: [{ label: "Seating Capacity", values: ["5", "5"] }],
-  },
-  {
-    group: "Safety",
-    rows: [
-      { label: "Front Crash Overall", values: ["4", "5"] },
-      { label: "Side Crash Overall", values: ["5", "5"] },
-    ],
-  },
-  {
-    group: "Dimensions & Capacity",
-    rows: [
-      { label: "Cargo Space", values: ["141 cu ft", "151 cu ft"] },
-      { label: "Curb Weight", values: ["3012 lbs", "3450 lbs"] },
-      { label: "Height", values: ["57.7 in", "58.9 in"] },
-      { label: "Length", values: ["186.5 in", "193.5 in"] },
-      { label: "Width", values: ["80.2 in", "72.4 in"] },
-      { label: "Wheelbase", values: ["105.7 in", "111.2 in"] },
-      { label: "Maximum Payload", values: ["893 lbs", "925 lbs"] },
-      { label: "Number of doors", values: ["4", "4"], isLastRow: true },
-    ],
-  },
-];
+// const featuresData = [
+//   {
+//     group: "Engine",
+//     rows: [
+//       { label: "Engine", values: ["1.5L 158 hp I4", "2.5L 225 hp I4 Hybrid"], isHeader: true },
+//       { label: "Drive Train", values: ["FWD", "FWD"] },
+//       { label: "Seating Capacity", values: ["5", "5"] },
+//       { label: "EV Battery Capacity", values: ["---", "101 kWh"] },
+//       { label: "MPG City", values: ["29", "53"] },
+//       { label: "MPG Highway", values: ["39", "50"] },
+//       { label: "MPG City", values: ["29", "53"] },
+//     ],
+//   },
+//   {
+//     group: "Engine",
+//     rows: [
+//       { label: "Engine Name", values: ["1.5L 158 hp I4", "2.5L 225 hp I4 Hybrid"], isHeader: true },
+//       { label: "Drivetrain", values: ["FWD", "FWD"] },
+//     ],
+//   },
+//   {
+//     group: "Fuel Economy",
+//     rows: [
+//       { label: "EV Battery Capacity", values: ["---", "101 kWh"] },
+//       { label: "MPG City", values: ["29", "53"] },
+//       { label: "MPG Highway", values: ["39", "50"] },
+//     ],
+//   },
+//   {
+//     group: "Interior",
+//     rows: [{ label: "Seating Capacity", values: ["5", "5"] }],
+//   },
+//   {
+//     group: "Safety",
+//     rows: [
+//       { label: "Front Crash Overall", values: ["4", "5"] },
+//       { label: "Side Crash Overall", values: ["5", "5"] },
+//     ],
+//   },
+//   {
+//     group: "Dimensions & Capacity",
+//     rows: [
+//       { label: "Cargo Space", values: ["141 cu ft", "151 cu ft"] },
+//       { label: "Curb Weight", values: ["3012 lbs", "3450 lbs"] },
+//       { label: "Height", values: ["57.7 in", "58.9 in"] },
+//       { label: "Length", values: ["186.5 in", "193.5 in"] },
+//       { label: "Width", values: ["80.2 in", "72.4 in"] },
+//       { label: "Wheelbase", values: ["105.7 in", "111.2 in"] },
+//       { label: "Maximum Payload", values: ["893 lbs", "925 lbs"] },
+//       { label: "Number of doors", values: ["4", "4"], isLastRow: true },
+//     ],
+//   },
+// ];
 
 export default function VehicleCompare() {
   const [vehicles, setVehicles] = useState(vehiclesData);

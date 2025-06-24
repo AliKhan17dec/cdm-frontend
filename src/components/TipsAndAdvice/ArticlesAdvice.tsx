@@ -40,7 +40,7 @@ export default function ArticlesAdvice() {
               <h3 className="font-bold text-lg mb-1 text-black">The Best Used SUVs Under $20,000 in 2025</h3>
               <p className="text-sm text-gray-600 mb-2">by Craig Fitzgerald</p>
               <p className="text-sm text-black">
-                These days you won't find a mainstream manufacturer without at least one SUV in its lineup.
+                These days you won&apos;t find a mainstream manufacturer without at least one SUV in its lineup.
               </p>
             </div>
           </div>
@@ -58,7 +58,7 @@ export default function ArticlesAdvice() {
               />
             </div>
             <div className="p-4">
-              <h3 className="font-bold text-sm mb-1 text-black">Saturn Cars: Why Did GM's Different Kind of Car Company Fail?</h3>
+              <h3 className="font-bold text-sm mb-1 text-black">Saturn Cars: Why Did GM&apos;s Different Kind of Car Company Fail?</h3>
               <p className="text-xs text-gray-600 mb-2">by Chris Terry</p>
               <p className="text-xs text-black">
                 Saturn was a revolutionary car brand with ground-breaking ideas. So, what happened and why did it
@@ -80,7 +80,7 @@ export default function ArticlesAdvice() {
               <h3 className="font-bold text-black text-sm mb-1">The Best Used SUVs of 2025</h3>
               <p className="text-xs text-gray-600 mb-2">by Cherise Threewitt</p>
               <p className="text-xs text-black">
-                Finding the right used SUV can be daunting, which is why we've gathered a comprehensive list featuring
+                Finding the right used SUV can be daunting, which is why we&apos;ve gathered a comprehensive list featuring
                 well-rounded family...
               </p>
             </div>

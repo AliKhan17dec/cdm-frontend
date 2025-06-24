@@ -1,14 +1,14 @@
 'use client';
 
 import Image from "next/image";
-import { useState } from "react";
+// import { useState } from "react";
 
 export default function ElectricCar() {
-  const [activeTab, setActiveTab] = useState<"Buy" | "Sell/Trades">("Buy");
+  // const [activeTab, setActiveTab] = useState<"Buy" | "Sell/Trades">("Buy");
 
-  const handleTabClick = (tab: "Buy" | "Sell/Trades") => {
-    setActiveTab(tab);
-  };
+  // const handleTabClick = (tab: "Buy" | "Sell/Trades") => {
+  //   setActiveTab(tab);
+  // };
 
   return (
     

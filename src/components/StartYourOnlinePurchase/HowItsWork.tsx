@@ -28,7 +28,7 @@ const HowItWork: React.FC = () => {
               Tell us about the car
             </h3>
             <p className="text-[#555] text-sm max-w-xs">
-              Enter details about the vehicle you're interested in to get its value.
+              Enter details about the vehicle you&apos;re interested in to get its value.
             </p>
           </div>
 

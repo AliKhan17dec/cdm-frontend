@@ -15,7 +15,7 @@ export default function UsedCarPriceIndex() {
         <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Used Car Price Index</h1>
         <div className="w-32 h-1 bg-[#7800B0] mx-auto mb-4"></div>
         <p className="text-gray-600 max-w-3xl mx-auto">
-          Want to track used car prices over time? Select a date range and car type to see your favorite vehicles'
+          Want to track used car prices over time? Select a date range and car type to see your favorite vehicles&apos;
           pricing ups and downs.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function UsedCarPriceIndex() {
 
           {/* Disclaimer */}
           <p className="text-sm text-gray-600 text-center max-w-xl mx-auto">
-            By clicking "Export" you agree to use the content for your own personal and non-commercial use in accordance
+            By clicking &quot;Export&quot; you agree to use the content for your own personal and non-commercial use in accordance
             with the restrictions and guidelines set forth in our{" "}
             <Link href="#" className="text-[#7800B0] hover:underline">
               Terms of Use

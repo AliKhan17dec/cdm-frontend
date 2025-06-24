@@ -14,8 +14,9 @@ export default function FinanceCalculator() {
 
   // Calculate payment whenever inputs change
   useEffect(() => {
-    // This is a simplified calculation for demo purposes
-    calculatePayment()
+    // Placeholder: You can put your real calculation here!
+    // const downPaymentValue = Number.parseFloat(downPayment) || 0
+    setEstimatedPayment(0) // Set to 0 for demo/demo purposes
 
     // Calculate slider position (0-100%)
     const minPrice = 500
@@ -23,12 +24,6 @@ export default function FinanceCalculator() {
     const position = ((vehiclePrice - minPrice) / (maxPrice - minPrice)) * 100
     setSliderPosition(position)
   }, [vehiclePrice, downPayment, creditScore, loanTerm])
-
-  const calculatePayment = () => {
-    // Simple placeholder calculation
-    const downPaymentValue = Number.parseFloat(downPayment) || 0
-    setEstimatedPayment(0) // Set to 0 for demo purposes
-  }
 
   const handleDownPaymentChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
@@ -236,7 +231,7 @@ export default function FinanceCalculator() {
             <h3 className="text-xl font-medium mb-6 text-black">Your estimated payment is</h3>
 
             <div className="text-6xl font-bold mb-4 flex items-start text-black">
-              <span className="text-5xl text-black">$</span>0
+              <span className="text-5xl text-black">$</span>{estimatedPayment}
               <div className="flex flex-col items-start ml-1 text-black">
                 <span className="text-xl text-black">/mo*</span>
               </div>

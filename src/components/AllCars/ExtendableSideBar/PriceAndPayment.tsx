@@ -34,7 +34,7 @@ export default function PriceAndPayment() {
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1)
     const rawVal = MIN + percent * (MAX - MIN)
     let newVal = Math.round(rawVal / STEP) * STEP
-    let [min, max] = range
+    const [min, max] = range
 
     if (drag === 0) {
       newVal = clamp(newVal, MIN, max - STEP)

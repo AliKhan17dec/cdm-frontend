@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDownIcon, HeartIcon } from "@heroicons/react/24/outline";
 import { MapPinIcon } from "@heroicons/react/24/solid";
-import { FaPhoneAlt } from "react-icons/fa";
 import Image from "next/image";
 
 import LocationAndDelivery from "./ExtendableSideBar/LocationAndDelivery";

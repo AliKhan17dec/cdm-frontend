@@ -105,6 +105,22 @@ const experts = [
   },
 ]
 
+// ------ TypeScript interfaces for cards ------
+interface QuestionCardProps {
+  avatar: string
+  username: string
+  title: string
+  content: string
+  badgeColor?: string
+}
+
+interface ExpertCardProps {
+  rank: string | number
+  avatar: string
+  name: string
+  reputation: string | number
+}
+
 export default function CarForum() {
   const [activeTab, setActiveTab] = useState("newest")
 
@@ -164,7 +180,7 @@ export default function CarForum() {
         <div className="md:col-span-1">
           {/* Favorite Topics */}
           <h2 className="font-bold mb-2 text-black">Favorite Topics</h2>
-          <div className="bg-[#EFE3F5] p-4 rounded-lg mb-6">   
+          <div className="bg-[#EFE3F5] p-4 rounded-lg mb-6">
             <p className="text-xs mb-4 text-black">Track new questions that interest you</p>
             <button className="bg-[#7800B0] hover:bg-purple-700 text-white rounded-full text-xs w-full mb-2 py-2">
               Choose Favorite Topic
@@ -218,8 +234,7 @@ export default function CarForum() {
   )
 }
 
-// QuestionCard with IoSettingsOutline icon replacing SVG badge
-function QuestionCard({ avatar, username, title, content, badgeColor }: any) {
+function QuestionCard({ avatar, username, title, content }: QuestionCardProps) {
   return (
     <div className="relative bg-[#EFE3F5] rounded-lg p-4 pt-12 pb-4 pl-6 pr-4">
       {/* Avatar */}
@@ -253,8 +268,7 @@ function QuestionCard({ avatar, username, title, content, badgeColor }: any) {
   )
 }
 
-// DO NOT CHANGE THIS - PER USER INSTRUCTION
-function ExpertCard({ rank, avatar, name, reputation }: any) {
+function ExpertCard({ rank, avatar, name, reputation }: ExpertCardProps) {
   return (
     <div className="flex items-center gap-2 bg-[#EFE3F5] rounded-xl px-1">
       <div className="w-6 text-center font-bold text-sm">#{rank}</div>

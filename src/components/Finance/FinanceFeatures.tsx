@@ -34,7 +34,7 @@ const defaultFeatures: Feature[] = [
 ];
 
 const FinanceFeatures: React.FC<WhyChooseProps> = ({
-  title = "Why do more online before going to the dealer?e",
+  // title = "Why do more online before going to the dealer?e",
   features = defaultFeatures,
 }) => {
   return (

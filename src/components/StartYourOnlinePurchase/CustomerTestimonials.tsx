@@ -55,7 +55,7 @@ const CustomerTestimonials = () => {
             </div>
 
             {/* Review Content */}
-            <p className="text-gray-700 italic mb-4">"This is a testimonial from a happy customer! Excellent experience, would highly recommend."</p>
+            <p className="text-gray-700 italic mb-4">&quot;This is a testimonial from a happy customer! Excellent experience, would highly recommend.&quot;</p>
             <p className="font-semibold text-gray-900">– John Doe</p>
           </div>
         </div>
