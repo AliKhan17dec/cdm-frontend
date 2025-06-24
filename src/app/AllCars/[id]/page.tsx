@@ -8,11 +8,12 @@ import {
 import Link from "next/link"
 import { carListings } from "@/app/Data/CarData"
 
-type Props = {
+type PageProps = {
   params: { id: string }
+  searchParams?: { [key: string]: string | string[] | undefined }
 }
 
-export default function CarListingPage({ params }: Props) {
+export default function CarListingPage({ params }: PageProps) {
   // Find the car by dynamic route param
   const car = carListings.find(c => c.id === Number(params.id));
   if (!car) return <div className="p-10 text-2xl">Car not found</div>;
