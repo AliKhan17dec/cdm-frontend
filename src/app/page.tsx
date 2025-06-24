@@ -12,6 +12,7 @@ import WhyChoose from "@/components/HomePage/WhyChoose";
 
 export default function Home() {
   return (
+  
     <>
     <HomeHero />
     <EstimateBudget /> 

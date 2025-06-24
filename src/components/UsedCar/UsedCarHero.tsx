@@ -16,7 +16,7 @@ const UsedCarHero = () => {
         />
 
         {/* Purple bar overlapping at bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-[120px] bg-[#7800B0] shadow-lg z-0 -mb-20 " />
+        <div className="absolute inset-x-0 bottom-0 max-md:bottom-5 h-[80px] sm:h-[100px] md:h-[120px] bg-[#7800B0] shadow-lg z-0 -mb-20 " />
       </div>
     </div>
   );

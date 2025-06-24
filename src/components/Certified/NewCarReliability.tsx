@@ -24,7 +24,7 @@ export default function NewCarReliability() {
           {/* Deal item 1 */}
           <div className="flex items-center gap-2">
             <Image
-              src="/mdi_deal (3).svg"
+              src="/mdi_deal (5).svg"
               alt="Great Deal"
               width={40}
               height={40}
@@ -37,7 +37,7 @@ export default function NewCarReliability() {
           {/* Deal item 2 */}
           <div className="flex items-center gap-2">
             <Image
-              src="/mdi_deal (3).svg"
+              src="/mdi_deal (4).svg"
               alt="Great Deal"
               width={40}
               height={40}

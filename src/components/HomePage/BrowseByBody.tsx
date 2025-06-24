@@ -43,7 +43,7 @@ export default function DiscoverByBody() {
         </div>
 
         {/* Grid container wrapped with extra padding for outer spacing */}
-        <div className="w-full px-6 md:px-12 lg:px-20">
+        <div className="w-full px-6 md:px-12 lg:px-40">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full">
             {cards.map(({ title, imgSrc }) => (
               <div

@@ -1,0 +1,41 @@
+import ElectricCar from "@/components/ElectricCar/ElectricCarHero";
+import WhyYouShould from "@/components/ElectricCar/WhyYouShould";
+import ShoppingForUsedCar from "@/components/UsedCar/ShoppingForUsedCar";
+import { cards } from "../Data/BodyTypeData";
+import CarReviewsSection from "@/components/HomePage/CarReview";
+import ShopEVsByMake from "@/components/ElectricCar/ShopEVsByMake";
+   
+
+const carMakes = [
+  ["Mini", "BMW", "Volkswagen", "Rivian", "Genesis"],
+  ["Mercedes", "Porsche", "Tesla", "Rivian", "Smart"],
+  ["Toyota", "Lucid", "Volkswagen", "Subaru", "Kia"],
+  ["Volvo", "Ford", "Audi", "Fiat", "Polestar"],
+  ["Jaguar", "GMC", "Nissan", "Chevrolet", "Hyundai"],
+];
+
+const carPrice = [
+  ["Cheap.", "Under $5,000", "Under $10,000", "Under $15,000", "Under $20,000"],
+  ["Under $25,000", "Under $30,000", "Under $40,000"],
+  ["Toyota", "Lucid", "Volkswagen", "Subaru", "Kia"],
+
+];
+
+export default function Home() {
+  return (
+    <>
+     <ElectricCar />
+     <WhyYouShould />
+     <ShoppingForUsedCar
+              cards={cards}
+              heading="Shopping for a Used Car?"
+              subheading1=""
+              subheading2="" // You can remove this to hide it
+         />
+      <CarReviewsSection />   
+      <ShopEVsByMake title="Shop EVs By Make" carMakes={carMakes} />
+      <ShopEVsByMake title="Shop EVs By Price" carMakes={carPrice} />
+
+    </>  
+  );
+}

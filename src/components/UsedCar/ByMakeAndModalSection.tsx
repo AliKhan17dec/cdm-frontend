@@ -1,7 +1,38 @@
-// components/UsedCar/ByMakeAndModalSection.tsx
 'use client';
 
+import dynamic from 'next/dynamic';
 import React from 'react';
+
+// Dynamically loaded ZipCodeInput to avoid hydration error
+const ZipCodeInput = dynamic(() => Promise.resolve(() => (
+  <div className="relative">
+    <label htmlFor="zip" className="sr-only">Zip Code</label>
+    <div className="relative rounded-full shadow-sm">
+      <input
+        autoComplete="new-password" // Prevent extensions like LastPass from injecting DOM
+        type="text"
+        name="zip"
+        id="zip"
+        className="block w-full bg-gray-100 border border-gray-300 text-gray-700 py-3 px-4 rounded-full leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
+        placeholder="Zip"
+      />
+      <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+        <svg
+          className="h-6 w-6 text-white bg-[#7800B0] border-[4px] border-[#7800B0] rounded-full cursor-pointer"
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            fillRule="evenodd"
+            d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+            clipRule="evenodd"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+)), { ssr: false });
 
 const ByMakeAndModalSection = () => {
   return (
@@ -72,33 +103,8 @@ const ByMakeAndModalSection = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-6 mb-6">
-            <div className="relative">
-              <label htmlFor="zip" className="sr-only">Zip Code</label>
-              <div className="relative rounded-full shadow-sm">
-                <input
-                  autoComplete="off"
-                  type="text"
-                  name="zip"
-                  id="zip"
-                  className="block w-full bg-gray-100 border border-gray-300 text-gray-700 py-3 px-4 rounded-full leading-tight focus:outline-none focus:bg-white focus:border-purple-500"
-                  placeholder="Zip"
-                />
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
-                  <svg
-                    className="h-6 w-6 text-white bg-[#7800B0] border-[4px] border-[#7800B0] rounded-full cursor-pointer"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
+            {/* ✅ Replaced this with dynamic component */}
+            <ZipCodeInput />
 
             <div className="relative">
               <select
@@ -132,4 +138,3 @@ const ByMakeAndModalSection = () => {
 };
 
 export default ByMakeAndModalSection;
-

@@ -50,7 +50,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 mt-20">
+    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 ">
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2">
         <div className="self-stretch text-[#282828] text-center font-['Helvetica_Now_Display'] text-xl sm:text-2xl md:text-[32px] font-bold capitalize">
           Frequently Asked Questions
