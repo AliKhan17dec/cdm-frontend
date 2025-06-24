@@ -45,5 +45,30 @@ export const carListings: CarListing[] = [
     dealerReviewCount: 17,
     dealAmountBelowMarket: "$1,552 below market"
   },
+  {
+    id: 2,
+    year: 2018,
+    make: "Honda",
+    model: "CR-V EX-L AWD",
+    price: "$17,995",
+    originalPrice: "$600/mo",
+    mileage: "27,096 mi",
+    engine: "187 hp 2.5L I4",
+    sponsored: "Sponsored by Avis Chevrolet",
+    features: "Adaptive Cruise Control • Alloy Wheels • & more",
+    location: "Inwood, NY (20 mi away)",
+    images: [
+      "/AllCars/Rectangle 37.svg",
+      "/AllCars/Rectangle 37 (1).svg",
+      "/AllCars/Rectangle 37.svg",
+      "/AllCars/Rectangle 37.svg",
+      "/AllCars/Rectangle 37.svg"
+    ],
+    isFavorited: false,
+    deal: "Great Deal",
+    dealerRating: 3,
+    dealerReviewCount: 17,
+    dealAmountBelowMarket: "$1,552 below market"
+  },
   // ... more cars
 ];

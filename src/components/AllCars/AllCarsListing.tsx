@@ -260,7 +260,7 @@ export default function CarMarketplace() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {currentCards.map((car) => (
             <Link
-              href={`/AllCars/${car.id}`}
+              href={`/AllCars`}
               key={car.id}
               className="block group"
               prefetch={false} // Optional: disables prefetch for demo/large lists
