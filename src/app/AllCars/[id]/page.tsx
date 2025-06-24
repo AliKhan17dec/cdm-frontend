@@ -1,25 +1,27 @@
-import Image from "next/image"
+import Image from "next/image";
 import {
   Star as StarIcon,
   ChevronDown as ChevronDownIcon,
   Info as InfoIcon,
   ChevronLeft as ChevronLeftIcon,
-} from "lucide-react"
-import Link from "next/link"
-import { carListings } from "@/app/Data/CarData"
+} from "lucide-react";
+import Link from "next/link";
+import { carListings } from "@/app/Data/CarData";
 
-type PageProps = {
-  params: { id: string }
-  searchParams?: { [key: string]: string | string[] | undefined }
-}
+// Use "Props" instead of "PageProps" to avoid Next.js confusion
+type Props = {
+  params: { id: string };
+  searchParams?: { [key: string]: string | string[] | undefined };
+};
 
-export default function CarListingPage({ params }: PageProps) {
-  // Find the car by dynamic route param
-  const car = carListings.find(c => c.id === Number(params.id));
+export default function CarListingPage({ params }: Props) {
+  // Make sure id is parsed as a number for matching
+  const car = carListings.find((c) => c.id === Number(params.id));
   if (!car) return <div className="p-10 text-2xl">Car not found</div>;
 
   return (
     <main className="max-w-6xl mx-auto p-4">
+      {/* Back Link */}
       <div className="mb-4">
         <Link href="/AllCars" className="text-[#7800B0] font-semibold flex items-center">
           <ChevronLeftIcon className="h-4 w-4" />
@@ -78,22 +80,15 @@ export default function CarListingPage({ params }: PageProps) {
               </div>
             </div>
           </div>
-
-          {/* Desktop Navigation Controls */}
-          {/* <div className="hidden lg:block absolute top-0 right-0 mt-2 mr-2">
-            <button className="bg-white rounded-full p-1 shadow">
-              <ChevronUpIcon className="h-5 w-5" />
-            </button>
-          </div> */}
         </div>
 
         {/* Car Details */}
         <div className="lg:w-2/5">
           <div className="mb-6">
-            <h1 className="text-2xl text-black font-bold">{car.year} {car.make} {car.model}</h1>
-            <p className="text-gray-600">
-              {car.location}
-            </p>
+            <h1 className="text-2xl text-black font-bold">
+              {car.year} {car.make} {car.model}
+            </h1>
+            <p className="text-gray-600">{car.location}</p>
 
             <div className="mt-4">
               <div className="flex items-baseline">
@@ -138,10 +133,9 @@ export default function CarListingPage({ params }: PageProps) {
               Check Availability
             </button>
 
-            <button className="w-full border border-[#7800B0]  py-3 rounded-full mt-2 font-medium text-[#7800B0]">
+            <button className="w-full border border-[#7800B0] py-3 rounded-full mt-2 font-medium text-[#7800B0]">
               See finance & trade-in options
             </button>
-
           </div>
         </div>
       </div>
@@ -149,7 +143,9 @@ export default function CarListingPage({ params }: PageProps) {
       {/* Financing Section */}
       <div className="mt-8 border-t pt-6">
         <div className="flex flex-col md:flex-row md:items-center gap-4">
-          <p className="text-gray-700">Pre-qualify for financing with no impact to your credit score.</p>
+          <p className="text-gray-700">
+            Pre-qualify for financing with no impact to your credit score.
+          </p>
           <div className="flex flex-wrap gap-4">
             <Image src="/finance/capitalone.png" alt="Capital One" width={120} height={40} />
             <Image src="/finance/chase.png" alt="Chase" width={120} height={40} />
