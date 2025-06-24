@@ -27,10 +27,10 @@ export default function GasMileage() {
     if (dragging === null || !trackRef.current) return;
 
     const rect = trackRef.current.getBoundingClientRect();
-    let clientX = e.clientX;
+    const clientX = e.clientX;
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1);
     let value = Math.round(MIN_MPG + percent * (MAX_MPG - MIN_MPG));
-    let [min, max] = range;
+    const [min, max] = range;
 
     if (dragging === 0) {
       value = clamp(value, MIN_MPG, max - 1);
