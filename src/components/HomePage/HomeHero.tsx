@@ -21,14 +21,16 @@ export default function HomeHero() {
 
       <div className="relative z-10 flex flex-col lg:flex-row h-full px-6 md:px-16 lg:px-32 pt-10 lg:pt-20 gap-10 lg:gap-0">
         {/* Left content */}
-        <div className="flex flex-col items-start gap-5 max-w-[700px] border-l-4 border-[#7800B0] pl-6">
-          <h1 className="text-[#282828] text-4xl sm:text-5xl lg:text-[56px] font-bold leading-tight capitalize font-['Helvetica Now']">
+        <div className="flex flex-col items-start gap-5 max-w-[700px]   ">
+          <div className="border-[#7800B0] border-l-4 pl-6">
+            <h1 className="text-[#282828] text-4xl sm:text-5xl lg:text-[56px] font-bold leading-tight capitalize font-['Helvetica Now']">
             Car Selling Your Way
           </h1>
           <p className="text-[#626262] text-base sm:text-lg lg:text-[20px] font-normal leading-tight font-['Helvetica Now']">
             Our car valuation tool is powered by data from over 4 million listings, helping you find the best
             price when selling, trading or buying a car.
           </p>
+          </div>
         </div>
 
         {/* Car image */}

@@ -24,7 +24,7 @@ export default function GetInstantOffer() {
       {/* Car image overlapping left side */}
       <div className="absolute right-0 top-[380px] sm:top-[350px] md:top-[250px] lg:w-[600px] w-[320px] h-auto pointer-events-none select-none">
         <Image
-          src="/png-transparent-car-mercedes-car-love-compact-car-vehicle 1.svg"
+          src="/carmainimages/png-transparent-car-mercedes-car-love-compact-car-vehicle 1.png"
           alt="Car Image"
           width={600}
           height={600}

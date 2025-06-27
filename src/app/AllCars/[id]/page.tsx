@@ -1,170 +1,204 @@
+"use client";
+
 import Image from "next/image";
-import {
-  Star as StarIcon,
-  ChevronDown as ChevronDownIcon,
-  Info as InfoIcon,
-  ChevronLeft as ChevronLeftIcon,
-} from "lucide-react";
 import Link from "next/link";
+import { useState, useEffect } from "react";
+import { useParams, notFound } from "next/navigation";
+import { Star as StarIcon, ChevronLeft, ChevronUp, ChevronDown } from "lucide-react";
+import { MdOutlineCall } from "react-icons/md";
+import { BsChatLeftText } from "react-icons/bs";
+
 import { carListings } from "@/app/Data/CarData";
+import CarFeaturesSection from "@/components/AllCars/CarCardDetail/Features";
+import NotifyMe from "@/components/AllCars/CarCardDetail/NotifyMe";
 
-// Next.js 15+ expects params as a Promise!
-type PageProps = {
-  params: Promise<{ id: string }>;
-};
+export default function CarDetails() {
+  const params = useParams();
+  const id = Number(params?.id);
+  const car = carListings.find((c) => c.id === id);
 
-export default async function Page({ params }: PageProps) {
-  // Await the params to get the route param(s)
-  const { id } = await params;
+  const [activeImage, setActiveImage] = useState(0);
+  const [thumbnailPage, setThumbnailPage] = useState(0);
+  const [thumbnailsPerPage, setThumbnailsPerPage] = useState(5);
 
-  // Use id as before
-  const car = carListings.find((c) => c.id === Number(id));
-  if (!car)
-    return <div className="p-10 text-2xl">Car not found</div>;
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth;
+      setThumbnailsPerPage(width < 640 ? 4 : 5);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  if (!car) return notFound();
+
+  const startIndex = thumbnailPage * thumbnailsPerPage;
+  const visibleThumbnails = car.images.slice(startIndex, startIndex + thumbnailsPerPage);
 
   return (
-    <main className="max-w-6xl mx-auto p-4">
-      {/* Back Link */}
-      <div className="mb-4">
-        <Link href="/AllCars" className="text-[#7800B0] font-semibold flex items-center">
-          <ChevronLeftIcon className="h-4 w-4" />
-          <span>All Results</span>
+    <div>
+      <main className="min-h-screen bg-white flex flex-col items-center justify-start py-6 px-2  overflow-x-hidden max-md:px-2 max-lg:px-10 ">
+      <div className="w-full max-w-[1300px]  mb-2">
+        <Link href="/AllCars" className="flex items-center text-[14px] text-[#7800B0] font-bold hover:underline">
+          <ChevronLeft className="w-6 h-6 mr-1" />
+          All Results
         </Link>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-6">
-        {/* Image Gallery */}
-        <div className="relative lg:w-3/5">
-          <div className="flex">
-            {/* Thumbnails (desktop only) */}
-            <div className="hidden lg:flex flex-col gap-2 mr-2">
-              {(car.images ?? []).slice(1).map((image, index) => (
-                <div key={image + index} className="w-24 h-24 border border-gray-200 rounded overflow-hidden">
-                  <Image
-                    src={image || "/placeholder.svg"}
-                    alt={`${car.year} ${car.make} ${car.model} view ${index + 1}`}
-                    width={96}
-                    height={96}
-                    className="object-cover w-full h-full"
-                  />
-                </div>
-              ))}
-              <button
-                className="flex items-center justify-center w-24 h-8 bg-white border border-gray-200 rounded"
-                aria-label="Show more images"
-              >
-                <ChevronDownIcon className="h-4 w-4" />
-              </button>
+      <div className="w-full max-w-[1300px] flex flex-col lg:flex-row gap-6 md:gap-8 items-start justify-between">
+        {/* Thumbnails + Main Image wrapper */}
+        <div className="flex flex-col-reverse md:flex-row items-center gap-4 md:gap-6 w-full md:w-auto">
+          {/* Thumbnail Column */}
+          <div className="flex sm:flex-row md:flex-col items-center justify-center gap-2">
+            <button
+              className="p-1 w-8 h-8 flex items-center justify-center"
+              disabled={thumbnailPage === 0}
+              onClick={() => setThumbnailPage((prev) => Math.max(prev - 1, 0))}
+            >
+              <ChevronUp className="w-8 h-8 text-[#7800B0]" />
+            </button>
+
+            <div className="flex sm:flex-row md:flex-col gap-2 overflow-x-auto">
+              {visibleThumbnails.map((img, i) => {
+                const actualIndex = startIndex + i;
+                return (
+                  <button
+                    key={img + actualIndex}
+                    className={`rounded overflow-hidden border-2 w-[60px] h-[44px] sm:w-[64px] sm:h-[48px] md:w-[96px] md:h-[64px] flex items-center justify-center ${
+                      actualIndex === activeImage ? "border-[#7800B0]" : "border-gray-200"
+                    }`}
+                    onClick={() => setActiveImage(actualIndex)}
+                    style={{ background: "#f5f5f5" }}
+                  >
+                    <Image
+                      src={img}
+                      alt={`car ${actualIndex + 1}`}
+                      width={96}
+                      height={72}
+                      className="object-cover w-full h-full"
+                    />
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Main Image */}
-            <div className="flex-1 relative">
-              <div className="relative h-[300px] lg:h-[400px] w-full">
-                <Image
-                  src={car.images?.[0] || "/placeholder.svg"}
-                  alt={`${car.year} ${car.make} ${car.model}`}
-                  fill
-                  className="object-cover rounded-lg"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  priority
-                />
-              </div>
-
-              {/* Mobile Navigation Controls */}
-              <div className="lg:hidden absolute top-1/2 left-0 right-0 flex justify-between px-2 transform -translate-y-1/2">
-                <button className="bg-white rounded-full p-1 shadow" aria-label="Previous image">
-                  <ChevronLeftIcon className="h-5 w-5" />
-                </button>
-                <button className="bg-white rounded-full p-1 shadow" aria-label="Next image">
-                  <ChevronLeftIcon className="h-5 w-5 transform rotate-180" />
-                </button>
-              </div>
-
-              {/* Mobile Thumbnails Indicator */}
-              <div className="lg:hidden absolute bottom-4 left-0 right-0 flex justify-center gap-1">
-                {(car.images ?? []).map((_, index) => (
-                  <div
-                    key={index}
-                    className={`h-2 w-2 rounded-full ${index === 0 ? "bg-white" : "bg-white/50"}`}
-                  />
-                ))}
-              </div>
-            </div>
+            <button
+              className="p-1 w-8 h-8 flex items-center justify-center"
+              disabled={(thumbnailPage + 1) * thumbnailsPerPage >= car.images.length}
+              onClick={() => setThumbnailPage((prev) => prev + 1)}
+            >
+              <ChevronDown className="w-8 h-8 text-[#7800B0]" />
+            </button>
           </div>
+
+          {/* Main Image */}
+          <div className="rounded-xl overflow-hidden w-full h-[300px] sm:h-[400px] md:w-[580px] md:h-[435px] relative">
+  <Image
+    src={car.images[activeImage]}
+    alt="Main car"
+    fill
+    className="object-contain p-2" // adds padding and prevents cut
+    sizes="(max-width: 768px) 100vw, 580px"
+    priority
+  />
+</div>
         </div>
 
-        {/* Car Details */}
-        <div className="lg:w-2/5">
-          <div className="mb-6">
-            <h1 className="text-2xl text-black font-bold">
+        {/* Car Info */}
+        <div className="flex-1 min-w-[340px] w-full">
+          <div className="mb-4 max-sm:mt-3 max-md:mt-5">
+            <div className="text-[24px] sm:text-[28px] md:text-[34px] font-semibold text-black mb-1">
               {car.year} {car.make} {car.model}
-            </h1>
-            <p className="text-gray-600">{car.location}</p>
-
-            <div className="mt-4">
-              <div className="flex items-baseline">
-                <span className="text-2xl font-bold text-[#7800B0]">{car.price}</span>
-                <div className="ml-auto flex items-center">
-                  <span className="inline-flex items-center bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-medium">
-                    <span className="bg-green-500 rounded-full h-2 w-2 mr-1"></span>
-                    {car.deal}
-                  </span>
-                  <InfoIcon className="h-4 w-4 ml-1 text-gray-400" />
-                </div>
-              </div>
-              {car.dealAmountBelowMarket && (
-                <p className="text-sm text-gray-600">{car.dealAmountBelowMarket}</p>
-              )}
             </div>
+            <div className="text-[14px] sm:text-[15px] text-black mb-4">{car.location}</div>
 
-            <div className="mt-4">
-              <div className="flex items-center">
-                <p className="text-sm text-black">
-                  Dealer Rating ({car.dealerReviewCount ?? 0} reviews)
-                </p>
+            <div className="flex flex-row items-start justify-between gap-6 lg:gap-32">
+              <div className="flex flex-col">
+                <span className="text-[#7800B0] text-[24px] sm:text-[28px] font-bold">{car.price}</span>
+                {car.dealerRating !== undefined && (
+                  <>
+                    <div className="flex items-center gap-1 mt-2">
+                      <span className="text-[14px] font-bold text-black/90">Dealer Rating</span>
+                      <span className="text-[#7800B0] text-xs underline cursor-pointer">
+                        ({car.dealerReviewCount || 0} reviews)
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-[2px] mt-1">
+                      {[...Array(5)].map((_, i) => (
+                        <StarIcon
+                          key={i}
+                          className="w-[18px] h-[18px]"
+                          fill={i < (car.dealerRating || 0) ? "#ffc700" : "none"}
+                          stroke="#ffc700"
+                        />
+                      ))}
+                      <span className="ml-2 text-black font-medium text-[15px]">
+                        {car.dealerRating?.toFixed(1)}
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
-              <div className="flex items-center mt-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <StarIcon
-                    key={star}
-                    className={`h-5 w-5 ${star <= (car.dealerRating ?? 0) ? "text-yellow-400" : "text-gray-300"}`}
-                    fill={star <= (car.dealerRating ?? 0) ? "currentColor" : "none"}
-                  />
-                ))}
-                <span className="ml-2">{typeof car.dealerRating === "number" ? car.dealerRating.toFixed(1) : "N/A"}</span>
+
+              <div className="flex flex-col items-start justify-center mt-2 sm:mt-0">
+                {car.deal && (
+                  <div className="flex items-center gap-1 mb-2">
+                    <Image
+                      src={`/icons/${car.deal}.svg`}
+                      alt={car.deal}
+                      width={18}
+                      height={18}
+                      className="object-contain"
+                    />
+                    <span className="text-sm font-semibold text-black">{car.deal}</span>
+                  </div>
+                )}
+                {car.dealAmountBelowMarket && (
+                  <span className="text-black text-xs font-semibold">{car.dealAmountBelowMarket}</span>
+                )}
               </div>
             </div>
           </div>
 
-          {/* Request Information */}
-          <div className="bg-[#EFE3F5] p-4 rounded-xl">
-            <h2 className="text-center text-lg font-bold mb-4 text-black">Request Information</h2>
-
-            <button className="w-full bg-[#7800B0] text-white py-3 rounded-full font-medium">
+          <div className="mt-6 bg-[#EFE3F5] rounded-2xl p-6 shadow-md max-lg:mt-10">
+            <div className="font-bold text-center text-[20px] mb-3 text-black">Request Information</div>
+            <button className="w-full bg-[#7800B0] hover:bg-transparent hover:text-[#7800B0] border-2 border-[#7800B0] transition text-white py-3 rounded-full font-semibold text-[16px] mb-3">
               Check Availability
             </button>
-
-            <button className="w-full border border-[#7800B0] py-3 rounded-full mt-2 font-medium text-[#7800B0]">
+            <button className="w-full border-2 border-[#7800B0] text-[#7800B0] hover:bg-[#7800B0] hover:text-white transition py-3 rounded-full font-semibold text-[16px] mb-3">
               See finance & trade-in options
             </button>
+            <div className="flex flex-row items-center justify-center gap-3 mt-2 text-[15px] text-black text-center">
+              <a href="tel:+15168714408" className="flex items-center gap-2">
+                <MdOutlineCall className="text-black w-5 h-5" />
+                Call (516) 871-4408
+              </a>
+              <span className="text-gray-400">|</span>
+              <button className="flex items-center gap-2 underline text-black">
+                <BsChatLeftText className="text-black w-4 h-4" />
+                Chat
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Financing Section */}
-      <div className="mt-8 border-t pt-6">
-        <div className="flex flex-col md:flex-row md:items-center gap-4">
-          <p className="text-gray-700">
-            Pre-qualify for financing with no impact to your credit score.
-          </p>
-          {/* <div className="flex flex-wrap gap-4">
-            <Image src="/finance/capitalone.png" alt="Capital One" width={120} height={40} />
-            <Image src="/finance/chase.png" alt="Chase" width={120} height={40} />
-            <Image src="/finance/global-lending.png" alt="Global Lending" width={120} height={40} />
-            <Image src="/finance/westlake.png" alt="Westlake Financial" width={120} height={40} />
-          </div> */}
+      <div className="max-w-[1200px] w-full flex flex-col md:flex-row md:items-center md:justify-between gap-3 mt-10 border-t pt-6">
+        <div className="text-black font-semibold text-[15px]">
+          Pre-qualify for financing with no impact to your credit score.
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <Image src="/AllCars/financingcompanies/Capital_One-Logo.wine 1.png" alt="Capital One" width={150} height={36} />
+          <Image src="/AllCars/financingcompanies/Chase_Bank-Logo.wine 1.png" alt="Chase" width={150} height={36} />
+          <Image src="/AllCars/financingcompanies/attachment_14385044 1.png" alt="Global Lending" width={150} height={36} />
+          <Image src="/AllCars/financingcompanies/Westlake_Logo_Standard 1.png" alt="Westlake Financial" width={150} height={36} />
         </div>
       </div>
+      
     </main>
+    <CarFeaturesSection />
+    <NotifyMe />
+    </div>
   );
 }

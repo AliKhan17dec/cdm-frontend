@@ -15,6 +15,7 @@ export default function Certified() {
     <>
       <AllCarsListing />
       <ReviewsSection />
+      <br />
       <ShopByPrice title2="Shop By City" carMakes={carMakes20} />
       <ShopByPrice title2="SUVs / Crossovers by Make" carMakes={carMakes20} />
       <ShopByPrice title2="Popular SUVs / Crossovers" carMakes={carMakes20} />
