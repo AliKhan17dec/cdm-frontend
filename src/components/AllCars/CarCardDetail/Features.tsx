@@ -2,8 +2,9 @@ import Image from "next/image";
 import { VscLinkExternal } from "react-icons/vsc";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoMdCall } from "react-icons/io";
+import type { CarListing } from "@/app/Data/CarData"; // Fix the path as needed
 
-export default function CarDetailsSection() {
+export default function CarDetailsSection({ car }: { car: CarListing }) {
   return (
     <div className=" md:mx-10 lg:mx-24 p-6 grid grid-cols-1 md:grid-cols-5  text-sm text-gray-800">
       {/* Left Section */}
@@ -22,24 +23,22 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Mileage</div>
-                <div>87,231</div>
+                <div>{car.mileage}</div>
               </span>
             </div>
-
             {/* Drivetrain */}
             <div className="flex items-center gap-2">
               <Image
                 src="/AllCars/icons/icon-drivetrain_f0804c486a5d4f46774c035ebc48bfe4e09be5d96eaca300ba5dd49c45695531 1.png"
                 alt="Drivetrain"
-                width={40}
-                height={40}
+                width={50}
+                height={50}
               />
               <span>
                 <div>Drivetrain</div>
-                <div>All-Wheel Drive</div>
+                <div>{car.drivetrain}</div>
               </span>
             </div>
-
             {/* Exterior Color */}
             <div className="flex items-center gap-2">
               <Image
@@ -50,10 +49,9 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Exterior color</div>
-                <div>Basque Red Pearl II</div>
+                <div>{car.exteriorColor}</div>
               </span>
             </div>
-
             {/* Interior Color */}
             <div className="flex items-center gap-2">
               <Image
@@ -64,10 +62,9 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Interior color</div>
-                <div>White (Ivory)</div>
+                <div>{car.interiorColor}</div>
               </span>
             </div>
-
             {/* MPG */}
             <div className="flex items-center gap-2">
               <Image
@@ -78,10 +75,9 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>MPG</div>
-                <div>30 MPG</div>
+                <div>{car.mpg}</div>
               </span>
             </div>
-
             {/* Engine */}
             <div className="flex items-center gap-2">
               <Image
@@ -92,10 +88,9 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Engine</div>
-                <div>190 hp 1.5L I4</div>
+                <div>{car.engine}</div>
               </span>
             </div>
-
             {/* Fuel Type */}
             <div className="flex items-center gap-2">
               <Image
@@ -106,10 +101,9 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Fuel type</div>
-                <div>Gasoline</div>
+                <div>{car.fuelType}</div>
               </span>
             </div>
-
             {/* Transmission */}
             <div className="flex items-center gap-2">
               <Image
@@ -120,7 +114,7 @@ export default function CarDetailsSection() {
               />
               <span>
                 <div>Transmission</div>
-                <div>Automatic</div>
+                <div>{car.transmission}</div>
               </span>
             </div>
           </div>
@@ -131,39 +125,37 @@ export default function CarDetailsSection() {
           <h2 className="font-semibold text-2xl mb-6">Overview</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0]">Make:</span> Honda
+              <span className="text-[#7800B0]">Make:</span> {car.make}
             </span>
             <span>
-              <span className="text-[#7800B0]">Interior color:</span> White
-              (Ivory)
+              <span className="text-[#7800B0]">Interior color:</span> {car.interiorColor}
             </span>
             <span>
-              <span className="text-[#7800B0]">Model:</span> CR-V
+              <span className="text-[#7800B0]">Model:</span> {car.model}
             </span>
             <span>
-              <span className="text-[#7800B0]">Mileage:</span> 87,231 mi
+              <span className="text-[#7800B0]">Mileage:</span> {car.mileage}
             </span>
             <span>
-              <span className="text-[#7800B0]">Year:</span> 2018
+              <span className="text-[#7800B0]">Year:</span> {car.year}
             </span>
             <span>
-              <span className="text-[#7800B0]">Condition:</span> Used
+              <span className="text-[#7800B0]">Condition:</span> {car.overview.condition}
             </span>
             <span>
-              <span className="text-[#7800B0]">Trim:</span> EX-L AWD
+              <span className="text-[#7800B0]">Trim:</span> {car.overview.trim}
             </span>
             <span>
-              <span className="text-[#7800B0]">VIN:</span> 2HKRW2H86JH609075
+              <span className="text-[#7800B0]">VIN:</span> {car.overview.vin}
             </span>
             <span>
-              <span className="text-[#7800B0]">Body type:</span> SUV / Crossover
+              <span className="text-[#7800B0]">Body type:</span> {car.overview.bodyType}
             </span>
             <span>
-              <span className="text-[#7800B0]">Stock number:</span> 609075
+              <span className="text-[#7800B0]">Stock number:</span> {car.overview.stockNumber}
             </span>
             <span>
-              <span className="text-[#7800B0]">Exterior color:</span> Basque Red
-              Pearl II
+              <span className="text-[#7800B0]">Exterior color:</span> {car.exteriorColor}
             </span>
           </div>
         </div>
@@ -173,21 +165,19 @@ export default function CarDetailsSection() {
           <h2 className="font-semibold text-2xl mb-6">Fuel Economy</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0]">Fuel tank size:</span> 14 gal
+              <span className="text-[#7800B0]">Fuel tank size:</span> {car.fuelEconomy.tankSize}
             </span>
             <span>
-              <span className="text-[#7800B0]">Highway gas mileage:</span> 33
-              MPG
+              <span className="text-[#7800B0]">Highway gas mileage:</span> {car.fuelEconomy.highway}
             </span>
             <span>
-              <span className="text-[#7800B0]">Combined gas mileage:</span> 29
-              MPG
+              <span className="text-[#7800B0]">Combined gas mileage:</span> {car.fuelEconomy.combined}
             </span>
             <span>
-              <span className="text-[#7800B0]">Fuel type:</span> Gasoline
+              <span className="text-[#7800B0]">Fuel type:</span> {car.fuelType}
             </span>
             <span>
-              <span className="text-[#7800B0]">City gas mileage:</span> 27 MPG
+              <span className="text-[#7800B0]">City gas mileage:</span> {car.fuelEconomy.city}
             </span>
           </div>
         </div>
@@ -197,24 +187,23 @@ export default function CarDetailsSection() {
           <h2 className="font-semibold text-2xl mb-6">Performance</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0]">Transmission:</span> Automatic
+              <span className="text-[#7800B0]">Transmission:</span> {car.transmission}
             </span>
             <span>
-              <span className="text-[#7800B0]">Engine:</span> 190 hp 1.5L I4
+              <span className="text-[#7800B0]">Engine:</span> {car.engine}
             </span>
             <span>
-              <span className="text-[#7800B0]">Drivetrain:</span> All-Wheel
-              Drive
+              <span className="text-[#7800B0]">Drivetrain:</span> {car.drivetrain}
             </span>
             <span>
-              <span className="text-[#7800B0]">Horsepower:</span> 190 hp
+              <span className="text-[#7800B0]">Horsepower:</span> {car.horsepower}
             </span>
           </div>
         </div>
 
         {/* Safety */}
         <div>
-          <h2 className="font-semibold text-2xl mb-6">Performance</h2>
+          <h2 className="font-semibold text-2xl mb-6">Safety</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-[#7800B0] text-[20px] font-semibold">
             <span>
               <span className="text-black text-[15px]">
@@ -240,39 +229,31 @@ export default function CarDetailsSection() {
               </span>
               ★★★★★
             </span>
-            <span className="text-black text-[15px]">ABS Brakes</span>
-            <span className="text-black text-[15px]">Curtain Airbags</span>
-            <span className="text-black text-[15px]">
-              Adaptive Cruise Control
-            </span>
-            <span className="text-black text-[15px]">Driver Airbag</span>
-            <span className="text-black text-[15px]">Backup Camera</span>
-            <span className="text-black text-[15px]">Front Side Airbags</span>
-            <span className="text-black text-[15px]">
-              Blind Spot Monitoring
-            </span>
-            <span className="text-black text-[15px]">Passenger Airbag</span>
+            {/* Dynamic Safety Items */}
+            {car.safety.map((item, idx) => (
+              <span key={idx} className="text-black text-[15px]">{item}</span>
+            ))}
           </div>
         </div>
 
         {/* Measurement */}
         <div>
-          <h2 className="font-semibold text-2xl mb-6">Performance</h2>
+          <h2 className="font-semibold text-2xl mb-6">Measurements</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0] text-[15px]">Doors:</span>4 doors
+              <span className="text-[#7800B0] text-[15px]">Doors:</span>{car.measurements.doors}
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Back legroom:</span>
-              40 in
+              {car.measurements.backLegroom}
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Front legroom:</span>
-              41 in
+              {car.measurements.frontLegroom}
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Cargo volume:</span>
-              39 cu ft
+              {car.measurements.cargoVolume}
             </span>
           </div>
         </div>
@@ -281,17 +262,13 @@ export default function CarDetailsSection() {
         <div>
           <h2 className="font-semibold text-2xl mb-6">Options</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-[#7800B0] text-[20px] font-semibold">
-            <span className="text-black text-[15px]">Alloy Wheels</span>
-            <span className="text-black text-[15px]">Navigation System</span>
-            <span className="text-black text-[15px]">Bluetooth</span>
-            <span className="text-black text-[15px]">Remote Start</span>
-            <span className="text-black text-[15px]">Heated Seats</span>
-            <span className="text-black text-[15px]">Sunroof/Moonroof</span>
-            <span className="text-black text-[15px]">Leather Seats</span>
+            {car.options.map((item, idx) => (
+              <span key={idx} className="text-black text-[15px]">{item}</span>
+            ))}
           </div>
         </div>
 
-        {/* How It Works */}
+          {/* How It Works */}
 
         <div className="mt-12 space-y-8">
           <h2 className="font-semibold text-2xl">
@@ -616,7 +593,7 @@ export default function CarDetailsSection() {
           </p>
         </div>
 
-        {/* Dealer Info Section */}
+          {/* Dealer Info Section */}
         <div className="mt-16 text-sm text-black">
           <h2 className="font-semibold text-2xl mb-6">Dealer</h2>
 
@@ -724,8 +701,10 @@ export default function CarDetailsSection() {
             </div>
           </div>
         </div>
-      </div>
 
+     </div>
+
+      
       {/* Right Section - Placeholder Image */}
       <div className="col-span-5 md:col-span-2 flex justify-center max-md:mt-10 ">
         <div className="bg-gray-100 w-full h-[600px] flex justify-center items-center rounded-xl">

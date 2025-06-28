@@ -1,4 +1,4 @@
-interface CarListing {
+export interface CarListing {
   id: number;
   year: number;
   make: string;
@@ -7,17 +7,48 @@ interface CarListing {
   originalPrice: string;
   mileage: string;
   engine: string;
-  sponsored: string;
-  features: string;
+  horsepower: string;
+  drivetrain: string;
+  transmission: string;
+  fuelType: string;
+  mpg: string;
+  exteriorColor: string;
+  interiorColor: string;
+
+  overview: {
+    trim: string;
+    condition: string;
+    vin: string;
+    stockNumber: string;
+    bodyType: string;
+  };
+
+  fuelEconomy: {
+    tankSize: string;
+    city: string;
+    highway: string;
+    combined: string;
+  };
+
+  measurements: {
+    doors: string;
+    frontLegroom: string;
+    backLegroom: string;
+    cargoVolume: string;
+  };
+
+  safety: string[];      // e.g. ["ABS Brakes", "Blind Spot Monitoring", ...]
+  options: string[];     // e.g. ["Bluetooth", "Navigation System", ...]
   location: string;
-  images: string[];      // <-- array for gallery
+  images: string[];
   isFavorited: boolean;
   deal: string;
-  dealerRating?: number; // e.g. 3.0
-  dealerReviewCount?: number; // e.g. 17
-  dealAmountBelowMarket?: string; // e.g. "$1,552 below market"
+  dealerRating?: number;
+  dealerReviewCount?: number;
+  dealAmountBelowMarket?: string;
+  sponsored: string;
+  features: string;
 }
-
 
 export const carListings: CarListing[] = [
   {
@@ -27,200 +58,126 @@ export const carListings: CarListing[] = [
     model: "CR-V EX-L AWD",
     price: "$17,995",
     originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
+    mileage: "27,098 mi",
+    engine: "190 hp 1.5L I4",
+    horsepower: "190 hp",
+    drivetrain: "All-Wheel Drive",
+    transmission: "Automatic",
+    fuelType: "Gasoline",
+    mpg: "30 MPG",
+    exteriorColor: "Basque Red Pearl II",
+    interiorColor: "White (Ivory)",
+    overview: {
+      trim: "EX-L AWD",
+      condition: "Used",
+      vin: "2HKRW2H86JH609075",
+      stockNumber: "609075",
+      bodyType: "SUV / Crossover",
+    },
+    fuelEconomy: {
+      tankSize: "14 gal",
+      city: "27 MPG",
+      highway: "33 MPG",
+      combined: "29 MPG",
+    },
+    measurements: {
+      doors: "4 doors",
+      frontLegroom: "41 in",
+      backLegroom: "40 in",
+      cargoVolume: "39 cu ft",
+    },
+    safety: [
+      "ABS Brakes",
+      "Curtain Airbags",
+      "Adaptive Cruise Control",
+      "Driver Airbag",
+      "Backup Camera",
+      "Front Side Airbags",
+      "Blind Spot Monitoring",
+      "Passenger Airbag"
     ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 2,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
+    options: [
+      "Alloy Wheels",
+      "Navigation System",
+      "Bluetooth",
+      "Remote Start",
+      "Heated Seats",
+      "Sunroof/Moonroof",
+      "Leather Seats"
     ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 3,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
     location: "Inwood, NY (20 mi away)",
     images: [
       "/AllCars/image (2).png",
       "/AllCars/Rectangle 37 (1).svg",
       "/AllCars/Rectangle 37.svg",
       "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Fair Deal",
-    dealerRating: 1,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 4,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
       "/AllCars/Rectangle 37.svg"
     ],
     isFavorited: false,
-    deal: "High Priced",
+    deal: "Great Deal",
     dealerRating: 3,
     dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
+    dealAmountBelowMarket: "$1,552 below market",
+    sponsored: "Sponsored by Avis Chevrolet",
+    features: "Adaptive Cruise Control • Alloy Wheels • & more"
   },
   {
-    id: 5,
-    year: 2018,
-    make: "Honda",
+    id: 2,
+    year: 2020,
+    make: "Suzuki",
     model: "CR-V EX-L AWD",
-    price: "$17,995",
+    price: "$17,999",
     originalPrice: "$600/mo",
     mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
+    engine: "190 hp 1.5L I4",
+    horsepower: "190 hp",
+    drivetrain: "All-Wheel Drive",
+    transmission: "Automatic",
+    fuelType: "Gasoline",
+    mpg: "30 MPG",
+    exteriorColor: "Basque Red Pearl II",
+    interiorColor: "White (Ivory)",
+    overview: {
+      trim: "EX-L AWD",
+      condition: "Used",
+      vin: "2HKRW2H86JH609075",
+      stockNumber: "609075",
+      bodyType: "SUV / Crossover",
+    },
+    fuelEconomy: {
+      tankSize: "14 gal",
+      city: "27 MPG",
+      highway: "33 MPG",
+      combined: "29 MPG",
+    },
+    measurements: {
+      doors: "2 doors",
+      frontLegroom: "41 in",
+      backLegroom: "40 in",
+      cargoVolume: "39 cu ft",
+    },
+    safety: [
+      "ABS Brakes",
+      "Curtain Airbags",
+      "Adaptive Cruise Control",
+      "Driver Airbag",
+      "Backup Camera",
+      "Front Side Airbags",
+      "Blind Spot Monitoring",
+      "Passenger Airbag"
     ],
-    isFavorited: false,
-    deal: "Overpriced",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 6,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
+    options: [
+      "Alloy Wheels",
+      "Navigation System",
+      "Bluetooth",
+      "Remote Start",
+      "Heated Seats",
+      "Sunroof/Moonroof",
+      "Leather Seats"
     ],
-    isFavorited: false,
-    deal: "Uncertain",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 7,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
     location: "Inwood, NY (20 mi away)",
     images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "No Rating",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 8,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
+      "/AllCars/image (2).png",
       "/AllCars/Rectangle 37 (1).svg",
       "/AllCars/Rectangle 37.svg",
       "/AllCars/Rectangle 37.svg",
@@ -230,443 +187,8 @@ export const carListings: CarListing[] = [
     deal: "Great Deal",
     dealerRating: 3,
     dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 9,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
+    dealAmountBelowMarket: "$1,552 below market",
     sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
+    features: "Adaptive Cruise Control • Alloy Wheels • & more"
   },
-  {
-    id: 10,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 11,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 12,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 13,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 14,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 15,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 4,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 16,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 17,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 18,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 19,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 20,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 21,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 22,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
-    ],
-    isFavorited: false,
-    deal: "Great Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  {
-    id: 24,
-    year: 2018,
-    make: "Honda",
-    model: "CR-V EX-L AWD",
-    price: "$17,995",
-    originalPrice: "$600/mo",
-    mileage: "27,096 mi",
-    engine: "187 hp 2.5L I4",
-    sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more",
-    location: "Inwood, NY (20 mi away)",
-    images: [
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37 (1).svg",
-      "/AllCars/Rectangle 37 (1).svg",
-    ],
-    isFavorited: false,
-    deal: "Good Deal",
-    dealerRating: 3,
-    dealerReviewCount: 17,
-    dealAmountBelowMarket: "$1,552 below market"
-  },
-  // ... more cars
 ];

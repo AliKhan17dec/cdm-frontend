@@ -9,8 +9,9 @@ import { MdOutlineCall } from "react-icons/md";
 import { BsChatLeftText } from "react-icons/bs";
 
 import { carListings } from "@/app/Data/CarData";
-import CarFeaturesSection from "@/components/AllCars/CarCardDetail/Features";
+
 import NotifyMe from "@/components/AllCars/CarCardDetail/NotifyMe";
+import CarDetailsSection from "@/components/AllCars/CarCardDetail/Features";
 
 export default function CarDetails() {
   const params = useParams();
@@ -197,7 +198,7 @@ export default function CarDetails() {
       </div>
       
     </main>
-    <CarFeaturesSection />
+    <CarDetailsSection car={carListings[0]} />
     <NotifyMe />
     </div>
   );
