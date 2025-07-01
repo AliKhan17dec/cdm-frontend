@@ -1,4 +1,4 @@
-import AllCarsListing from "@/components/AllCars/AllCarsListing";
+import CarDetailArchive from "@/components/CarDetailsArchive/ExtendableSideBar/CarLisiting";
 import NewCarHero from "@/components/NewCar/NewCarHero";
 
 export default function CarDealArchive() {
@@ -11,7 +11,7 @@ export default function CarDealArchive() {
       />
       <br />
       <br />
-      <AllCarsListing />
+      <CarDetailArchive />
     </>
   );
 }

@@ -1,5 +1,6 @@
 export interface CarListing {
   id: number;
+  title: string;
   year: number;
   make: string;
   model: string;
@@ -53,6 +54,7 @@ export interface CarListing {
 export const carListings: CarListing[] = [
   {
     id: 1,
+    title: "2025 Volkswagen Jetta Reviews, Pricing & Specs",
     year: 2018,
     make: "Honda",
     model: "CR-V EX-L AWD",
@@ -123,6 +125,7 @@ export const carListings: CarListing[] = [
   },
   {
     id: 2,
+    title: "2025 Volkswagen Jetta Reviews, Pricing & Specs",
     year: 2020,
     make: "Suzuki",
     model: "CR-V EX-L AWD",

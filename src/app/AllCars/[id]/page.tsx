@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useParams, notFound } from "next/navigation";
-import { Star as StarIcon, ChevronLeft, ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronLeft, ChevronUp, ChevronDown } from "lucide-react";
 import { MdOutlineCall } from "react-icons/md";
 import { BsChatLeftText } from "react-icons/bs";
+import { IoStar as StarIcon } from "react-icons/io5";
+import { AiOutlineExclamationCircle } from "react-icons/ai";
 
 import { carListings } from "@/app/Data/CarData";
 
@@ -66,7 +68,7 @@ export default function CarDetails() {
                 return (
                   <button
                     key={img + actualIndex}
-                    className={`rounded overflow-hidden border-2 w-[60px] h-[44px] sm:w-[64px] sm:h-[48px] md:w-[96px] md:h-[64px] flex items-center justify-center ${
+                    className={`rounded-lg overflow-hidden border-2 w-[60px] h-[44px] sm:w-[64px] sm:h-[48px] md:w-[96px] md:h-[64px] flex items-center justify-center ${
                       actualIndex === activeImage ? "border-[#7800B0]" : "border-gray-200"
                     }`}
                     onClick={() => setActiveImage(actualIndex)}
@@ -121,7 +123,7 @@ export default function CarDetails() {
                   <>
                     <div className="flex items-center gap-1 mt-2">
                       <span className="text-[14px] font-bold text-black/90">Dealer Rating</span>
-                      <span className="text-[#7800B0] text-xs underline cursor-pointer">
+                      <span className="text-[#7800B0] text-sm font-semibold underline cursor-pointer">
                         ({car.dealerReviewCount || 0} reviews)
                       </span>
                     </div>
@@ -129,12 +131,12 @@ export default function CarDetails() {
                       {[...Array(5)].map((_, i) => (
                         <StarIcon
                           key={i}
-                          className="w-[18px] h-[18px]"
-                          fill={i < (car.dealerRating || 0) ? "#ffc700" : "none"}
+                          className="w-[25px] h-[25px]"
+                          fill={i < (car.dealerRating || 0) ? "#FFB200" : "#D2D2D2"}
                           stroke="#ffc700"
                         />
                       ))}
-                      <span className="ml-2 text-black font-medium text-[15px]">
+                      <span className="ml-2 text-black font-semibold text-[15px]">
                         {car.dealerRating?.toFixed(1)}
                       </span>
                     </div>
@@ -142,7 +144,7 @@ export default function CarDetails() {
                 )}
               </div>
 
-              <div className="flex flex-col items-start justify-center mt-2 sm:mt-0">
+              <div className="flex flex-col items-start justify-center 2xl:pr-25 mt-2 sm:mt-0">
                 {car.deal && (
                   <div className="flex items-center gap-1 mb-2">
                     <Image
@@ -156,28 +158,28 @@ export default function CarDetails() {
                   </div>
                 )}
                 {car.dealAmountBelowMarket && (
-                  <span className="text-black text-xs font-semibold">{car.dealAmountBelowMarket}</span>
+                  <span className="text-black text-xs font-semibold items-center gap-2 flex">{car.dealAmountBelowMarket} <AiOutlineExclamationCircle size={18} /></span>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="mt-6 bg-[#EFE3F5] rounded-2xl p-6 shadow-md max-lg:mt-10">
-            <div className="font-bold text-center text-[20px] mb-3 text-black">Request Information</div>
-            <button className="w-full bg-[#7800B0] hover:bg-transparent hover:text-[#7800B0] border-2 border-[#7800B0] transition text-white py-3 rounded-full font-semibold text-[16px] mb-3">
+          <div className="mt-6 bg-[#EFE3F5] rounded-2xl p-2 px-5 shadow-md max-lg:mt-10">
+            <div className="font-bold text-center text-[25px] mb-3 text-black">Request Information</div>
+            <button className="w-full bg-[#7800B0] hover:bg-transparent hover:text-[#7800B0] border-2 border-[#7800B0] transition text-white py-2 rounded-full font-semibold text-[16px] mb-3">
               Check Availability
             </button>
-            <button className="w-full border-2 border-[#7800B0] text-[#7800B0] hover:bg-[#7800B0] hover:text-white transition py-3 rounded-full font-semibold text-[16px] mb-3">
+            <button className="w-full border-2 border-[#7800B0] text-[#7800B0] hover:bg-[#7800B0] hover:text-white transition py-2 rounded-full font-semibold text-[16px] mb-3">
               See finance & trade-in options
             </button>
-            <div className="flex flex-row items-center justify-center gap-3 mt-2 text-[15px] text-black text-center">
+            <div className="flex flex-row items-center justify-center gap-12 mt-2 text-[15px] text-black text-center">
               <a href="tel:+15168714408" className="flex items-center gap-2">
-                <MdOutlineCall className="text-black w-5 h-5" />
+                <MdOutlineCall className="text-black w-6 h-6" />
                 Call (516) 871-4408
               </a>
-              <span className="text-gray-400">|</span>
-              <button className="flex items-center gap-2 underline text-black">
-                <BsChatLeftText className="text-black w-4 h-4" />
+              
+              <button className="flex items-center gap-2 text-black">
+                <BsChatLeftText className="text-black w-5 h-5" />
                 Chat
               </button>
             </div>
@@ -185,8 +187,8 @@ export default function CarDetails() {
         </div>
       </div>
 
-      <div className="max-w-[1200px] w-full flex flex-col md:flex-row md:items-center md:justify-between gap-3 mt-10 border-t pt-6">
-        <div className="text-black font-semibold text-[15px]">
+      <div className="max-w-[1300px] w-full flex flex-col md:flex-row md:items-center md:justify-between gap-3 mt-10 border-t pt-6">
+        <div className="text-black font-semibold text-[15px] lg:text-[19px]">
           Pre-qualify for financing with no impact to your credit score.
         </div>
         <div className="flex flex-wrap items-center gap-4">

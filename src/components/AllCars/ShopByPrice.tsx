@@ -38,7 +38,7 @@ export default function ShopByPrice({ title2, title3, carMakes }: ShopEVsByMakeP
               key={index}
               className="w-full text-left py-3 px-4 cursor-pointer hover:bg-gray-50 rounded-full transition-colors border border-gray-100"
             >
-              <span className="text-[#7800B0] font-semibold text-sm sm:text-xs">{make}</span>
+              <span className="text-[#7800B0] font-semibold md:text-sm sm:text-xs">{make}</span>
             </div>
           ))}
         </div>
