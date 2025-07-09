@@ -1,13 +1,13 @@
-import AboutOurCar from "@/components/HomePage/AboutOurCar";
-import DiscoverByBody from "@/components/HomePage/BrowseByBody";
-import BuyingGuides from "@/components/HomePage/BuyingGuides";
-import CarReviewsSection from "@/components/HomePage/CarReview";
-import DiscoverPerfectCar from "@/components/HomePage/DiscoverPerfectCar";
-import EstimateBudget from "@/components/HomePage/EstimateBudget";
-import GetInstantOffer from "@/components/HomePage/GetInstantOffer";
-import HomeHero from "@/components/HomePage/HomeHero";
-import LookingToDo from "@/components/HomePage/LookingToDo";
-import WhyChoose from "@/components/HomePage/WhyChoose";
+import AboutOurCar from "@/app/Home/components/AboutOurCar";
+import DiscoverByBody from "@/app/Home/components/BrowseByBody";
+import BuyingGuides from "@/app/Home/components/BuyingGuides";
+import CarReviewsSection from "@/app/Home/components/CarReview";
+import DiscoverPerfectCar from "@/app/Home/components/DiscoverPerfectCar";
+import EstimateBudget from "@/app/Home/components/EstimateBudget";
+import GetInstantOffer from "@/app/Home/components/GetInstantOffer";
+import HomeHero from "@/app/Home/components/HomeHero";
+import LookingToDo from "@/app/Home/components/LookingToDo";
+import WhyChoose from "@/app/Home/components/WhyChoose";
 
 
 export default function Home() {

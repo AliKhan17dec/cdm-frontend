@@ -1,4 +1,4 @@
-import AboutOurCar from "@/components/HomePage/AboutOurCar";
+import AboutOurCar from "@/app/Home/components/AboutOurCar";
 import WhyDoMore from "@/components/StartYourOnlinePurchase/WhyDoMore";
 import BuyersResources from "@/components/UsedCarValue/BuyersResources";
 import HowItsWorkUsedCar from "@/components/UsedCarValue/HowItsWorkUsedCarValue";
