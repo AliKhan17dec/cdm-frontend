@@ -1,30 +1,12 @@
 "use client";
 import { FC } from "react";
+import { CarListing } from "@/app/Data/NewCarData";
 
-// Define types for criteria and progress circle props
-type Criteria = {
-  label: string;
-  value: number;
-};
-
-const criteria: Criteria[] = [
-  { label: "Look & feel", value: 7 },
-  { label: "Performance", value: 8 },
-  { label: "Form & function", value: 9 },
-  { label: "Technology", value: 5 },
-  { label: "Safety", value: 8 },
-  { label: "Cost-effectiveness", value: 7 },
-];
-
-const MAX = 10;
-
-// Add types to the props
+// Progress Circle component
 interface TailwindProgressCircleProps {
   value: number;
   max?: number;
 }
-
-// Use FC<Props> for clarity (optional)
 const TailwindProgressCircle: FC<TailwindProgressCircleProps> = ({
   value,
   max = 10,
@@ -40,7 +22,6 @@ const TailwindProgressCircle: FC<TailwindProgressCircleProps> = ({
           background: `conic-gradient(#7800B0 ${deg}deg, #e5e5e5 ${deg}deg 360deg)`,
         }}
       ></div>
-      {/* Inner white circle for the "donut" effect */}
       <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center">
         <div className="text-5xl font-bold text-[#7800B0] leading-none">
           {value}
@@ -52,8 +33,18 @@ const TailwindProgressCircle: FC<TailwindProgressCircleProps> = ({
   );
 };
 
-export default function CarArchiveHero3() {
-  // Just use a const for average since it doesn't change
+interface CarArchiveHero3Props {
+  car: CarListing;
+}
+
+export default function CarArchiveHero3({ car }: CarArchiveHero3Props) {
+  // Convert expertreviews object to array of { label, value }
+  const criteria = Object.entries(car.expertreviews).map(([label, value]) => ({
+    label,
+    value: Number(value),
+  }));
+
+  const MAX = 10;
   const average =
     parseFloat(
       (

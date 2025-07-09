@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useParams, notFound } from "next/navigation";
-import { ChevronLeft, ChevronUp, ChevronDown } from "lucide-react";
+import {ChevronUp, ChevronDown } from "lucide-react";
 import { MdOutlineCall } from "react-icons/md";
 import { BsChatLeftText } from "react-icons/bs";
 import { IoStar as StarIcon } from "react-icons/io5";
 import { AiOutlineExclamationCircle } from "react-icons/ai";
+import { IoChevronBackOutline } from "react-icons/io5";
 
 import { carListings } from "@/app/Data/CarData";
 
@@ -44,7 +45,7 @@ export default function CarDetails() {
       <main className="min-h-screen bg-white flex flex-col items-center justify-start py-6 px-2  overflow-x-hidden max-md:px-2 max-lg:px-10 ">
       <div className="w-full max-w-[1300px]  mb-2">
         <Link href="/AllCars" className="flex items-center text-[14px] text-[#7800B0] font-bold hover:underline">
-          <ChevronLeft className="w-6 h-6 mr-1" />
+          <IoChevronBackOutline size={15} className=""/>
           All Results
         </Link>
       </div>

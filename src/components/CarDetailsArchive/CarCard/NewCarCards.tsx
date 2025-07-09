@@ -69,77 +69,79 @@ export default function NewCarCard() {
     <div className="w-full flex flex-col items-center">
       {/* Card Grid */}
       <div className="grid 
-        grid-cols-1 
-        sm:grid-cols-2
-        md:grid-cols-1
-        lg:grid-cols-2 
-        xl:grid-cols-3 
-        [@media(min-width:1900px)]:grid-cols-4 
-        [@media(min-width:2100px)]:grid-cols-5 
-        [@media(min-width:2300px)]:grid-cols-6 
-        [@media(min-width:2700px)]:grid-cols-7 
-        gap-6
-        place-items-center
-        w-full"
-      >
-        {paginatedCars.map((car) => {
-          // Type-safe deal icon access
-          const dealKey = (car.deal in dealIconMap
-            ? car.deal
-            : "No Rating") as DealKey;
-          const dealIcon = dealIconMap[dealKey];
+  grid-cols-1 
+  sm:grid-cols-2
+  md:grid-cols-1
+  lg:grid-cols-2 
+  xl:grid-cols-3 
+  [@media(min-width:1900px)]:grid-cols-4 
+  [@media(min-width:2100px)]:grid-cols-5 
+  [@media(min-width:2300px)]:grid-cols-6 
+  [@media(min-width:2700px)]:grid-cols-7 
+  gap-6
+  place-items-center
+  w-full"
+>
+  {paginatedCars.map((car) => {
+    // Type-safe deal icon access
+    const dealKey = (car.deal in dealIconMap
+      ? car.deal
+      : "No Rating") as DealKey;
+    const dealIcon = dealIconMap[dealKey];
 
-          return (
-            <Link
-              href={`/AllCars/${car.id}`}
-              key={car.id}
-              className="block group"
-              prefetch={false}
-            >
-              <div className="w-[300px] bg-white rounded-2xl overflow-hidden">
-                {/* Car Image */}
-                <div className="w-full h-[160px] relative">
-                  <Image
-                    src={car.images[0] || "/placeholder.svg"}
-                    alt={`${car.year} ${car.make} ${car.model}`}
-                    fill
-                    sizes="(max-width: 600px) 100vw, 300px"
-                    className="object-cover rounded-t-2xl"
-                  />
-                </div>
-                {/* Title */}
-                <div className="p-4 pb-2">
-                  <h3 className="font-semibold text-[19px] leading-snug text-black mb-2">
-                    {car.title}
-                  </h3>
-                  {/* Price & Deal */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[22px] font-semibold text-[#7800B0]">
-                      {car.price}
-                    </span>
-                    <div className="flex items-center gap-1 ml-2">
-                      <Image
-                        src={dealIcon}
-                        alt={car.deal || "Deal icon"}
-                        width={20}
-                        height={20}
-                        className="inline-block"
-                      />
-                      <span className="text-[16px] text-black font-medium">
-                        {car.deal || "No Rating"}
-                      </span>
-                    </div>
-                  </div>
-                  {/* Mileage */}
-                  <div className="text-[14px] text-black font-semibold">
-                    Mileage {car.mileage}
-                  </div>
-                </div>
+    return (
+      <Link
+        href={`/CarDealArchiveDynamic/${car.id}`}
+        key={car.id}
+        className="block group"
+        prefetch={false}
+      >
+        <div className="w-[300px] h-[350px] bg-white rounded-2xl overflow-hidden flex flex-col">
+          {/* Car Image */}
+          <div className="w-full h-[180px] relative">
+            <Image
+              src={car.images[0] || "/placeholder.svg"}
+              alt={`${car.year} ${car.make} ${car.model}`}
+              fill
+              sizes="(max-width: 600px) 100vw, 300px"
+              className="object-cover rounded-t-2xl"
+            />
+          </div>
+
+          {/* Title and Content */}
+          <div className="p-4 flex flex-col flex-grow">
+            <h3 className="font-semibold text-[19px] leading-snug text-black mb-2">
+              {car.title}
+            </h3>
+            {/* Price & Deal */}
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-[22px] font-semibold text-[#7800B0]">
+                {car.price}
+              </span>
+              <div className="flex items-center gap-1 ml-2">
+                <Image
+                  src={dealIcon}
+                  alt={car.deal || "Deal icon"}
+                  width={20}
+                  height={20}
+                  className="inline-block"
+                />
+                <span className="text-[16px] text-black font-medium">
+                  {car.deal || "No Rating"}
+                </span>
               </div>
-            </Link>
-          );
-        })}
-      </div>
+            </div>
+            {/* Mileage */}
+            <div className="text-[14px] text-black font-semibold">
+              Mileage {car.mileage}
+            </div>
+          </div>
+        </div>
+      </Link>
+    );
+  })}
+</div>
+
 
       {/* Pagination */}
       <div className="flex gap-2 mt-10">

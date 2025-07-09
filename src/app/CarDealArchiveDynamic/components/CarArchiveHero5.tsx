@@ -1,5 +1,7 @@
 "use client";
 import Image from "next/image";
+import { useState, useEffect } from "react";
+import { CarListing } from "@/app/Data/NewCarData";
 
 const tabs = [
   "Look & feel",
@@ -10,31 +12,45 @@ const tabs = [
   "Cost-effectiveness"
 ];
 
-export default function CarArchiveHero5() {
+interface CarArchiveHero5Props {
+  car: CarListing;
+}
+
+export default function CarArchiveHero5({ car }: CarArchiveHero5Props) {
+  const [activeTab, setActiveTab] = useState<string>("Look & feel"); // Set default tab to "Look & feel"
+  const [progress, setProgress] = useState<number>(0); // State for progress bar percentage
+
+  // Set progress based on the expert review of the default tab when the component is first rendered
+  useEffect(() => {
+    setProgress(Number(car.expertreviews[activeTab]) * 10); // Set the progress for the default tab
+  }, [car.expertreviews, activeTab]);
+
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab); // Set the active tab
+    setProgress(Number(car.expertreviews[tab]) * 10); // Set the progress based on the expert review score (1 to 10)
+  };
+
   return (
-    <section className="w-full flex flex-col  bg-white py-12 px-5 lg:px-30">
+    <section className="w-full flex flex-col bg-white py-12 px-5 lg:px-30">
       {/* Stepper/Tabs */}
-     <div className="
-  w-full
-  flex flex-wrap md:flex-nowrap
-  gap-3 md:gap-10 mb-10
-">
-  {tabs.map((tab, i) => (
-    <button
-      key={tab}
-      className={`
-        flex-1 min-w-[calc(33.333%-12px)] sm:min-w-0 text-center px-2 py-2 md:px-3 md:py-3 rounded-full font-semibold transition
-        ${i === 0
-          ? "bg-[#7800B0] text-white font-bold"
-          : "bg-[#EBEBEB] text-[#606060] font-semibold"
-        }
-        text-[12px] lg:text-[14px]
-      `}
-    >
-      {tab}
-    </button>
-  ))}
-</div>
+      <div className="w-full flex flex-wrap md:flex-nowrap gap-3 md:gap-10 mb-10">
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => handleTabClick(tab)} // Handle button click
+            className={`
+              flex-1 min-w-[calc(33.333%-12px)] sm:min-w-0 text-center px-2 py-2 md:px-3 md:py-3 rounded-full font-semibold transition
+              ${activeTab === tab
+                ? "bg-[#7800B0] text-white font-bold"
+                : "bg-[#EBEBEB] text-[#606060] font-semibold"
+              }
+              text-[12px] lg:text-[14px]
+            `}
+          >
+            {tab}
+          </button>
+        ))}
+      </div>
 
       {/* Progress Bar LEFT-aligned */}
       <div className="w-full flex flex-col items-start">
@@ -43,10 +59,12 @@ export default function CarArchiveHero5() {
             <div className="w-full h-3 bg-[#ececec] rounded-full relative overflow-hidden">
               <div
                 className="h-3 bg-[#7800B0] rounded-full absolute left-0 top-0"
-                style={{ width: "68%" }}
+                style={{ width: `${progress}%` }} // Adjust width based on the review score
               />
             </div>
-            <span className="text-[#222] font-bold text-[22px] ml-2">7/10</span>
+            <span className="text-[#222] font-bold text-[22px] ml-2">
+              {progress / 10}/10
+            </span>
           </div>
         </div>
       </div>
@@ -66,8 +84,8 @@ export default function CarArchiveHero5() {
         <div className="flex-1 flex items-center justify-center w-full md:w-auto">
           <div className="w-full max-w-[650px] h-[170px] md:h-[250px] overflow-hidden rounded-3xl">
             <Image
-              src="/CarDetailArchive/Rectangle 49.png"
-              alt="2025 Volkswagen Jetta"
+              src={car.images[0]}
+              alt={`${car.year} ${car.make} ${car.model}`}
               width={630}
               height={350}
               className="w-full h-full object-cover rounded-3xl"
@@ -76,6 +94,7 @@ export default function CarArchiveHero5() {
           </div>
         </div>
       </div>
+
       <div className="pt-2">
         <p className="text-[15px] text-[#222] mb-7 font-normal">
           The interior also gets an upgrade with what VW claims are nicer materials and a redesigned dashboard. An 8-inch touchscreen infotainment system and dual-zone automatic climate control system are now standard, but the latter includes distracting and frustrating touch-sensitive controls. Fortunately, many people can set it and forget it unless they need the defrost and defog functions.
@@ -95,7 +114,7 @@ export default function CarArchiveHero5() {
           alt="Christian Wardlaw"
           width={140}
           height={140}
-          className="w-[140px] h-[140px]  object-cover shrink-0 max-md:mb-2"
+          className="w-[140px] h-[140px] object-cover shrink-0 max-md:mb-2"
         />
         <div>
           <div className="font-medium text-[15px] mb-1 text-[#46435c]">

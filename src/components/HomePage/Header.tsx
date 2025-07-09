@@ -11,14 +11,14 @@ export default function Header() {
 
   return (
     <header className="w-full border-b border-gray-200 bg-[#EFE3F5] z-30 relative">
-      <div className="container max-w-[1612px] mx-auto px-4 py-4 flex justify-center items-center  lg:gap-10 relative z-30">
+      <div className="container max-w-[1500px] mx-auto px-4 py-4 flex justify-center items-center  lg:gap-10 relative z-30">
         <div className="flex-shrink-0 mr-6 z-30 ">
           <Link href="/">
             <Image
               src="/logo/cdn-logo.svg"
               alt="Company Logo"
-              width={160}
-              height={40}
+              width={260}
+              height={80}
               priority
               className="cursor-pointer"
             />
@@ -55,8 +55,8 @@ export default function Header() {
 
             <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="/Finance">Finance</Link></li>
             <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">Vehicle Description</Link></li>
-            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">PNL Deals</Link></li>
-            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">Demo Vehicles</Link></li>
+            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="/PNL">PNL Deals</Link></li>
+            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="DemoCars">Demo Vehicles</Link></li>
 
             {/* Research Dropdown */}
             <li className="relative group cursor-pointer z-30">
@@ -132,8 +132,8 @@ export default function Header() {
   {/* ...non-dropdown links... */}
   <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="/Finance">Finance</Link></li>
             <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">Vehicle Description</Link></li>
-            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">PNL Deals</Link></li>
-            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="#">Demo Vehicles</Link></li>
+            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="/PNL">PNL Deals</Link></li>
+            <li className="cursor-pointer hover:text-[#7800B0] transition"><Link href="DemoCars">Demo Vehicles</Link></li>
             <li></li>
   <li>
     <details>
