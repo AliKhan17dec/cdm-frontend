@@ -13,10 +13,10 @@ export default function DiscoverPerfectCar() {
   return (
     <section className="flex max-w-full md:max-w-[1612px] mx-auto flex-col items-center gap-12 px-4 md:px-0">
       <div className="flex w-full max-w-[727px] flex-col items-center gap-2.5 px-2">
-        <div className="flex h-[76px] flex-col justify-center self-stretch text-[#282828] text-center font-geist-mono text-3xl md:text-4xl font-bold capitalize">
+        <div className="flex h-[76px] flex-col justify-center self-stretch text-[#282828] text-center font-geist-mono text-[36px] md:text-[42px] font-bold capitalize">
           Discover your perfect car
         </div>
-        <div className="w-[245px] border-t-4 border-[#7800B0] mx-auto" />
+        <div className="w-[240px] border-t-4 border-[#7800B0] mx-auto" />
       </div>
 
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2">

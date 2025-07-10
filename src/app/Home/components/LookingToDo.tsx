@@ -11,7 +11,7 @@ export default function LookingToDo() {
           <h2 className="text-[#282828] font-geist-mono font-bold  text-[36px] md:text-[42px] capitalize">
             Looking to do more online?
           </h2>
-          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[20px] font-normal ">
+          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[16px] font-normal ">
             Finance, reserve, or even get it delivered.
           </p>
         </div>

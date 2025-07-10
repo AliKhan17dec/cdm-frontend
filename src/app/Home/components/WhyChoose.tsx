@@ -44,7 +44,7 @@ const WhyChoose: React.FC<WhyChooseProps> = ({
   features = defaultFeatures,
 }) => {
   return (
-    <section className="flex max-w-full md:max-w-[1612px] mx-auto flex-col items-center gap-12 px-4 md:px-0 mt-20">
+    <section className="flex max-w-full md:max-w-[1400px] mx-auto flex-col items-center gap-12 px-4 md:px-0">
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2 rounded-lg">
         {/* Section Title */}
         <div className="self-stretch text-[#282828] text-center font-geist-mono text-[36px] md:text-[42px] font-bold capitalize">
@@ -54,11 +54,11 @@ const WhyChoose: React.FC<WhyChooseProps> = ({
         
 
         {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full px-4 md:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full px-2 md:px-8">
           {features.map(({ logo, title, description }) => (
             <div
               key={title}
-              className="font-geist-mono flex flex-col items-center text-center p-6 rounded-lg border border-[#EEEEEE] hover:bg-[#F5F1FF] transition-colors"
+              className="font-geist-mono flex flex-col items-center text-center p-2 py-8 rounded-lg border border-[#EEEEEE] hover:bg-[#F5F1FF] transition-colors"
             >
               <Image 
   src={logo} 

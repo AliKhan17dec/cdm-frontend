@@ -36,7 +36,7 @@ export default function DiscoverByBody() {
   ];
 
   return (
-    <section className="flex max-w-full md:max-w-[1612px] mx-auto flex-col items-center gap-12 px-4 md:px-0 mt-40">
+    <section className="flex max-w-full md:max-w-[1612px] mx-auto flex-col items-center gap-12 px-4 md:px-0 mt-30">
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2">
         <div className="self-stretch text-[#282828] text-center font-geist-mono text-2xl md:text-[26px] font-bold capitalize">
           Browse by Body Type
@@ -50,7 +50,7 @@ export default function DiscoverByBody() {
       key={title}
       className="flex flex-col border border-[#EEEEEE] rounded-lg cursor-pointer font-bold text-black hover:text-white transition-colors px-12 group"
     >
-      <div className="p-4 text-center font-geist-mono text-lg md:text-xl text-black">
+      <div className="group-hover:text-[#7800B0] p-4 text-center font-geist-mono text-lg md:text-xl text-black">
         {title}
       </div>
       <img

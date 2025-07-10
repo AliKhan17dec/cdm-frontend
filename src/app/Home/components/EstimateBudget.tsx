@@ -9,13 +9,13 @@ export default function EstimateBudget() {
   const [monthlyPayment, setMonthlyPayment] = useState('$418');
 
   return (
-    <section className="w-full py-16 px-4 bg-white mt-40">
+    <section className="w-full py-16 px-4 bg-white mt-20 lg:mt-40">
       <div className="max-w-5xl mx-auto text-center">
         {/* Title */}
-        <h2 className="text-3xl sm:text-4xl font-bold text-[#1a1a1a] mb-2">
+        <h2 className="text-[36px] md:text-[42px] font-bold text-[#1a1a1a] mb-2">
           Estimate Your Budget
         </h2>
-        <div className="w-24 h-1 bg-[#7800B0] mx-auto mb-4 rounded-full" />
+        <div className="w-44 h-1 bg-[#7800B0] mx-auto mb-4 rounded-full" />
         <p className="text-gray-500 text-sm mb-10">
           Then get personalized rates with no impact on your credit score
         </p>

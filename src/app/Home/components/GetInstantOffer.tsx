@@ -3,7 +3,7 @@ import Button from "../../../components/Button";
 
 export default function GetInstantOffer() {
   return (
-    <section className="max-w-[1611px] mx-auto h-[765px] flex items-start justify-center px-6 relative pt-6 md:pt-10 lg:pt-16 overflow-visible">
+    <section className="max-w-[1611px] mx-auto h-[765px] flex items-start justify-center px-6 relative pt-6 md:pt-10 lg:pt-16 overflow-visible mt-16">
       {/* The purple background container */}
       <div className="relative bg-[#EFE3F5] w-full lg:max-w-[1000px] h-[389px] rounded-3xl flex flex-col justify-center items-center gap-6 px-8 py-12 text-center ">
         {/* Text content */}
@@ -11,7 +11,7 @@ export default function GetInstantOffer() {
           <h2 className="text-[#282828] font-geist-mono font-bold  text-[36px] md:text-[42px] capitalize">
             Get instant offers to sell your car
           </h2>
-          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[20px] font-normal ">
+          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[16px] font-normal ">
             Get offers in minutes. Choose to sell 100% online or to a local dealer.
           </p>
         </div>
