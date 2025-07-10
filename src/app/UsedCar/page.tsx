@@ -1,22 +1,25 @@
-import BrowseCertifiedPreOwned from "@/components/UsedCar/BrowseCertifiedPreOwned";
-import ByMakeAndModalSection from "@/components/UsedCar/ByMakeAndModalSection";
-import FAQ from "@/components/UsedCar/FAQ";
-import FindGreatDeal from "@/components/UsedCar/FindGreatDeal";
-import PopularCars from "@/components/UsedCar/PopularCars";
-import SellYourCarYourSelf from "@/components/UsedCar/SellYourCarYourself";
-import ShoppingForUsedCar from "@/components/UsedCar/ShoppingForUsedCar";
-import TipsAndAdvice from "@/components/UsedCar/TipsAndAdvice";
-import UsedCarHero from "@/components/UsedCar/UsedCarHero";
+import BrowseCertifiedPreOwned from "@/app/UsedCar/components/BrowseCertifiedPreOwned";
+import ByMakeAndModalSection from "@/app/UsedCar/components/ByMakeAndModalSection";
+import FAQ from "@/app/UsedCar/components/FAQ";
+import FindGreatDeal from "@/app/UsedCar/components/FindGreatDeal";
+import PopularCars from "@/app/UsedCar/components/PopularCars";
+import SellYourCarYourSelf from "@/app/UsedCar/components/SellYourCarYourself";
+import ShoppingForUsedCar from "@/app/UsedCar/components/ShoppingForUsedCar";
+import TipsAndAdvice from "@/app/UsedCar/components/TipsAndAdvice";
 import {cards} from "@/app/Data/BodyTypeData";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
 export default function Home() {
   return (
     <>
-      <UsedCarHero />
-      <br />
-      <br />
-      <br />
-      <br />
-      <br />
+      <NewCarHero
+        title="Get Used Cars"
+        imageSrc="/HeroSectionsMainImages/Rectangle 17 (1).png"
+        imageAlt="Shiny New Car"
+      />
+      <br className="hidden md:block" />
+      <br className="hidden md:block" />
+      <br className="hidden md:block" />
+ 
       <ShoppingForUsedCar
          cards={cards}
          heading="Shopping for a Used Car?"

@@ -93,7 +93,7 @@ const TipsAndAdvice = () => {
   };
 
   return (
-    <div className="bg-gray-50 py-8 relative">
+    <div className="py-8 relative mt-10 md:mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold text-gray-900">Tips & Advice</h2>

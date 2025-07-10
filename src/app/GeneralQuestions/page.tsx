@@ -1,5 +1,5 @@
 import CarForum from "@/components/GeneralPage/AllQuestionsPage";
-import NewCarHero from "@/components/NewCar/NewCarHero";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 
 export default function Home() {

@@ -2,7 +2,7 @@ import CustomerTestimonials from "@/components/StartYourOnlinePurchase/CustomerT
 import HowItWork from "@/components/StartYourOnlinePurchase/HowItsWork";
 import StartYourOnlineHero from "@/components/StartYourOnlinePurchase/StartYouOnlineHero";
 import WhyDoMore from "@/components/StartYourOnlinePurchase/WhyDoMore";
-import FAQ from "@/components/UsedCar/FAQ";
+import FAQ from "@/app/UsedCar/components/FAQ";
 
 
 

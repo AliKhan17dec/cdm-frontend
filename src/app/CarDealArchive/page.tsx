@@ -1,5 +1,5 @@
 import CarDetailArchive from "@/components/CarDetailsArchive/ExtendableSideBar/CarLisiting";
-import NewCarHero from "@/components/NewCar/NewCarHero";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 export default function CarDealArchive() {
   return (

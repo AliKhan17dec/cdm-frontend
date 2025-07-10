@@ -1,34 +1,34 @@
 export const cards = [
     {
-      title: "SUVs",
-      imgSrc: "/carcadsimages/image 5.svg",
-    },
-    {
-      title: "Sedon",
-      imgSrc: "/carcadsimages/image 5 (1).svg",
+      title: "SUVs / Crossover",
+      imgSrc: "/Home/carcadsimages/image 5 (1).png",
     },
     {
       title: "Sedons",
-      imgSrc: "/carcadsimages/image 5 (2).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (2).png",
+    },
+    {
+      title: "Pickup Trucks",
+      imgSrc: "/Home/carcadsimages/image 5 (3).png",
     },
     {
       title: "Coupes",
-      imgSrc: "carcadsimages/image 5 (3).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (4).png",
     },
     {
       title: "Hatchbacks",
-      imgSrc: "/carcadsimages/image 5 (9).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (5).png",
     },
     {
       title: "Convertibles",
-      imgSrc: "/carcadsimages/image 5 (5).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (6).png",
     },
     {
       title: "Wegons",
-      imgSrc: "/carcadsimages/image 5 (7).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (7).png",
     },
     {
       title: "Minivans",
-      imgSrc: "/carcadsimages/image 5 (8).svg",
+      imgSrc: "/Home/carcadsimages/image 5 (8).png",
     },
   ];

@@ -4,7 +4,7 @@ import CompareCarCards from "@/components/CompareCarDetail/CompareCarCards";
 import VehicleCompare from "@/components/CompareCarDetail/CompareSection";
 import CarModels from "@/components/CompareCars/CarModels";
 import MostSearched from "@/components/CompareCars/MostSearched";
-import NewCarHero from "@/components/NewCar/NewCarHero";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 const cars = [
   {

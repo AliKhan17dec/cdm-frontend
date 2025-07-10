@@ -2,19 +2,19 @@ import Image from "next/image";
 
 const FindGreatDeal = () => {
   return (
-    <section className="relative flex flex-col lg:flex-row items-start w-full  py-20 bg-white overflow-hidden">
+    <section className="relative flex flex-col lg:flex-row items-center w-full   bg-white overflow-hidden">
       {/* Left Section */}
-      <div className="flex flex-col gap-10 w-full lg:max-w-[55%] z-10 px-6">
+      <div className="flex flex-col gap-5 w-full lg:max-w-[55%] z-10 px-6 md:pl-10">
         {/* Heading */}
         <div className="flex flex-col items-start gap-2">
-          <h2 className="text-[#282828] text-[40px] lg:text-[52px] font-bold font-['Helvetica Now Display']">
+          <h2 className="text-[#282828] text-[32px] lg:text-[42px] font-bold font-['Helvetica Now Display']">
             Find A Great Deal...And So Much More
           </h2>
           <div className="w-[120px] h-[4px] bg-[#7800B0]"></div>
         </div>
 
         {/* Paragraph */}
-        <p className="text-[#626262] text-[16px] lg:text-[20px] leading-relaxed">
+        <p className="text-[#626262] font-geist-mono text-[16px] md:text-[16px] font-normal leading-relaxed">
           See every car’s deal rating, from great to overpriced, along with free hard-to-find info like numbers of owners and accident history.
         </p>
 
@@ -38,8 +38,8 @@ const FindGreatDeal = () => {
 
           {/* Icon 3 */}
           <div className="flex items-center gap-4 min-w-[180px]">
-            <div className="w-[56px] h-[56px] lg:w-[72px] lg:h-[72px]">
-              <Image src="/mdi_deal (2).svg" alt="Accident Check" width={72} height={72} className="w-full h-full object-contain" />
+            <div className="w-[56px] h-[56px] lg:w-[68px] lg:h-[68px]">
+              <Image src="/mdi_deal (2).svg" alt="Accident Check" width={68} height={68} className="w-full h-full object-contain" />
             </div>
             <p className="text-[#282828] text-[16px] lg:text-[18px] font-semibold">Accident Check</p>
           </div>

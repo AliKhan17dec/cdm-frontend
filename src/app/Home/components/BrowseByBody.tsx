@@ -1,39 +1,8 @@
+import { cards } from "@/app/Data/BodyTypeData";
+import Image from "next/image"; 
 export default function DiscoverByBody() {
   // Card data with image URL and title
-  const cards = [
-    {
-      title: "SUVs",
-      imgSrc: "Home/carcadsimages/image 5 (1).png",
-    },
-    {
-      title: "Sedon",
-      imgSrc: "Home/carcadsimages/image 5 (2).png",
-    },
-    {
-      title: "Sedons",
-      imgSrc: "Home/carcadsimages/image 5 (3).png",
-    },
-    {
-      title: "Coupes",
-      imgSrc: "Home/carcadsimages/image 5 (4).png",
-    },
-    {
-      title: "Hatchbacks",
-      imgSrc: "Home/carcadsimages/image 5 (5).png",
-    },
-    {
-      title: "Convertibles",
-      imgSrc: "Home/carcadsimages/image 5 (6).png",
-    },
-    {
-      title: "Wegons",
-      imgSrc: "Home/carcadsimages/image 5 (7).png",
-    },
-    {
-      title: "Minivans",
-      imgSrc: "Home/carcadsimages/image 5 (8).png",
-    },
-  ];
+  
 
   return (
     <section className="flex max-w-full md:max-w-[1612px] mx-auto flex-col items-center gap-12 px-4 md:px-0 mt-30">
@@ -50,15 +19,18 @@ export default function DiscoverByBody() {
       key={title}
       className="flex flex-col border border-[#EEEEEE] rounded-lg cursor-pointer font-bold text-black hover:text-white transition-colors px-12 group"
     >
-      <div className="group-hover:text-[#7800B0] p-4 text-center font-geist-mono text-lg md:text-xl text-black">
+      <div className="group-hover:text-[#7800B0] py-4 text-center font-geist-mono text-lg md:text-xl text-black">
         {title}
       </div>
-      <img
-        src={imgSrc}
-        alt={title}
-        className="w-full aspect-[4/3] object-contain rounded-t-lg group-hover:scale-160 transform transition-transform duration-300 ease-in-out"
-        loading="lazy"
-      />
+      <Image
+  src={imgSrc}
+  alt={title}
+  width={400} // Set an explicit width
+  height={300} // Set an explicit height to match aspect [4/3]
+  className="w-full aspect-[4/3] object-contain rounded-t-lg group-hover:scale-160 transform transition-transform duration-300 ease-in-out"
+  style={{ height: "auto" }} // Optional: maintains responsiveness
+  loading="lazy"
+/>
     </div>
   ))}
 </div>

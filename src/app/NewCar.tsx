@@ -1,8 +1,8 @@
-import CarDealDifferenceSection from "@/components/NewCar/CarDealDifferenceSection";
-import NewCarForSale from "@/components/NewCar/NewCarForSale";
-import NewCarHero from "@/components/NewCar/NewCarHero";
-import PopularHatchBacks from "@/components/NewCar/PopularHatchBacks";
-import TipsAndAdvice from "@/components/UsedCar/TipsAndAdvice";
+import CarDealDifferenceSection from "@/app/NewCar/components/CarDealDifferenceSection";
+import NewCarForSale from "@/app/NewCar/components/NewCarForSale";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
+import PopularHatchBacks from "@/app/NewCar/components/PopularHatchBacks";
+import TipsAndAdvice from "@/app/UsedCar/components/TipsAndAdvice";
 
 export default function Home() {
   return (

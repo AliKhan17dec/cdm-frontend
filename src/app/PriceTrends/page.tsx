@@ -4,7 +4,7 @@ import PriceTrendHero from "@/components/PriceTrends/PriceTrendHero";
 import QuestionsAnswers from "@/components/PriceTrends/QuestionsAnswers";
 import UsedCarPriceIndex from "@/components/PriceTrends/UsedCarPriceIndex";
 import VehiclePricingTable from "@/components/PriceTrends/VehiclePricingTable";
-import FAQ from "@/components/UsedCar/FAQ";
+import FAQ from "@/app/UsedCar/components/FAQ";
 
 export default function Home() {
   return (

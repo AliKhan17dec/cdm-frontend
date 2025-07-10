@@ -50,9 +50,9 @@ export default function FAQ() {
   };
 
   return (
-    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 ">
+    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 mt-10 md:mt-20">
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2">
-        <div className="self-stretch text-[#282828] text-center font-['Helvetica_Now_Display'] text-xl sm:text-2xl md:text-[32px] font-bold capitalize">
+        <div className="self-stretch text-[#282828] text-center font-geist-mono text-xl sm:text-2xl md:text-[32px] font-bold capitalize">
           Frequently Asked Questions
           <div className="w-[120px] border-t-4 border-[#7800B0] mx-auto mt-[2px]" />
         </div>       
@@ -65,7 +65,7 @@ export default function FAQ() {
                 onClick={() => toggleFAQ(index)}
                 className="w-full flex justify-between items-center text-left px-4 sm:px-5 py-3 border border-[#7800B0] rounded-full cursor-pointer hover:bg-[#7800B0] hover:text-white text-[#282828] transition-colors"
               >
-                <span className="font-['Helvetica_Now_Display'] text-sm sm:text-base lg:text-[18px] font-normal leading-snug">
+                <span className="font-geist-mono text-sm sm:text-base lg:text-[18px] font-normal leading-snug">
                   {faq.question}
                 </span>
                 <svg
@@ -82,7 +82,7 @@ export default function FAQ() {
               </button>
 
               {openIndex === index && (
-                <div className="mt-2 px-5 text-[#555] text-sm sm:text-base leading-relaxed">
+                <div className="mt-2 px-5 text-[#555] text-sm sm:text-base leading-relaxed font-geist-mono">
                   {faq.answer}
                 </div>
               )}

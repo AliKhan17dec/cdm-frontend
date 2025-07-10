@@ -87,8 +87,8 @@ const BuyingGuides = () => {
     <div className=" py-8 relative mt-20">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-[36px] md:text-[42px] font-bold text-gray-900">Buying Guides</h2>
-          <Button className="bg-[#7800B0] hover:bg-white hover:text-[#7800B0] hover:border-[#7800B0] border-2 border-transparent text-white rounded-full font-bold py-2 px-16 transition-colors duration-300">
+          <h2 className="text-[25px] sm:text-[30px] md:text-[42px] font-bold text-gray-900">Buying Guides</h2>
+          <Button className="bg-[#7800B0] hover:bg-white hover:text-[#7800B0] hover:border-[#7800B0] border-2 border-transparent text-white rounded-full font-bold px-5 py-2 md:px-16 transition-colors duration-300">
             View all
           </Button>
         </div>

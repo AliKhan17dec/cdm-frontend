@@ -1,24 +1,25 @@
 import Image from "next/image";
+import Button from "../../../components/Button";
 
 export default function SellYourCarYourSelf() {
   return (
     <section className="max-w-[1611px] mx-auto h-[765px] flex items-start justify-center px-6 relative pt-6 md:pt-10 lg:pt-16 overflow-visible">
       {/* The purple background container */}
-      <div className="relative bg-[#EFE3F5] w-full lg:max-w-[1000px] h-[389px] rounded-lg flex flex-col justify-center items-center gap-6 px-8 py-12 text-center">
+      <div className="relative bg-[#EFE3F5] w-full lg:max-w-[1000px] h-[389px] rounded-3xl flex flex-col justify-center items-center gap-6 px-8 py-12 text-center">
         {/* Text content */}
         <div className="flex flex-col items-center gap-5 z-10">
-          <h2 className="text-[#282828] font-['Helvetica_Now_Display'] font-bold  text-[36px] md:text-[42px] capitalize">
+          <h2 className="text-[#282828] font-geist-mono font-bold text-[36px] md:text-[42px] capitalize">
             Sell Your Car Yourself
           </h2>
-          <p className="text-[#626262] font-['Helvetica_Now_Display'] text-[16px] md:text-[20px] font-normal ">
+          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[16px] font-normal">
             Vetted buyers. Smart tools. The offer you deserve.
           </p>
         </div>
 
         {/* Button */}
-        <button className="bg-[#7800B0] text-white rounded-full px-8 py-4 text-[16px] md:text-[20px] font-['Helvetica_Now_Display'] capitalize hover:bg-[#5a0080] transition z-10">
+        <Button className="bg-[#7800B0] text-white rounded-full px-8 font-geist-mono text-[16px] md:text-[20px] capitalize hover:bg-[#5a0080] transition z-10">
           Sell Your Car
-        </button>
+        </Button>
       </div>
 
       {/* Car image overlapping left side */}

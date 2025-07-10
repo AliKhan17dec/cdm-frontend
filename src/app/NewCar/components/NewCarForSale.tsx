@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
+import Button from '../../../components/Button';
+import { FiChevronDown } from "react-icons/fi";
+import { cards } from '@/app/Data/BodyTypeData'; // <-- Your imported cards
 
 const LocationIcon = dynamic(
   () =>
@@ -28,17 +31,6 @@ const NewCarForSale = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(4);
 
-  const carTypes = [
-    { title: 'SUVs / Crossover', imageUrl: '/carcadsimages/image 5.svg' },
-    { title: 'Sedans', imageUrl: '/carcadsimages/image 5 (1).svg' },
-    { title: 'Trucks', imageUrl: '/carcadsimages/image 5 (2).svg' },
-    { title: 'Coupes', imageUrl: '/carcadsimages/image 5 (3).svg' },
-    { title: 'Convertibles', imageUrl: '/carcadsimages/image 5 (3).svg' },
-    { title: 'Hatchbacks', imageUrl: '/carcadsimages/image 5 (3).svg' },
-    { title: 'Minivans', imageUrl: '/carcadsimages/image 5 (3).svg' },
-    { title: 'Wagons', imageUrl: '/carcadsimages/image 5 (3).svg' },
-  ];
-
   // Update cardsPerView based on screen size
   useEffect(() => {
     const updateCardsPerView = () => {
@@ -54,10 +46,10 @@ const NewCarForSale = () => {
     return () => window.removeEventListener('resize', updateCardsPerView);
   }, []);
 
-  const visibleCards = carTypes.slice(currentIndex, currentIndex + cardsPerView);
+  const visibleCards = cards.slice(currentIndex, currentIndex + cardsPerView);
 
   const handleNext = () => {
-    if (currentIndex < carTypes.length - cardsPerView) {
+    if (currentIndex < cards.length - cardsPerView) {
       setCurrentIndex((prev) => prev + 1);
     }
   };
@@ -71,25 +63,36 @@ const NewCarForSale = () => {
   return (
     <div className="bg-white py-12 mt-20">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">New Cars For Sale</h2>
+        <h2 className="font-geist-mono  text-[36px] md:text-[42px] font-bold text-gray-900 mb-2">
+          New Cars For Sale
+          <div className="w-1/7 border-b-4 border-[#7800B0] mx-auto"></div>
+        </h2>
         <p className="text-gray-600 mb-8 text-sm">
           Find one that fits your needs and your budget.
         </p>
 
         {/* Filter Controls */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8">
-          <select className="w-full sm:w-56 md:w-64 lg:w-72 bg-gray-100 border border-gray-300 text-gray-700 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500">
-            <option>All makes</option>
-          </select>
-          <select className="w-full sm:w-56 md:w-64 lg:w-72 bg-gray-100 border border-gray-300 text-gray-700 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500">
-            <option>All models</option>
-          </select>
-          <div className="relative w-full sm:w-56 md:w-64 lg:w-72">
+          <div className="relative w-full sm:w-32 md:w-42 lg:w-52">
+            <select className="w-full bg-[#EBEBEB] border border-[#EBEBEB] text-gray-700 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500 appearance-none">
+              <option>All makes</option>
+            </select>
+            <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 text-lg" />
+          </div>
+
+          <div className="relative w-full sm:w-32 md:w-42 lg:w-52 mt-2">
+            <select className="w-full bg-[#EBEBEB] border border-[#EBEBEB] text-gray-500 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500 appearance-none">
+              <option>All models</option>
+            </select>
+            <FiChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-600 text-lg" />
+          </div>
+
+          <div className="relative w-full sm:w-32 md:w-42 lg:w-52">
             <input
               type="text"
               name="zip"
               id="zip"
-              className="w-full bg-gray-100 border border-gray-300 text-gray-700 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500"
+              className="w-full bg-[#EBEBEB] border-[#EBEBEB] text-gray-700 py-3 px-4 rounded-full focus:outline-none focus:border-purple-500"
               placeholder="Zip"
               value={zipCode}
               onChange={(e) => setZipCode(e.target.value)}
@@ -98,12 +101,12 @@ const NewCarForSale = () => {
               <LocationIcon />
             </div>
           </div>
-          <button
-            className="bg-purple-500 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-full transition"
+          <Button
+            className=" text-white font-bold py-3 px-10 rounded-full transition"
             type="button"
           >
             Search
-          </button>
+          </Button>
         </div>
 
         {/* Carousel */}
@@ -125,14 +128,15 @@ const NewCarForSale = () => {
           {/* Cards */}
           <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-${cardsPerView} gap-4 px-8`}>
             {visibleCards.map((car, index) => (
-              <div key={index} className="p-4">
+              <div key={index} className="p-4 group">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{car.title}</h3>
                 <div className="relative w-full h-40 overflow-hidden rounded-md">
                   <Image
-                    src={car.imageUrl}
+                    src={car.imgSrc}
                     alt={car.title}
                     layout="fill"
                     objectFit="contain"
+                    className='group-hover:scale-110 transform transition-transform duration-300 ease-in-out'
                   />
                 </div>
               </div>
@@ -142,9 +146,9 @@ const NewCarForSale = () => {
           {/* Right Arrow */}
           <button
             onClick={handleNext}
-            disabled={currentIndex >= carTypes.length - cardsPerView}
+            disabled={currentIndex >= cards.length - cardsPerView}
             className={`absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-md rounded-full p-2 z-10 transition-opacity ${
-              currentIndex >= carTypes.length - cardsPerView ? 'opacity-40 cursor-not-allowed' : 'opacity-100'
+              currentIndex >= cards.length - cardsPerView ? 'opacity-40 cursor-not-allowed' : 'opacity-100'
             }`}
             aria-label="Next"
           >

@@ -1,7 +1,7 @@
 import SellingYourCar from "@/components/TestDriveReviews/SellingYourCar";
 import BuyingAUsedCar from "@/components/TestDriveReviews/BuyingAUsedCar";
 import TestDriveReviewsHero from "@/components/TestDriveReviews/TestDriveReviewsHero";
-import FAQ from "@/components/UsedCar/FAQ";
+import FAQ from "@/app/UsedCar/components/FAQ";
 
 export default function Home() {
   const articles = [

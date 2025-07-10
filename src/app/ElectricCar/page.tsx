@@ -1,6 +1,6 @@
 import ElectricCar from "@/components/ElectricCar/ElectricCarHero";
 import WhyYouShould from "@/components/ElectricCar/WhyYouShould";
-import ShoppingForUsedCar from "@/components/UsedCar/ShoppingForUsedCar";
+import ShoppingForUsedCar from "@/app/UsedCar/components/ShoppingForUsedCar";
 import { cards } from "../Data/BodyTypeData";
 import CarReviewsSection from "@/app/Home/components/CarReview";
 import ShopEVsByMake from "@/components/ElectricCar/ShopEVsByMake";

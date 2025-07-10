@@ -65,7 +65,7 @@ export default function AboutOurCar() {
                 onClick={() => toggleFAQ(index)}
                 className="w-full flex justify-between items-center text-left px-4 sm:px-5 py-3 border border-[#7800B0] rounded-full cursor-pointer hover:bg-[#7800B0] hover:text-white text-[#282828] transition-colors"
               >
-                <span className="font-geist-mono text-sm sm:text-base lg:text-[18px] font-normal leading-snug">
+                <span className="font-geist-mono text-sm sm:text-base text-[12px] lg:text-[15px] 2xl:text-[18px] font-normal leading-snug">
                   {faq.question}
                 </span>
                 <svg
@@ -82,7 +82,7 @@ export default function AboutOurCar() {
               </button>
 
               {openIndex === index && (
-                <div className="mt-2 px-5 text-[#555] text-sm sm:text-base leading-relaxed font-geist-mono">
+                <div className="mt-2 px-5 text-[#555] text-[12px] 2xl:text-base leading-relaxed font-geist-mono">
                   {faq.answer}
                 </div>
               )}

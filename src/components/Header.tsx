@@ -8,8 +8,8 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 
 const navLinks = {
   buy: [
-    { name: "New Cars", href: "/NewCar" },
     { name: "Used Cars", href: "/UsedCar" },
+    { name: "New Cars", href: "/NewCar" },
     { name: "Certified Cars", href: "/Certified" },
     { name: "Start your purchase online", href: "#" },
     { name: "Dealership near me", href: "/DealershipNearMe" },

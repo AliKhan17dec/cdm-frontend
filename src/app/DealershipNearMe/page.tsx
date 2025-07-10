@@ -1,5 +1,5 @@
 import SearchForDealer from "@/components/DearlershipNearMe/SearchForDealer";
-import NewCarHero from "@/components/NewCar/NewCarHero";
+import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 export default function DealershipNearMe() {
   return (

@@ -68,19 +68,19 @@ const PopularHatchBacks = () => {
 
   return (
     <div className="bg-white py-8">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-30">
         {popularCategories.map((category) => (
-          <div key={category.title} className="py-3 border-b border-gray-200 last:border-b-0">
+          <div key={category.title} className="py-3  border-gray-200 last:border-b-0">
             <div
               className="flex justify-between items-center cursor-pointer"
               onClick={() => toggleCategory(category.title)}
             >
-              <h2 className="text-lg font-semibold text-gray-900">{category.title}</h2>
+              <h2 className="text-xl lg:text-2xl font-semibold text-gray-900 pb-5">{category.title}</h2>
               <button aria-label={expandedCategory === category.title ? 'Collapse' : 'Expand'}>
                 {expandedCategory === category.title ? (
-                  <ChevronUp className="h-6 w-6 text-white bg-[#7800B0] rounded-full" />
+                  <ChevronUp className="h-7 w-7 lg:h-10 lg:w-10 text-white bg-[#7800B0] rounded-full" />
                 ) : (
-                  <ChevronDown className="h-6 w-6 text-white bg-[#7800B0] rounded-full" />
+                  <ChevronDown className="h-7 w-7 lg:h-10 lg:w-10 text-white bg-[#7800B0] rounded-full" />
                 )}
               </button>
             </div>

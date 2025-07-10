@@ -1,5 +1,5 @@
 import ComapreCarCar from "@/components/CompareCars/CompareCarsHero";
-import ShoppingForUsedCar from "@/components/UsedCar/ShoppingForUsedCar";
+import ShoppingForUsedCar from "@/app/UsedCar/components/ShoppingForUsedCar";
 import { cards } from "../Data/BodyTypeData";
 import MostSearched from "@/components/CompareCars/MostSearched";
 import CarModels from "@/components/CompareCars/CarModels";
