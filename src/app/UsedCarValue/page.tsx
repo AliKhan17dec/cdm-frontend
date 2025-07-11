@@ -1,10 +1,10 @@
 import AboutOurCar from "@/app/Home/components/AboutOurCar";
-import WhyDoMore from "@/components/StartYourOnlinePurchase/WhyDoMore";
-import BuyersResources from "@/components/UsedCarValue/BuyersResources";
-import HowItsWorkUsedCar from "@/components/UsedCarValue/HowItsWorkUsedCarValue";
-import SellersResources from "@/components/UsedCarValue/SellersResources";
-import SellYourCarWithCarDeal from "@/components/UsedCarValue/SellYourCarWithCarDeal";
-import UsedCarValueHero from "@/components/UsedCarValue/UsedCardValueHero";
+import WhyDoMore from "@/app/StartYourOnlinePurchase/components/WhyDoMore";
+import BuyersResources from "@/app/UsedCarValue/components/BuyersResources";
+import HowItsWorkUsedCar from "@/app/UsedCarValue/components/HowItsWorkUsedCarValue";
+import SellersResources from "@/app/UsedCarValue/components/SellersResources";
+import SellYourCarWithCarDeal from "@/app/UsedCarValue/components/SellYourCarWithCarDeal";
+import UsedCarValueHero from "@/app/UsedCarValue/components/UsedCardValueHero";
 
 const customFeatures = [
   {

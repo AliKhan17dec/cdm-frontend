@@ -50,9 +50,9 @@ export default function FAQ() {
   };
 
   return (
-    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 mt-10 md:mt-20">
+    <section className="max-w-full md:max-w-[1612px] mx-auto items-center gap-12 px-4 md:px-0 mt-10 md:mt-20 mb-20">
       <div className="flex w-full max-w-[1586px] flex-col items-center gap-11 px-2">
-        <div className="self-stretch text-[#282828] text-center font-geist-mono text-xl sm:text-2xl md:text-[32px] font-bold capitalize">
+        <div className="self-stretch text-[#282828] text-center font-geist-mono font-bold text-[26px] md:text-[42px] font-bold capitalize">
           Frequently Asked Questions
           <div className="w-[120px] border-t-4 border-[#7800B0] mx-auto mt-[2px]" />
         </div>       

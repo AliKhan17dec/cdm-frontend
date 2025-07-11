@@ -1,7 +1,7 @@
-import CustomerTestimonials from "@/components/StartYourOnlinePurchase/CustomerTestimonials";
-import HowItWork from "@/components/StartYourOnlinePurchase/HowItsWork";
-import StartYourOnlineHero from "@/components/StartYourOnlinePurchase/StartYouOnlineHero";
-import WhyDoMore from "@/components/StartYourOnlinePurchase/WhyDoMore";
+import CustomerTestimonials from "@/app/StartYourOnlinePurchase/components/CustomerTestimonials";
+import HowItWork from "@/app/StartYourOnlinePurchase/components/HowItsWork";
+import StartYourOnlineHero from "@/app/StartYourOnlinePurchase/components/StartYouOnlineHero";
+import WhyDoMore from "@/app/StartYourOnlinePurchase/components/WhyDoMore";
 import FAQ from "@/app/UsedCar/components/FAQ";
 
 

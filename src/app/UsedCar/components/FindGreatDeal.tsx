@@ -23,7 +23,7 @@ const FindGreatDeal = () => {
           {/* Icon 1 */}
           <div className="flex items-center gap-4 min-w-[180px]">
             <div className="w-[56px] h-[56px] lg:w-[72px] lg:h-[72px]">
-              <Image src="/mdi_deal.svg" alt="Great Deal" width={72} height={72} className="w-full h-full object-contain" />
+              <Image src="/UsedCars/mdi_deal.png" alt="Great Deal" width={72} height={72} className="w-full h-full object-contain" />
             </div>
             <p className="text-[#282828] text-[16px] lg:text-[18px] font-semibold">Great Deal</p>
           </div>
@@ -31,7 +31,7 @@ const FindGreatDeal = () => {
           {/* Icon 2 */}
           <div className="flex items-center gap-4 min-w-[180px]">
             <div className="w-[56px] h-[56px] lg:w-[72px] lg:h-[72px]">
-              <Image src="/mdi_deal (1).svg" alt="One Owner" width={72} height={72} className="w-full h-full object-contain" />
+              <Image src="/UsedCars/mdi_deal (1).png" alt="One Owner" width={72} height={72} className="w-full h-full object-contain" />
             </div>
             <p className="text-[#282828] text-[16px] lg:text-[18px] font-semibold">One Owner</p>
           </div>
@@ -39,7 +39,7 @@ const FindGreatDeal = () => {
           {/* Icon 3 */}
           <div className="flex items-center gap-4 min-w-[180px]">
             <div className="w-[56px] h-[56px] lg:w-[68px] lg:h-[68px]">
-              <Image src="/mdi_deal (2).svg" alt="Accident Check" width={68} height={68} className="w-full h-full object-contain" />
+              <Image src="/UsedCars/mdi_deal (2).png" alt="Accident Check" width={68} height={68} className="w-full h-full object-contain" />
             </div>
             <p className="text-[#282828] text-[16px] lg:text-[18px] font-semibold">Accident Check</p>
           </div>

@@ -3,14 +3,14 @@ import Image from "next/image";
 
 const BrowseCertifiedPreOwned = () => {
   const logos = [
-    { name: "Ford", imageUrl: "/image 16.svg" },
-    { name: "Chevrolet", imageUrl: "/image 17.svg" },
-    { name: "Jeep", imageUrl: "/image 18.svg" },
-    { name: "Dodge", imageUrl: "/image 19.svg" },
-    { name: "Toyota", imageUrl: "/image 20.svg" },
-    { name: "Honda", imageUrl: "/image 21.svg" },
-    { name: "BMW", imageUrl: "/image 22.svg" },
-    { name: "GMC", imageUrl: "/image 23.svg" },
+    { name: "Ford", imageUrl: "/UsedCars/image 16.png" },
+    { name: "Chevrolet", imageUrl: "/UsedCars/image 17.png" },
+    { name: "Jeep", imageUrl: "/UsedCars/image 18.png" },
+    { name: "Dodge", imageUrl: "/UsedCars/image 19.png" },
+    { name: "Toyota", imageUrl: "/UsedCars/image 20.png" },
+    { name: "Honda", imageUrl: "/UsedCars/image 21.png" },
+    { name: "BMW", imageUrl: "/UsedCars/image 22.png" },
+    { name: "GMC", imageUrl: "/UsedCars/image 23.png" },
   ];
 
   return (
