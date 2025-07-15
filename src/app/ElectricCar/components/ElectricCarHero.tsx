@@ -36,7 +36,7 @@ export default function ElectricCar() {
         <div className="absolute top-[180px] sm:top-[200px] md:top-32 lg:top-1 right-0 w-full sm:w-[600px] md:w-[800px] lg:w-[1000px] h-[300px] lg:h-[700px] pointer-events-none">
           <div className="relative w-full h-full">
             <Image
-              src="/electriccar/assets_da9ec6ac91ee446d8e80521b6cc2400c_0ab72633b0ac4f15ab0fe7b8b269afe2 1.png"
+              src="/ElectricCar/ElectricCarMain.png"
               alt="Car Image"
               fill
               className="object-contain object-right"
