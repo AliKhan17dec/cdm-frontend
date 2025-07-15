@@ -30,7 +30,7 @@ export default function Home() {
       <UsedCarValueHero />
 
       <WhyDoMore
-        title="Why Choose Our Online Car Buying Experience?"
+        title="sell from home"
         features={customFeatures}
       />
       <HowItsWorkUsedCar />

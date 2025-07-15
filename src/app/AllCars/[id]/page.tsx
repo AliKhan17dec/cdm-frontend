@@ -13,8 +13,8 @@ import { IoChevronBackOutline } from "react-icons/io5";
 
 import { carListings } from "@/app/Data/CarData";
 
-import NotifyMe from "@/components/AllCars/CarCardDetail/NotifyMe";
-import CarDetailsSection from "@/components/AllCars/CarCardDetail/Features";
+import NotifyMe from "@/app/AllCars/components/CarCardDetail/NotifyMe";
+import CarDetailsSection from "@/app/AllCars/components/CarCardDetail/Features";
 
 export default function CarDetails() {
   const params = useParams();

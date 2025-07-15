@@ -1,12 +1,12 @@
-import SellingYourCar from "@/components/TestDriveReviews/SellingYourCar";
-import BuyingAUsedCar from "@/components/TestDriveReviews/BuyingAUsedCar";
-import TestDriveReviewsHero from "@/components/TestDriveReviews/TestDriveReviewsHero";
+import SellingYourCar from "@/app/TestDriveReviews/components/SellingYourCar";
+import BuyingAUsedCar from "@/app/TestDriveReviews/components/BuyingAUsedCar";
+import TestDriveReviewsHero from "@/app/TestDriveReviews/components/TestDriveReviewsHero";
 import FAQ from "@/app/UsedCar/components/FAQ";
 
 export default function Home() {
   const articles = [
     {
-      image: "/Rectangle 15 (12).svg",
+      image: "/TestDriveReviews/Rectangle 15 (1).png",
       alt: "SUV vehicle",
       title: "The Best Used Cars Under $5,000 in 2025",
       description:
@@ -14,7 +14,7 @@ export default function Home() {
       link: "/articles/best-used-cars-under-5000",
     },
     {
-      image: "/Rectangle 15 (13).svg",
+      image: "/TestDriveReviews/Rectangle 15 (2).png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Mercedes-Benz eSprinter Pricing, Specs, and Release Dat",
       description:
@@ -22,7 +22,7 @@ export default function Home() {
       link: "/articles/mercedes-benz-esprinter",
     },
     {
-      image: "/Rectangle 15 (14).svg",
+      image: "/TestDriveReviews/Rectangle 15 (3).png",
       alt: "Nissan truck",
       title: "The Best Trucks Under $25,000 in 2025",
       description:
@@ -30,7 +30,7 @@ export default function Home() {
       link: "/articles/best-trucks-under-25000",
     },
     {
-      image: "/Rectangle 15 (15).svg",
+      image: "/TestDriveReviews/Rectangle 15 (4).png",
       alt: "Toyota Tacoma",
       title: "2023 Toyota Tacoma Towing Capacity",
       description:
@@ -41,7 +41,7 @@ export default function Home() {
 
   const articles2 = [
     {
-      image: "/Rectangle 15 (16).svg",
+      image: "/TestDriveReviews/Rectangle 15 (5).png",
       alt: "SUV vehicle",
       title: "2025 Mercedes-Benz eSprinter Pricing, Specs, and Release ...",
       description:
@@ -49,7 +49,7 @@ export default function Home() {
       link: "/articles/best-used-cars-under-5000",
     },
     {
-      image: "/Rectangle 15 (17).svg",
+      image: "/TestDriveReviews/Rectangle 15 (6).png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Mercedes-Benz eSprinter Pricing, Specs, and Release Dat",
       description:
@@ -57,7 +57,7 @@ export default function Home() {
       link: "/articles/mercedes-benz-esprinter",
     },
     {
-      image: "/Rectangle 15 (18).svg",
+      image: "/TestDriveReviews/Rectangle 15 (7).png",
       alt: "Nissan truck",
       title: "The Best Trucks Under $25,000 in 2025",
       description:
@@ -65,7 +65,7 @@ export default function Home() {
       link: "/articles/best-trucks-under-25000",
     },
     {
-      image: "/Rectangle 15 (19).svg",
+      image: "/TestDriveReviews/Rectangle 15 (7).png",
       alt: "Toyota Tacoma",
       title: "2023 Toyota Tacoma Towing Capacity",
       description:
@@ -76,28 +76,28 @@ export default function Home() {
 
     const articles3 = [
     {
-      image: "/Rectangle 15 (21).svg",
+      image: "/TestDriveReviews/Rectangle 15 (8).png",
       alt: "SUV vehicle",
       title: "The Truth About Trade-Ins",
      
   
     },
     {
-      image: "/Rectangle 15 (21).svg",
+      image: "/TestDriveReviews/selling2 (2).png",
       alt: "Mercedes-Benz eSprinter",
       title: "Selling a Leased Car: Dealership vs Private vs Online",
       
   
     },
     {
-      image: "/Rectangle 15 (22).svg",
+      image: "/TestDriveReviews/selling1 (2).png",
       alt: "Nissan truck",
       title: "Understanding Taxes When Buying and Selling a Car",
       
     
     },
     {
-      image: "/Rectangle 15 (21).svg",
+      image: "/TestDriveReviews/Rectangle 15 (8).png",
       alt: "Toyota Tacoma",
       title: "Car Title Signed But Never Transferred: Here’s What to Do",
   
@@ -106,28 +106,28 @@ export default function Home() {
 
       const articles4 = [
     {
-      image: "/TestDrive/Rectangle 15 (23).svg",
+      image: "/TestDriveReviews/expertreviews (1).png",
       alt: "SUV vehicle",
       title: "2025 Volkswagen Golf R Review",
      
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (24).svg",
+      image: "/TestDriveReviews/expertreviews (2).png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Volkswagen Golf GTI Review and Video",
       
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (25).svg",
+      image: "/TestDriveReviews/expertreviews (3).png",
       alt: "Nissan truck",
       title: "2025 Nissan Pathfinder Review",
       
     
     },
     {
-      image: "/TestDrive/Rectangle 15 (26).svg",
+      image: "/TestDriveReviews/expertreviews (4).png",
       alt: "Toyota Tacoma",
       title: "2025 Chevrolet Traverse Review",
   
@@ -136,28 +136,28 @@ export default function Home() {
 
   const articles5 = [
     {
-      image: "/TestDrive/Rectangle 15 (27).svg",
+      image: "/TestDriveReviews/previews4.png",
       alt: "SUV vehicle",
       title: "2025 Volkswagen Golf R Review",
      
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (28).svg",
+      image: "/TestDriveReviews/previews3.png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Volkswagen Golf GTI Review and Video",
       
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (29).svg",
+      image: "/TestDriveReviews/previews1.png",
       alt: "Nissan truck",
       title: "2025 Nissan Pathfinder Review",
       
     
     },
     {
-      image: "/TestDrive/Rectangle 15 (30).svg",
+      image: "/TestDriveReviews/previews.png",
       alt: "Toyota Tacoma",
       title: "2025 Chevrolet Traverse Review",
   
@@ -166,28 +166,28 @@ export default function Home() {
 
    const articles6 = [
     {
-      image: "/TestDrive/Rectangle 15 (31).svg",
+      image: "/TestDriveReviews/best.png",
       alt: "SUV vehicle",
       title: "2025 Volkswagen Golf R Review",
      
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (32).svg",
+      image: "/TestDriveReviews/best1.png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Volkswagen Golf GTI Review and Video",
       
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (33).svg",
+      image: "/TestDriveReviews/best2.png",
       alt: "Nissan truck",
       title: "2025 Nissan Pathfinder Review",
       
     
     },
     {
-      image: "/TestDrive/Rectangle 15 (34).svg",
+      image: "/TestDriveReviews/best3.png",
       alt: "Toyota Tacoma",
       title: "2025 Chevrolet Traverse Review",
   
@@ -196,28 +196,28 @@ export default function Home() {
 
     const articles7 = [
     {
-      image: "/TestDrive/Rectangle 15 (35).svg",
+      image: "/TestDriveReviews/best.png",
       alt: "SUV vehicle",
       title: "2025 Volkswagen Golf R Review",
      
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (36).svg",
+      image: "/TestDriveReviews/shopping (2).png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Volkswagen Golf GTI Review and Video",
       
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (37).svg",
+      image: "/TestDriveReviews/shopping (3).png",
       alt: "Nissan truck",
       title: "2025 Nissan Pathfinder Review",
       
     
     },
     {
-      image: "/TestDrive/Rectangle 15 (31).svg",
+      image: "/TestDriveReviews/shopping (4).png",
       alt: "Toyota Tacoma",
       title: "2025 Chevrolet Traverse Review",
   
@@ -226,28 +226,28 @@ export default function Home() {
 
     const articles8 = [
     {
-      image: "/TestDrive/Rectangle 15 (38).svg",
+      image: "/TestDriveReviews/negotiating (1).png",
       alt: "SUV vehicle",
       title: "2025 Volkswagen Golf R Review",
      
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (39).svg",
+      image: "/TestDriveReviews/negotiating (2).png",
       alt: "Mercedes-Benz eSprinter",
       title: "2025 Volkswagen Golf GTI Review and Video",
       
   
     },
     {
-      image: "/TestDrive/Rectangle 15 (40).svg",
+      image: "/TestDriveReviews/negotiating (3).png",
       alt: "Nissan truck",
       title: "2025 Nissan Pathfinder Review",
       
     
     },
     {
-      image: "/TestDrive/Rectangle 15 (41).svg",
+      image: "/TestDriveReviews/negotiating (4).png",
       alt: "Toyota Tacoma",
       title: "2025 Chevrolet Traverse Review",
   

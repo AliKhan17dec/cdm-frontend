@@ -1,9 +1,10 @@
-import ElectricCar from "@/components/ElectricCar/ElectricCarHero";
-import WhyYouShould from "@/components/ElectricCar/WhyYouShould";
+import ElectricCar from "@/app/ElectricCar/components/ElectricCarHero";
+import WhyYouShould from "@/app/ElectricCar/components/WhyYouShould";
 import ShoppingForUsedCar from "@/app/UsedCar/components/ShoppingForUsedCar";
 import { cards } from "../Data/BodyTypeData";
 import CarReviewsSection from "@/app/Home/components/CarReview";
-import ShopEVsByMake from "@/components/ElectricCar/ShopEVsByMake";
+import ShopEVsByMake from "@/app/ElectricCar/components/ShopEVsByMake";
+import FAQ from "../UsedCar/components/FAQ";
    
 
 const carMakes = [
@@ -28,13 +29,14 @@ export default function Home() {
      <WhyYouShould />
      <ShoppingForUsedCar
               cards={cards}
-              heading="Shopping for a Used Car?"
+              heading="Shop EVs by body style"
               subheading1=""
               subheading2="" // You can remove this to hide it
          />
       <CarReviewsSection />   
       <ShopEVsByMake title="Shop EVs By Make" carMakes={carMakes} />
       <ShopEVsByMake title="Shop EVs By Price" carMakes={carPrice} />
+      <FAQ />
 
     </>  
   );

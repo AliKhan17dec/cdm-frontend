@@ -1,9 +1,9 @@
-import CDMDescription from "@/components/CompareCarDetail/CDMDescription";
-import CompareEVS from "@/components/CompareCarDetail/ComapreEVs";
-import CompareCarCards from "@/components/CompareCarDetail/CompareCarCards";
-import VehicleCompare from "@/components/CompareCarDetail/CompareSection";
-import CarModels from "@/components/CompareCars/CarModels";
-import MostSearched from "@/components/CompareCars/MostSearched";
+import CDMDescription from "@/app/CompareCarDetail/components/CDMDescription";
+import CompareEVS from "@/app/CompareCarDetail/components/ComapreEVs";
+import CompareCarCards from "@/app/CompareCarDetail/components/CompareCarCards";
+import VehicleCompare from "@/app/CompareCarDetail/components/CompareSection";
+import CarModels from "@/app/CompareCar/components/CarModels";
+import MostSearched from "@/app/CompareCar/components/MostSearched";
 import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 const cars = [
@@ -133,7 +133,7 @@ export default function Home() {
     <>
       <NewCarHero
         title="Volkswagen Jetta vs Toyota Camry"
-        imageSrc="/Rectangle 17 (5).svg"
+        imageSrc="/HeroSectionsMainImages/comparecardetail.png"
         imageAlt="Shiny New Car"
       />
       <VehicleCompare />

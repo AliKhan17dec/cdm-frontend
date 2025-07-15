@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 
 const cardWidth = 280; // fixed width of each card
 const gap = 24;
@@ -14,10 +15,13 @@ const CarReviewCard = ({
 }) => {
   return (
     <div className="w-[280px] flex-shrink-0 rounded-lg shadow-md overflow-hidden bg-white">
-      <img
+      <Image
         className="w-full h-60 object-cover"
         src={imageUrl}
         alt={reviewText}
+        width={800} // Set the desired width (in px)
+        height={240} // Set the desired height (in px)
+        style={{ width: "100%", height: "240px", objectFit: "cover" }} // To ensure the Tailwind classes work as expected
       />
       <div className="px-4 py-3 bg-[#EFE3F5] rounded-b-lg">
         <p className="text-sm font-semibold text-gray-900">{reviewText}</p>
@@ -32,28 +36,28 @@ const SellersResources = () => {
 
   const cardData = [
     {
-      reviewText: 'Selling a Leased Car: Dealership vs Private vs Online',
-      imageUrl: '/Rectangle 15 (6).svg',
+      reviewText: "Selling a Leased Car: Dealership vs Private vs Online",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (5).png",
     },
     {
-      reviewText: 'Understanding Taxes When Buying and Selling a Car',
-      imageUrl: '/Rectangle 15 (11).svg',
+      reviewText: "Understanding Taxes When Buying and Selling a Car",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (6).png",
     },
     {
-      reviewText: 'Car Title Signed But Never Transferred: Heres What to Do',
-      imageUrl: '/Rectangle 15 (11).svg',
+      reviewText: "Car Title Signed But Never Transferred: Heres What to Do",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (7).png",
     },
     {
-      reviewText: 'Car Title Signed But Never Transferred: Heres What to Do',
-      imageUrl: '/Rectangle 15 (11).svg',
+      reviewText: "Car Title Signed But Never Transferred: Heres What to Do",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (5).png",
     },
     {
-      reviewText: 'Car Title Signed But Never Transferred: Heres What to Do',
-      imageUrl: '/Rectangle 15 (7).svg',
+      reviewText: "Car Title Signed But Never Transferred: Heres What to Do",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (6).png",
     },
     {
-      reviewText: 'Car Title Signed But Never Transferred: Heres What to Do',
-      imageUrl: '/Rectangle 15 (7).svg',
+      reviewText: "Car Title Signed But Never Transferred: Heres What to Do",
+      imageUrl: "/UsedCarsValue/Rectangle 15 (7).png",
     },
   ];
 
@@ -77,15 +81,15 @@ const SellersResources = () => {
     };
 
     updateCardsPerView();
-    window.addEventListener('resize', updateCardsPerView);
-    return () => window.removeEventListener('resize', updateCardsPerView);
+    window.addEventListener("resize", updateCardsPerView);
+    return () => window.removeEventListener("resize", updateCardsPerView);
   }, []);
 
   const maxIndex = Math.max(0, cardData.length - cardsPerView);
 
-  const handleScroll = (direction: 'left' | 'right') => {
+  const handleScroll = (direction: "left" | "right") => {
     const newIndex =
-      direction === 'left'
+      direction === "left"
         ? Math.max(index - 1, 0)
         : Math.min(index + 1, maxIndex);
     setIndex(newIndex);
@@ -113,7 +117,7 @@ const SellersResources = () => {
         <div className="relative">
           {/* Scroll buttons */}
           <button
-            onClick={() => handleScroll('left')}
+            onClick={() => handleScroll("left")}
             disabled={index === 0}
             className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 bg-[#7800B0] rounded-full shadow-md p-2 text-white hover:bg-white hover:text-[#7800B0] disabled:opacity-30"
             aria-label="Scroll left"
@@ -134,7 +138,7 @@ const SellersResources = () => {
           </button>
 
           <button
-            onClick={() => handleScroll('right')}
+            onClick={() => handleScroll("right")}
             disabled={index >= maxIndex}
             className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 bg-[#7800B0] rounded-full shadow-md p-2 text-white hover:bg-white hover:text-[#7800B0] disabled:opacity-30"
             aria-label="Scroll right"
@@ -166,7 +170,11 @@ const SellersResources = () => {
               className="flex transition-transform duration-500 ease-in-out gap-6"
             >
               {cardData.map(({ imageUrl, reviewText }, i) => (
-                <CarReviewCard key={i} imageUrl={imageUrl} reviewText={reviewText} />
+                <CarReviewCard
+                  key={i}
+                  imageUrl={imageUrl}
+                  reviewText={reviewText}
+                />
               ))}
             </div>
           </div>

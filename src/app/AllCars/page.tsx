@@ -1,6 +1,6 @@
-import AllCarsListing from "@/components/AllCars/AllCarsListing";
-import ShopByPrice from "@/components/AllCars/ShopByPrice";
-import ReviewsSection from "@/components/AllCars/ReviewSection";
+import AllCarsListing from "@/app/AllCars/components/AllCarsListing";
+import ShopByPrice from "@/app/AllCars/components/ShopByPrice";
+import ReviewsSection from "@/app/AllCars/components/ReviewSection";
 
 const carMakes20 = [
   ["Lexus NX Hybrid vs Toyota RAV4 Hybrid", "Toyota Highlander Hybrid vs Lexus RX Hybrid", "Toyota Prius vs Toyota RAV4 Hybrid"],

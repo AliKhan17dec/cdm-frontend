@@ -1,4 +1,4 @@
-import CarDetailArchive from "@/components/CarDetailsArchive/ExtendableSideBar/CarLisiting";
+import CarDetailArchive from "@/app/CarDealArchive/components/ExtendableSideBar/CarLisiting";
 import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 export default function CarDealArchive() {
@@ -6,7 +6,7 @@ export default function CarDealArchive() {
     <>
       <NewCarHero
         title="Learn more about vehicle"
-        imageSrc="/Rectangle 17 (5).svg"
+        imageSrc="/HeroSectionsMainImages/comparecardetail.png"
         imageAlt="Shiny New Car"
       />
       <br />

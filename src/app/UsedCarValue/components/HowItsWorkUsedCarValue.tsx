@@ -55,7 +55,7 @@ export default function HowItsWorkUsedCar() {
       {/* Car Image */}
       <div className="absolute left-0 top-[550px]  md:top-[550px] lg:top-[250px] lg:w-[600px] w-[320px] h-auto pointer-events-none select-none">
         <Image
-          src="/png-transparent-hyundai-bmw-used-car-hatchback-voitur-mercedes-compact-car-sedan-car 1.svg"
+          src="/UsedCarsValue/png-transparent-hyundai-bmw-used-car-hatchback-voitur-mercedes-compact-car-sedan-car 1.png"
           alt="Car Image"
           width={600}
           height={600}

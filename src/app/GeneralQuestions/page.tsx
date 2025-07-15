@@ -1,4 +1,4 @@
-import CarForum from "@/components/GeneralPage/AllQuestionsPage";
+import CarForum from "@/app/GeneralQuestions/Components/AllQuestionsPage";
 import NewCarHero from "@/app/NewCar/components/NewCarHero";
 
 
@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <NewCarHero
         title="General Questions"
-        imageSrc="/GeneralQuestions/Rectangle 17 (4).svg"
+        imageSrc="/HeroSectionsMainImages/GeneralQuestions.png"
         imageAlt="Shiny New Car"
       />
       <CarForum />

@@ -1,8 +1,8 @@
-import ComapreCarCar from "@/components/CompareCars/CompareCarsHero";
+import ComapreCarCar from "@/app/CompareCar/components/CompareCarsHero";
 import ShoppingForUsedCar from "@/app/UsedCar/components/ShoppingForUsedCar";
 import { cards } from "../Data/BodyTypeData";
-import MostSearched from "@/components/CompareCars/MostSearched";
-import CarModels from "@/components/CompareCars/CarModels";
+import MostSearched from "@/app/CompareCar/components/MostSearched";
+import CarModels from "@/app/CompareCar/components/CarModels";
 
 const carMakes = [
   ["Toyota Camry vs Tesla Model 3", "Hyundai Kona Electric vs Kia Niro EV", "Hyundai Kona Electric vs Audi e-tron"],

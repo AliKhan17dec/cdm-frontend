@@ -30,7 +30,7 @@ const navLinks = {
   research: [
     { name: "Test drive reviews", href: "/TestDriveReviews" },
     { name: "Tips & advice", href: "/TipsAndAdvice" },
-    { name: "General questions", href: "#" },
+    { name: "General questions", href: "/GeneralQuestions" },
     { name: "Electric Cars", href: "/ElectricCar" },
     { name: "Compare Cars", href: "/CompareCar" },
   ],

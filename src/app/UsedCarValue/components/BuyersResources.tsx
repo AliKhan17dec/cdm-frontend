@@ -36,27 +36,27 @@ const BuyersResources = () => {
   const cardData = [
     {
       reviewText: 'Ford F-150 Buying Guide: Cost, Reliability, and the Best Years to Buy',
-      imageUrl: '/Rectangle 15 (7).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (1).png',
     },
     {
       reviewText: 'The New Cars still Widely Available Without Tariffs—For',
-      imageUrl: '/Rectangle 15 (8).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (2).png',
     },
     {
       reviewText: 'The Top Used Cars With the Best Gas Mileage in 2025',
-      imageUrl: '/Rectangle 15 (9).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (3).png',
     },
     {
       reviewText: 'The Best Boxy Cars and SUVs in 2025',
-      imageUrl: '/Rectangle 15 (10).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (4).png',
     },
     {
       reviewText: '2025 Nissan Rogue Review',
-      imageUrl: '/Rectangle 15 (7).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (2).png',
     },
     {
       reviewText: '2025 Nissan Leaf Review',
-      imageUrl: '/Rectangle 15 (7).svg',
+      imageUrl: '/UsedCarsValue/Rectangle 15 (3).png',
     },
   ];
 

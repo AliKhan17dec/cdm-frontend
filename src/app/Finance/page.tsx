@@ -1,8 +1,8 @@
-import FinanceCalculator from "@/components/Finance/FinanceCalculator";
-import FinanceContactSection from "@/components/Finance/FinanceContactSection";
-import FinanceFAQs from "@/components/Finance/FinanceFaqs";
-import FinanceFeatures from "@/components/Finance/FinanceFeatures";
-import FinanceHero from "@/components/Finance/FinanceHero";
+import FinanceCalculator from "@/app/Finance/components/FinanceCalculator";
+import FinanceContactSection from "@/app/Finance/components/FinanceContactSection";
+import FinanceFAQs from "@/app/Finance/components/FinanceFaqs";
+import FinanceFeatures from "@/app/Finance/components/FinanceFeatures";
+import FinanceHero from "@/app/Finance/components/FinanceHero";
 
 export default function Home() {
   return (
