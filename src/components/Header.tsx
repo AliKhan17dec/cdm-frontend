@@ -78,13 +78,13 @@ export default function Header() {
               width={260}
               height={70}
               priority
-              className="cursor-pointer w-[180px] h-[50px] lg:w-[180px] lg:h-[60px] xl:w-[260px] xl:h-[70px]"
+              className="cursor-pointer w-[180px] h-[50px] lg:w-[180px] lg:h-[60px] 2xl:w-[260px] 2xl:h-[70px]"
             />
           </Link>
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-10">
+        <div className="hidden lg:flex items-center justify-center gap-0 2xl:gap-10">
           <ul className="flex items-center gap-6 text-[#282828] text-[12px] xl:text-[16px] font-normal font-helvetica-now">
             {/* Buy Dropdown */}
             <li className="relative group cursor-pointer z-30">
