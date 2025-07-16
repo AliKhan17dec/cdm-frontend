@@ -61,10 +61,10 @@ const WhyDoMore: React.FC<WhyChooseProps> = ({
                 className="mb-4 object-contain"
                 // Optionally, you can add 'priority' or other Image props
               />
-              <div className="text-[#282828] font-bold text-lg md:text-xl mb-2 font-['Helvetica_Now_Display']">
+              <div className="text-[#282828] font-bold text-lg md:text-xl mb-2 font-geist-mono">
                 {title}
               </div>
-              <p className="text-[#555] text-sm md:text-base font-normal font-['Helvetica_Now_Display'] md:w-[300px]">
+              <p className="text-[#555] text-sm md:text-base font-normal font-geist-mono md:w-[300px]">
                 {description}
               </p>
             </div>

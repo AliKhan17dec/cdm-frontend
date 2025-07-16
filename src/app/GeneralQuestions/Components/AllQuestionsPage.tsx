@@ -148,10 +148,10 @@ export default function CarForum() {
               {["newest", "active", "unanswered"].map((tab) => (
                 <button
                   key={tab}
-                  className={`px-2 py-1 md:px-6 md:py-4 rounded-full transition ${
+                  className={`px-2 py-1 md:px-6 md:py-3 rounded-full transition ${
                     activeTab === tab
                       ? "bg-[#7800B0] text-white"
-                      : "bg-purple-100 text-[#7800B0]"
+                      : "bg-purple-100 text-[#626262]"
                   }`}
                   onClick={() => setActiveTab(tab)}
                 >
@@ -244,7 +244,7 @@ export default function CarForum() {
                 <ExpertCard key={expert.rank} {...expert} />
               ))}
             </div>
-            <button className="text-white w-1/3 mt-2 text-sm py-2 bg-[#7800B0] rounded-4xl">
+            <button className="text-white w-1/3 mt-2 text-sm py-3 bg-[#7800B0] rounded-4xl">
               View All
             </button>
           </div>

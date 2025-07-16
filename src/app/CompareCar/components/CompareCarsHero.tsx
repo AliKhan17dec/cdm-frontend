@@ -40,7 +40,7 @@ export default function CompareCars() {
 
                   {/* Dropdown 2 */}
                   <div className="relative">
-                    <select className="w-full bg-[#F1F1F1] text-black py-3 px-4 rounded-full focus:outline-none appearance-none">
+                    <select className="w-full bg-[#F1F1F1] text-[#626262] py-3 px-4 rounded-full focus:outline-none appearance-none">
                       <option>Choose a modal</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-xl pointer-events-none text-gray-500" />
@@ -48,7 +48,7 @@ export default function CompareCars() {
 
                   {/* Dropdown 3 */}
                   <div className="relative">
-                    <select className="w-full bg-[#F1F1F1] text-black py-3 px-4 rounded-full focus:outline-none appearance-none">
+                    <select className="w-full bg-[#F1F1F1] text-[#626262] py-3 px-4 rounded-full focus:outline-none appearance-none">
                       <option>Choose a year</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-xl pointer-events-none text-gray-500" />
@@ -74,7 +74,7 @@ export default function CompareCars() {
 
                   {/* Dropdown 2 */}
                   <div className="relative">
-                    <select className="w-full bg-[#F1F1F1] text-black py-3 px-4 rounded-full appearance-none focus:outline-none">
+                    <select className="w-full bg-[#F1F1F1] text-[#626262] py-3 px-4 rounded-full appearance-none focus:outline-none">
                       <option>Choose a modal</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-gray-500 pointer-events-none" />
@@ -82,7 +82,7 @@ export default function CompareCars() {
 
                   {/* Dropdown 3 */}
                   <div className="relative">
-                    <select className="w-full bg-[#F1F1F1] text-black py-3 px-4 rounded-full appearance-none focus:outline-none">
+                    <select className="w-full bg-[#F1F1F1] text-[#626262] py-3 px-4 rounded-full appearance-none focus:outline-none">
                       <option>Choose a year</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-xl text-gray-500 pointer-events-none" />

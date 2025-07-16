@@ -63,7 +63,7 @@ export default function ElectricCar() {
 
       {/* Dropdown 2 */}
       <div className="relative">
-        <select className="bg-[#EBEBEB] text-black py-3 px-4 rounded-full w-full focus:outline-none appearance-none">
+        <select className="bg-[#EBEBEB] text-[#626262] py-3 px-4 rounded-full w-full focus:outline-none appearance-none">
           <option>Choose a modal</option>
           <option>Honda</option>
           <option>Toyota</option>
@@ -74,7 +74,7 @@ export default function ElectricCar() {
 
       {/* Dropdown 3 */}
       <div className="relative">
-        <select className="bg-[#EBEBEB] text-black py-3 px-4 rounded-full w-full focus:outline-none appearance-none">
+        <select className="bg-[#EBEBEB] text-[#626262] py-3 px-4 rounded-full w-full focus:outline-none appearance-none">
           <option>Choose a year</option>
           <option>2025</option>
           <option>2020</option>

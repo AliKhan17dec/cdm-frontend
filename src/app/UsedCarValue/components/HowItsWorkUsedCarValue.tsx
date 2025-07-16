@@ -7,13 +7,14 @@ export default function HowItsWorkUsedCar() {
       <div className="relative bg-[#EFE3F5] w-full lg:max-w-[1000px] min-h-[500px] rounded-lg flex flex-col justify-center items-center px-6 py-12 -mt-20 lg:-mt-32">
         {/* Heading and subtext */}
         <div className="flex flex-col items-start gap-4 z-10 mb-10 w-full px-4 lg:px-[10rem] text-left">
-          <h2 className="text-[#282828] font-['Helvetica_Now_Display'] font-bold text-[36px] md:text-[42px] capitalize">
+          <h2 className="text-[#282828] font-geist-mono font-bold text-[36px] md:text-[42px] capitalize">
             How it works
           </h2>
-          <p className="text-[#626262] font-['Helvetica_Now_Display'] text-[16px] md:text-[20px] font-normal">
+          <p className="text-[#626262] font-geist-mono text-[16px] md:text-[20px] font-normal">
             Three easy steps to value your car.
+            <div className="w-36 h-1 bg-[#7800B0] mt-2 rounded-full" />
           </p>
-          <div className="w-24 h-1 bg-[#7800B0] mt-2 rounded-full" />
+          
         </div>
 
         {/* Timeline steps */}
@@ -33,7 +34,7 @@ export default function HowItsWorkUsedCar() {
 
               {/* Text for each step */}
               <div className="text-[#282828] max-w-xs">
-                <h3 className="font-semibold text-lg mb-1 font-['Helvetica_Now_Display']">
+                <h3 className="font-semibold text-lg mb-1 font-geist-mono">
                   {step === 1 && "Tell us about the car"}
                   {step === 2 && "Receive an estimate"}
                   {step === 3 && "Get ready to buy or sell"}

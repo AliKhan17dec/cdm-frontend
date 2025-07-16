@@ -50,9 +50,9 @@ export default function NewCarReliability() {
       </div>
 
       {/* Car image overlapping the left side */}
-      <div className="absolute left-0 top-[480px] sm:top-[350px] md:top-[150px] lg:w-[800px] w-[320px] h-auto pointer-events-none select-none">
+      <div className="absolute left-0 top-[420px] sm:top-[350px] md:top-[150px] lg:top-[250px] 2xl:top-[180px] lg:w-[800px] w-[320px] h-auto pointer-events-none select-none">
         <Image
-          src="/Group 12.svg"
+          src="/UsedCars/Group 12.png"
           alt="Car Image"
           width={800}
           height={800}

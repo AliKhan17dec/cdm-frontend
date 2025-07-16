@@ -17,7 +17,7 @@ const StartYourOnlineHero = () => {
       </div>
 
       {/* Search Form Section */}
-      <div className="relative z-10 mt-10 max-w-5xl mx-auto w-full px-4">
+      <div className="relative z-20 mt-10 max-w-5xl mx-auto w-full px-4">
         <div className="flex flex-col md:flex-row items-center justify-center bg-white shadow-lg overflow-hidden gap-4 p-4 sm:p-2 text-black md:h-[100px] rounded-t-2xl">
           <div className="flex flex-col sm:flex-row gap-4">
   <div className="relative flex-1">
@@ -61,7 +61,7 @@ const StartYourOnlineHero = () => {
         {/* Car Images */}
         <div className="absolute bottom-0 left-0 w-1/2 max-w-[300px] z-10">
           <Image
-            src="/Rectangle 17 (2).svg"
+            src="/UsedCarsValue/Rectangle 17 (1).png"
             alt="Green Truck"
             width={500}
             height={300}
@@ -70,7 +70,7 @@ const StartYourOnlineHero = () => {
         </div>
         <div className="absolute bottom-0 right-0 w-1/2 max-w-[300px] z-10">
           <Image
-            src="/Rectangle 18.svg"
+            src="/UsedCarsValue/Rectangle 18 (1).png"
             alt="Orange Truck"
             width={500}
             height={300}

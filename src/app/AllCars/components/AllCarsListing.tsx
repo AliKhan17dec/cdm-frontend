@@ -68,13 +68,13 @@ export default function CarMarketplace() {
           </button>
         </div>
         {/* Filter Buttons */}
-        <div className="flex mb-6 rounded-lg">
+        <div className="flex mb-6 rounded-2xl">
           <button
-            className={`px-4 py-2 text-sm font-medium border-r-[1px] border-[#626262] rounded-l-lg
+            className={`px-4 py-2 text-sm font-medium border-r-[1px] border-gray-200 rounded-l-lg
             ${
               active === "car"
                 ? "bg-[#7800B0] text-white"
-                : "bg-gray-200 text-gray-700"
+                : "bg-transparent text-[#626262]"
             }`}
             onClick={() => setActive("car")}
           >
@@ -85,18 +85,18 @@ export default function CarMarketplace() {
             ${
               active === "body"
                 ? "bg-[#7800B0] text-white"
-                : "bg-gray-200 text-gray-700"
+                : "bg-transparent text-[#626262]"
             }`}
             onClick={() => setActive("body")}
           >
             Body style
           </button>
           <button
-            className={`px-4 py-2 text-sm font-medium border-l-[1px] border-[#626262] rounded-r-lg
+            className={`px-4 py-2 text-sm font-medium border-l-[1px] border-gray-200 rounded-r-lg
             ${
               active === "price"
                 ? "bg-[#7800B0] text-white"
-                : "bg-gray-200 text-gray-700"
+                : "bg-transparent text-[#626262]"
             }`}
             onClick={() => setActive("price")}
           >

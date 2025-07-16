@@ -19,8 +19,9 @@ const BrowseCertifiedPreOwned = () => {
         {/* Title */}
         <h2 className="text-[#282828] font-geist-mono font-bold text-[28px] sm:text-[36px] md:text-[42px] mb-6">
           Browse Certified Pre-Owned Vehicles
+          <div className="w-16 sm:w-28 border-b-4 border-[#7800B0] mx-auto mb-7"></div>
         </h2>
-        <div className="w-16 sm:w-28 border-b-4 border-[#7800B0] mx-auto mb-7"></div>
+        
 
         {/* Paragraph */}
         <p className="text-[#626262] font-geist-mono text-[16px] font-normal mb-10 max-w-2xl mx-auto">

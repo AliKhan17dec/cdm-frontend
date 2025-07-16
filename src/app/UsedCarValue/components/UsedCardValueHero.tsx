@@ -13,11 +13,10 @@ const UsedCarValueHero = () => {
       {/* Heading Section */}
       <div className="text-center px-4">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-          Car Shopping The Express Way
+          Get Instant Offer
         </h2>
         <p className="text-[#626262] text-base sm:text-lg md:text-xl">
-          Get full vehicle history and schedule a test drive before heading to
-          the dealer.
+          Our car valuation tool is powered by data from over 4 million listings, helping you find the best price when selling, trading or buying a car.
         </p>
       </div>
 

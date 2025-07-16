@@ -32,7 +32,7 @@ const CertifiedPreOwnedSection = () => {
   ];
 
   return (
-    <div className="py-12 mt-10 md:mt-30 max-w-[1300px] flex justify-center items-center mx-auto">
+    <div className="max-md:pt-12 md:py-12 mt-10 md:mt-30 max-w-[1300px] flex justify-center items-center mx-auto">
       <div className="container mx-auto text-center">
         <h2 className="font-geist-mono font-bold text-[26px] md:text-[42px] text-gray-900 mb-10">
           Find Great Deals On Certified Pre-Owned Cars

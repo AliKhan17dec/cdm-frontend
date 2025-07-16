@@ -21,10 +21,10 @@ export default function CarArchiveHero({ car }: CarArchiveHeroProps) {
 
       {/* Title */}
       <div className="w-full max-w-7xl px-6 flex flex-col items-center">
-        <h1 className="text-2xl md:text-5xl font-bold text-black mb-6 text-center">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-10 font-geist-mono">
           {car.year} {car.make} {car.model}
         </h1>
-        <h2 className="text-2xl md:text-5xl font-semibold text-black text-center">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-gray-900 mb-10 font-geist-mono">
           Reviews, Pricing & Specs
         </h2>
       </div>

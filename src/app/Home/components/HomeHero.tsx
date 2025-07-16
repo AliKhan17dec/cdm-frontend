@@ -22,7 +22,7 @@ export default function HomeHero() {
 
       <div className="relative z-10 flex flex-col lg:flex-row h-full px-6 md:px-16 lg:px-32 pt-10 lg:pt-20 gap-10 lg:gap-0">
         {/* Left content */}
-        <div className="flex flex-col items-start gap-5 max-w-[700px]   ">
+        <div className="flex flex-col items-start gap-5 max-w-[700px]">
           <div className="border-[#7800B0] border-l-4 pl-4 py-4">
             <h1 className="text-[#282828] text-3xl sm:text-5xl lg:text-[40px] xl:text-[50px] 2xl:text-[60px] font-bold leading-tight capitalize font-['Helvetica Now']">
               Car Selling Your Way
@@ -36,7 +36,7 @@ export default function HomeHero() {
         </div>
 
         {/* Car image */}
-        <div className="absolute  top-[180px] sm:top-[200px] md:top-32 xl:top-5 right-0 w-full sm:w-[600px] md:w-[800px] lg:w-[1000px] h-[300px] lg:h-[700px] pointer-events-none">
+        <div className="absolute top-[180px] sm:top-[200px] md:top-32 xl:top-5 right-0 w-full sm:w-[600px] md:w-[800px] lg:w-[1000px] h-[300px] lg:h-[700px] pointer-events-none">
           <div className="relative w-full h-full">
             <Image
               src="/Home/Car png 01 1.png"
@@ -49,8 +49,8 @@ export default function HomeHero() {
         </div>
 
         {/* Form */}
-        <div className="relative lg:absolute bottom-[-100px] z-20 w-full sm:w-[400px] mt-[200px] sm:mt-[140px] md:mt-[180px] lg:mt-[200px]">
-          <div className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-4">
+        <div className="relative lg:absolute bottom-[-100px] z-20 w-full sm:w-[400px] mt-[200px] sm:mt-[140px] md:mt-[180px] lg:mt-[200px] ">
+          <div className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-4 ">
             {/* Tabs */}
             <div className="flex bg-[#F8F8F8] p-1 rounded-full">
               <button
@@ -76,19 +76,19 @@ export default function HomeHero() {
             {/* Conditional Fields */}
             {activeTab === "Buy" ? (
               <>
-                <div className="relative w-full">
-      {/* Select with custom dropdown icon */}
-      <select className="bg-[#F1F1F1] text-black py-3 px-4 pr-10 rounded-full w-full focus:outline-none appearance-none">
-        <option>License Plate</option>
-        <option>ABC-123</option>
-        <option>XYZ-789</option>
-      </select>
+                <div className="relative w-full ">
+                  {/* Select with custom dropdown icon */}
+                  <select className="bg-[#F1F1F1] text-black py-3 px-4 pr-10 rounded-full w-full focus:outline-none appearance-none">
+                    <option>License Plate</option>
+                    <option>ABC-123</option>
+                    <option>XYZ-789</option>
+                  </select>
 
-      {/* Custom dropdown icon */}
-      <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-black">
-        <FaChevronDown size={13} />
-      </span>
-    </div>
+                  {/* Custom dropdown icon */}
+                  <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-black">
+                    <FaChevronDown size={13} />
+                  </span>
+                </div>
 
                 <input
                   type="text"
@@ -152,22 +152,28 @@ export default function HomeHero() {
               </>
             )}
 
-            {/* Bottom Row: State + Button */}
-            <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md mx-auto">
-              <div className="relative w-full sm:w-1/2">
-                <select className="bg-[#F1F1F1] text-black py-3 px-4 pr-10 rounded-3xl w-full focus:outline-none appearance-none">
-                  <option>State</option>
-                  <option>Sindh</option>
-                  <option>Punjab</option>
-                </select>
+            {/* Bottom Row: State + Button (Only in Buy Tab) */}
 
-                {/* Custom Icon */}
-                <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-black">
-                  <FaChevronDown size={13} />{" "}
-                  {/* Use any icon size that fits */}
-                </span>
-              </div>
-              <Button className="text-center py-3 px-4 rounded-3xl w-full sm:w-1/2 font-semibold">
+            <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md mx-auto">
+              {activeTab === "Buy" && (
+                <div className="relative w-full sm:w-1/2">
+                  <select className="bg-[#F1F1F1] text-black py-3 px-4 pr-10 rounded-3xl w-full focus:outline-none appearance-none">
+                    <option>State</option>
+                    <option>Sindh</option>
+                    <option>Punjab</option>
+                  </select>
+
+                  {/* Custom Icon */}
+                  <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-black">
+                    <FaChevronDown size={13} />
+                  </span>
+                </div>
+              )}
+              <Button
+                className={`text-center py-3 px-4 rounded-3xl font-semibold ${
+                  activeTab === "Sell/Trades" ? "w-full" : "w-1/2"
+                }`}
+              >
                 Get Your Offers
               </Button>
             </div>

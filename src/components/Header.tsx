@@ -23,7 +23,7 @@ const navLinks = {
   ],
   otherLinks: [
     { name: "Finance", href: "/Finance" },
-    { name: "Vehicle Description", href: "#" },
+    { name: "Vehicle Description", href: "/CarDealArchive" },
     { name: "PNL Deals", href: "/PNL" },
     { name: "Demo Vehicles", href: "/DemoCars" },
   ],

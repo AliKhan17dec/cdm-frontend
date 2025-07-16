@@ -23,9 +23,9 @@ export default function SellYourCarYourSelf() {
       </div>
 
       {/* Car image overlapping left side */}
-      <div className="absolute left-0 top-[400px] sm:top-[350px] md:top-[250px] lg:w-[600px] w-[320px] h-auto pointer-events-none select-none">
+      <div className="absolute left-0 top-[380px] sm:top-[300px] md:top-[250px] lg:w-[600px] w-[320px] h-auto pointer-events-none select-none">
         <Image
-          src="/Group 12.svg"
+          src="/UsedCars/Group 12.png"
           alt="Car Image"
           width={600}
           height={600}

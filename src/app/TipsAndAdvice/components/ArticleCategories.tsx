@@ -4,8 +4,8 @@ export default function ArticleCategories() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 mt-20">
       <div className="text-center mb-8">
-        <h2 className="text-2xl font-medium text-gray-800">Article Categories</h2>
-        <div className="h-1 w-14 bg-[#7800B0] mx-auto mt-2"></div>
+        <h2 className="self-stretch text-[#282828] text-center font-geist-mono font-bold text-[26px] md:text-[42px] capitalize ">Article Categories</h2>
+        <div className="h-1 w-34 bg-[#7800B0] mx-auto"></div>
       </div>
 
       {/* First row: 3 cards centered */}
