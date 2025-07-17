@@ -1,4 +1,4 @@
-import Dashboard from "./Components/Dashboard";
+import Dashboard from "./Dashboard/page";
 
 export default function AdminPanel() {
   return (
