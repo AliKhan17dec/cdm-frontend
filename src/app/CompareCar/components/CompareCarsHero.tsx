@@ -2,6 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import Button from "../../../components/Button";
+import Link from "next/link";
 
 export default function CompareCars() {
   return (
@@ -94,9 +95,11 @@ export default function CompareCars() {
 
           {/* Button */}
           <div className="mt-8">
+          <Link href="/CompareCarDetail">
             <Button className="w-full bg-[#7800B0] text-white text-base sm:text-lg py-3 rounded-full font-semibold">
               Start Comparison
             </Button>
+          </Link>
           </div>
         </div>
       </div>

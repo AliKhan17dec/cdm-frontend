@@ -51,22 +51,20 @@ const SideBar = () => {
           {navigationItems.map((item, index) => {
             const isActive = pathname === item.link; // Check if the current route matches the item's link
             return (
-              <div
-                key={index}
-                className={`flex items-center gap-3 px-3 py-2 text-gray-300 rounded-lg ${
-                  isActive ? "bg-[rgba(120,0,176,0.50)]" : "hover:bg-slate-700"
-                }`}
-              >
-                <div
-                key={index}
-                className={`w-4 h-4  rounded ${
-                  isActive ? "bg-[#7800B0]" : "bg-gray-500"
-                }`}
-              ></div>
-                <Link href={item.link} className="text-[12px]">
-                  {item.name}
-                </Link>
-              </div>
+              <Link href={item.link} key={index} passHref>
+  <div
+    className={`flex items-center gap-3 px-3 py-2 text-gray-300 rounded-lg cursor-pointer ${
+      isActive ? "bg-[rgba(120,0,176,0.50)]" : "hover:bg-slate-700"
+    }`}
+  >
+    <div
+      className={`w-4 h-4 rounded ${
+        isActive ? "bg-[#7800B0]" : "bg-gray-500"
+      }`}
+    ></div>
+    <span className="text-[12px]">{item.name}</span>
+  </div>
+</Link>
             );
           })}
         </div>

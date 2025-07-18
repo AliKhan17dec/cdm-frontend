@@ -11,6 +11,7 @@ const carMakes20 = [
 
 
 export default function Certified() {
+  console.log("Rendered on SERVER"); 
   return (
     <>
       <AllCarsListing />

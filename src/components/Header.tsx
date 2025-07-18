@@ -8,6 +8,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 
 const navLinks = {
   buy: [
+    { name: "All Cars", href: "/AllCars" },
     { name: "Used Cars", href: "/UsedCar" },
     { name: "New Cars", href: "/NewCar" },
     { name: "Certified Cars", href: "/Certified" },
@@ -33,6 +34,7 @@ const navLinks = {
     { name: "General questions", href: "/GeneralQuestions" },
     { name: "Electric Cars", href: "/ElectricCar" },
     { name: "Compare Cars", href: "/CompareCar" },
+    { name: "Price trends", href: "/PriceTrends" },
   ],
 };
 
@@ -90,30 +92,32 @@ export default function Header() {
             <li className="relative group cursor-pointer z-30">
               <span className="hover:text-[#7800B0] transition">Buy</span>
               <ul className="absolute left-0 top-full mt-2 w-56 bg-white border border-gray-300 shadow-lg rounded-xl z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200">
-                {navLinks.buy.map((link, idx) => (
-                  <li
-                    key={idx}
-                    className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer"
-                  >
-                    <Link href={link.href}>{link.name}</Link>
-                  </li>
-                ))}
-              </ul>
+  {navLinks.buy.map((link, idx) => (
+    // Wrap the entire <li> with <Link>
+    <Link href={link.href} key={idx}>
+      <li className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer">
+        {link.name}
+      </li>
+    </Link>
+  ))}
+</ul>
+
             </li>
 
             {/* Sell Dropdown */}
             <li className="relative group cursor-pointer z-30">
               <span className="hover:text-[#7800B0] transition">Sell</span>
               <ul className="absolute left-0 top-full mt-2 w-56 bg-white border border-gray-300 shadow-lg rounded-xl z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200">
-                {navLinks.sell.map((link, idx) => (
-                  <li
-                    key={idx}
-                    className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer"
-                  >
-                    <Link href={link.href}>{link.name}</Link>
-                  </li>
-                ))}
-              </ul>
+  {navLinks.sell.map((link, idx) => (
+    // Wrap the entire <li> with <Link>
+    <Link href={link.href} key={idx}>
+      <li className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer">
+        {link.name}
+      </li>
+    </Link>
+  ))}
+</ul>
+
             </li>
 
             {/* Non-dropdown Links */}
@@ -130,15 +134,16 @@ export default function Header() {
             <li className="relative group cursor-pointer z-30">
               <span className="hover:text-[#7800B0] transition">Research</span>
               <ul className="absolute left-0 top-full mt-2 w-56 bg-white border border-gray-300 shadow-lg rounded-xl z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200">
-                {navLinks.research.map((link, idx) => (
-                  <li
-                    key={idx}
-                    className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer"
-                  >
-                    <Link href={link.href}>{link.name}</Link>
-                  </li>
-                ))}
-              </ul>
+  {navLinks.research.map((link, idx) => (
+    // Wrap the entire <li> with <Link>
+    <Link href={link.href} key={idx}>
+      <li className="px-4 py-2 hover:bg-[#EFE3F5] cursor-pointer">
+        {link.name}
+      </li>
+    </Link>
+  ))}
+</ul>
+
             </li>
           </ul>
 
