@@ -9,7 +9,7 @@ const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
 
 export default function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdminPanel = pathname?.startsWith('/AdminPanel'); // Check if it's AdminPanel
+  const isAdminPanel = pathname?.startsWith('/AdminPanel') || pathname?.startsWith('/DealerPortal'); // Check if it's AdminPanel
 
   return (
     <>
