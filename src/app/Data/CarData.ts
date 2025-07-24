@@ -4,7 +4,8 @@ export interface CarListing {
   year: number;
   make: string;
   model: string;
-  price: string;
+  price: number;
+  averageprice: number;
   originalPrice: string;
   mileage: string;
   engine: string;
@@ -38,8 +39,8 @@ export interface CarListing {
     cargoVolume: string;
   };
 
-  safety: string[];      // e.g. ["ABS Brakes", "Blind Spot Monitoring", ...]
-  options: string[];     // e.g. ["Bluetooth", "Navigation System", ...]
+  safety: string[]; // e.g. ["ABS Brakes", "Blind Spot Monitoring", ...]
+  options: string[]; // e.g. ["Bluetooth", "Navigation System", ...]
   location: string;
   images: string[];
   isFavorited: boolean;
@@ -49,6 +50,18 @@ export interface CarListing {
   dealAmountBelowMarket?: string;
   sponsored: string;
   features: string;
+
+  history: {
+    accidentCount: number;
+    ownerCount: number;
+    hasCleanTitle: boolean;
+  };
+  safetyRatings: {
+    overall: number; // e.g. 4 or 5
+    side: number;
+    frontal: number;
+    rollover: number;
+  };
 }
 
 export const carListings: CarListing[] = [
@@ -58,7 +71,8 @@ export const carListings: CarListing[] = [
     year: 2018,
     make: "Honda",
     model: "CR-V EX-L AWD",
-    price: "$17,995",
+    price: 17995,
+    averageprice: 19995,
     originalPrice: "$600/mo",
     mileage: "27,098 mi",
     engine: "190 hp 1.5L I4",
@@ -96,7 +110,7 @@ export const carListings: CarListing[] = [
       "Backup Camera",
       "Front Side Airbags",
       "Blind Spot Monitoring",
-      "Passenger Airbag"
+      "Passenger Airbag",
     ],
     options: [
       "Alloy Wheels",
@@ -105,7 +119,7 @@ export const carListings: CarListing[] = [
       "Remote Start",
       "Heated Seats",
       "Sunroof/Moonroof",
-      "Leather Seats"
+      "Leather Seats",
     ],
     location: "Inwood, NY (20 mi away)",
     images: [
@@ -113,7 +127,7 @@ export const carListings: CarListing[] = [
       "/AllCars/Rectangle 37 (1).svg",
       "/AllCars/Rectangle 37.svg",
       "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
+      "/AllCars/Rectangle 37.svg",
     ],
     isFavorited: false,
     deal: "Great Deal",
@@ -121,7 +135,19 @@ export const carListings: CarListing[] = [
     dealerReviewCount: 17,
     dealAmountBelowMarket: "$1,552 below market",
     sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more"
+    features: "Adaptive Cruise Control • Alloy Wheels • & more",
+
+    history: {
+      accidentCount: 0,
+      ownerCount: 1,
+      hasCleanTitle: false,
+    },
+    safetyRatings: {
+      overall: 4,
+      side: 5,
+      frontal: 4,
+      rollover: 2,
+    },
   },
   {
     id: 2,
@@ -129,7 +155,8 @@ export const carListings: CarListing[] = [
     year: 2020,
     make: "Suzuki",
     model: "CR-V EX-L AWD",
-    price: "$17,999",
+    price: 27995,
+    averageprice: 19985,
     originalPrice: "$600/mo",
     mileage: "27,096 mi",
     engine: "190 hp 1.5L I4",
@@ -167,7 +194,7 @@ export const carListings: CarListing[] = [
       "Backup Camera",
       "Front Side Airbags",
       "Blind Spot Monitoring",
-      "Passenger Airbag"
+      "Passenger Airbag",
     ],
     options: [
       "Alloy Wheels",
@@ -176,7 +203,7 @@ export const carListings: CarListing[] = [
       "Remote Start",
       "Heated Seats",
       "Sunroof/Moonroof",
-      "Leather Seats"
+      "Leather Seats",
     ],
     location: "Inwood, NY (20 mi away)",
     images: [
@@ -184,7 +211,7 @@ export const carListings: CarListing[] = [
       "/AllCars/Rectangle 37 (1).svg",
       "/AllCars/Rectangle 37.svg",
       "/AllCars/Rectangle 37.svg",
-      "/AllCars/Rectangle 37.svg"
+      "/AllCars/Rectangle 37.svg",
     ],
     isFavorited: false,
     deal: "Great Deal",
@@ -192,6 +219,19 @@ export const carListings: CarListing[] = [
     dealerReviewCount: 17,
     dealAmountBelowMarket: "$1,552 below market",
     sponsored: "Sponsored by Avis Chevrolet",
-    features: "Adaptive Cruise Control • Alloy Wheels • & more"
+    features: "Adaptive Cruise Control • Alloy Wheels • & more",
+
+    history: {
+      accidentCount: 0,
+      ownerCount: 2,
+      hasCleanTitle: true,
+    },
+
+    safetyRatings: {
+      overall: 4,
+      side: 5,
+      frontal: 4,
+      rollover: 3,
+    },
   },
 ];

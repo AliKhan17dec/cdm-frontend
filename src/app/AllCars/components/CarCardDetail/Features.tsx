@@ -4,7 +4,40 @@ import { FaLocationDot } from "react-icons/fa6";
 import { IoMdCall } from "react-icons/io";
 import type { CarListing } from "@/app/Data/CarData"; // Fix the path as needed
 
+const StarRating = ({ rating }: { rating: number }) => (
+  <span className="inline-flex">
+    {[1, 2, 3, 4, 5].map((i) => (
+      <svg
+        key={i}
+        className={`w-5 h-5 ${
+          i <= rating ? "text-[#7800B0]" : "text-gray-300"
+        }`}
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <polygon points="10,1 12.59,6.51 18.51,7.27 14,11.46 15.18,17.27 10,14.14 4.82,17.27 6,11.46 1.49,7.27 7.41,6.51" />
+      </svg>
+    ))}
+  </span>
+);
+
 export default function CarDetailsSection({ car }: { car: CarListing }) {
+  const price = Number(car.price); // e.g. 22,000
+  const average = Number(car.averageprice); // e.g. 24,000
+
+  // Clamp distance to ±30% of the bar (so markers don’t go off edge)
+  const MAX_OFFSET = 0.4; // 40% of bar width to either side
+
+  const priceOffset = (() => {
+    if (!price || !average) return 0;
+    // (price - average) / average = e.g. -0.083 if $22k vs $24k
+    let diff = (price - average) / average;
+    // Clamp between -MAX_OFFSET and +MAX_OFFSET
+    if (diff < -MAX_OFFSET) diff = -MAX_OFFSET;
+    if (diff > MAX_OFFSET) diff = MAX_OFFSET;
+    return diff;
+  })();
+
   return (
     <div className=" md:mx-10 lg:mx-24 p-6 grid grid-cols-1 md:grid-cols-5  text-sm text-gray-800">
       {/* Left Section */}
@@ -213,33 +246,32 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           </div>
         </div>
 
-        {/* Safety */}
         <div>
           <h2 className="font-semibold text-2xl mb-6">Safety</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-[#7800B0] text-[20px] font-semibold">
-            <span>
+            <span className="items-center flex">
               <span className="text-black text-[15px]">
                 NHTSA overall safety rating:
               </span>
-              ★★★★★
+              <StarRating rating={car.safetyRatings.overall} />
             </span>
-            <span>
+            <span className="items-center flex">
               <span className="text-black text-[15px]">
                 NHTSA side crash rating:
               </span>
-              ★★★★★
+              <StarRating rating={car.safetyRatings.side} />
             </span>
-            <span>
+            <span className="items-center flex">
               <span className="text-black text-[15px]">
                 NHTSA frontal crash rating:
               </span>
-              ★★★★★
+              <StarRating rating={car.safetyRatings.frontal} />
             </span>
-            <span>
+            <span className="items-center flex">
               <span className="text-black text-[15px]">
                 NHTSA rollover rating:
               </span>
-              ★★★★★
+              <StarRating rating={car.safetyRatings.rollover} />
             </span>
             {/* Dynamic Safety Items */}
             {car.safety.map((item, idx) => (
@@ -356,19 +388,27 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
             {/* Clean title */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
               <Image
-                src="/AllCars/icons/Group (1).png" // ✅ place this in /public/images/
+                src="/AllCars/icons/Group (1).png"
                 alt="Check Icon"
                 width={34}
                 height={34}
                 className="w-8 h-8"
               />
               <div className="text-[15px]">
-                <div className="text-black font-semibold">Clean title</div>
-                <div className="text-sm text-gray-600">No issues reported.</div>
+                <div className="text-black font-semibold">
+                  {car.history.hasCleanTitle
+                    ? "Clean title"
+                    : "Title issue reported"}
+                </div>
+                <div className="text-sm text-gray-600">
+                  {car.history.hasCleanTitle
+                    ? "No issues reported."
+                    : "Title issues reported."}
+                </div>
               </div>
             </div>
 
-            {/* 0 accidents */}
+            {/* Accident report */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
               <Image
                 src="/AllCars/icons/Group (1).png"
@@ -379,15 +419,18 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               />
               <div className="text-[15px]">
                 <div className="text-black font-semibold">
-                  0 accidents reported
+                  {car.history.accidentCount} accident
+                  {car.history.accidentCount !== 1 ? "s" : ""} reported
                 </div>
                 <div className="text-sm text-gray-600">
-                  No accidents or damage reported.
+                  {car.history.accidentCount === 0
+                    ? "No accidents or damage reported."
+                    : `${car.history.accidentCount} incident(s) on record.`}
                 </div>
               </div>
             </div>
 
-            {/* 2 previous owners */}
+            {/* Previous owners */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
               <Image
                 src="/AllCars/icons/ic_twotone-sync-problem.png"
@@ -398,10 +441,12 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               />
               <div className="text-[15px]">
                 <div className="text-black font-semibold">
-                  2 previous owners
+                  {car.history.ownerCount} previous owner
+                  {car.history.ownerCount !== 1 ? "s" : ""}
                 </div>
                 <div className="text-sm text-gray-600">
-                  Vehicle has 2 previous owners.
+                  Vehicle has {car.history.ownerCount} previous owner
+                  {car.history.ownerCount !== 1 ? "s" : ""}.
                 </div>
               </div>
             </div>
@@ -427,111 +472,48 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
 
         {/* Pricing */}
 
-        <div className="max-w-5xl mx-auto mt-12 px-4">
-          <h2 className="font-semibold text-2xl mb-4">Pricing</h2>
+        <div className="relative w-full h-44">
+          {/* Horizontal bar */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 bg-black h-1.5 w-11/12 rounded-full"></div>
 
-          {/* Price and Label */}
-          <div className="relative w-full h-44">
-            {/* Horizontal bar */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 bg-black h-1.5 w-11/12 rounded-full"></div>
-
-            {/* Price marker with "Great Deal" label */}
-            <div className="absolute left-[25%] bottom-1/2 -translate-x-1/2 flex flex-col items-center">
-              <div className="text-[#7800B0] font-bold text-2xl">
-                {car.price}
-              </div>
-              <div className="flex items-center text-green-600 font-semibold text-sm mt-1">
-                <svg
-                  className="w-4 h-4 text-green-600 mr-1"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span>Great Deal</span>
-              </div>
-              <div className="bg-black w-[2px] h-4 my-0.5"></div>
-              <div className="h-3 w-3 bg-black rounded-full"></div>
+          {/* Price marker (dynamic position) */}
+          <div
+            className="absolute bottom-1/2 flex flex-col items-center transition-all duration-500"
+            style={{
+              left: `calc(50% + ${priceOffset * 100}% )`, // 50% is center, add offset in percent
+              transform: "translateX(-50%)",
+            }}
+          >
+            <div className="text-[#7800B0] font-bold text-2xl">
+              ${car.price}
             </div>
-
-            {/* Average market price marker */}
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 flex flex-col items-center">
-              <div className="h-3 w-3 bg-black rounded-full"></div>
-              <div className="bg-black w-[2px] h-4 my-0.5"></div>
-              <div className="font-bold">$19,547</div>
-              <div className="text-sm text-gray-600 mt-1">
-                Avg. market price (IMV)
-              </div>
+            <div className="flex items-center text-green-600 font-semibold text-sm mt-1">
+              <svg
+                className="w-4 h-4 text-green-600 mr-1"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span>{car.deal}</span>
             </div>
+            <div className="bg-black w-[2px] h-4 my-0.5"></div>
+            <div className="h-3 w-3 bg-black rounded-full"></div>
           </div>
 
-          {/* Market Price Note */}
-          <p className="text-sm mb-6">
-            <span className="text-[#7800B0] font-semibold">
-              This car is $1,552 below market price.
-            </span>{" "}
-            We compared this car with similar 2018 Honda CR-V based on price,
-            mileage, features, condition, dealer reputation, and other factors.
-          </p>
-
-          {/* Extra Tags */}
-          <div className="space-y-6">
-            {/* Selling Slowly */}
-            <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/ri_slow-down-fill.png"
-                alt="Slow"
-                width={34}
-                height={34}
-              />
-              <div>
-                <div className="font-semibold text-sm text-black">
-                  Selling slowly
-                </div>
-                <p className="text-sm text-gray-600">
-                  On the market longer than average. There may be flexibility on
-                  price.
-                </p>
-              </div>
-            </div>
-
-            {/* No price changes */}
-            <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/solar_tag-price-linear.png"
-                alt="Price tag"
-                width={34}
-                height={34}
-              />
-              <div>
-                <div className="font-semibold text-sm text-black">
-                  No price changes
-                </div>
-              </div>
-            </div>
-
-            {/* Days at Dealership */}
-            <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/uiw_date.png"
-                alt="Calendar"
-                width={34}
-                height={34}
-              />
-              <div>
-                <div className="font-semibold text-sm text-black">
-                  100 days at this dealership
-                </div>
-                <p className="text-sm text-gray-600">
-                  100 days on CarGurus · 9 saves
-                </p>
-              </div>
+          {/* Average market price marker (always center) */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 flex flex-col items-center">
+            <div className="h-3 w-3 bg-black rounded-full"></div>
+            <div className="bg-black w-[2px] h-4 my-0.5"></div>
+            <div className="font-bold">${car.averageprice}</div>
+            <div className="text-sm text-gray-600 mt-1">
+              Avg. market price (IMV)
             </div>
           </div>
         </div>

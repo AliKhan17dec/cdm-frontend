@@ -10,8 +10,8 @@ const dealIconMap: Record<string, string> = {
   "Good Deal": "/icons/Good Deal.svg",
   "Fair Deal": "/icons/Fair Deal.svg",
   "High Priced": "/icons/High Priced.svg",
-  "Overpriced": "/icons/Overpriced.svg",
-  "Uncertain": "/icons/Uncertain.svg",
+  Overpriced: "/icons/Overpriced.svg",
+  Uncertain: "/icons/Uncertain.svg",
   "No Rating": "/icons/No Rating.svg",
 };
 
@@ -49,11 +49,7 @@ export default function CarCardGrid() {
   const getPagination = () => {
     const pages = [];
     for (let i = 1; i <= totalPages; i++) {
-      if (
-        i === 1 ||
-        i === totalPages ||
-        Math.abs(i - currentPage) <= 1
-      ) {
+      if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
         pages.push(i);
       } else if (
         (i === currentPage - 2 && currentPage > 3) ||
@@ -72,7 +68,8 @@ export default function CarCardGrid() {
   return (
     <div className="w-full flex flex-col items-center">
       {/* Card Grid */}
-      <div className="grid 
+      <div
+        className="grid 
         grid-cols-1 
         sm:grid-cols-2
         md:grid-cols-1
@@ -84,7 +81,8 @@ export default function CarCardGrid() {
         [@media(min-width:2700px)]:grid-cols-7 
         gap-6
         place-items-center
-        w-full">
+        w-full"
+      >
         {paginatedCars.map((car) => (
           <Link
             href={`/AllCars/${car.id}`}
@@ -94,11 +92,16 @@ export default function CarCardGrid() {
           >
             <div className="w-[280px] h-[500px] 2xl:w-[300px] 2xl:h-[510px] bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden group-hover:shadow-lg transition-shadow flex flex-col">
               <div className="relative mt-4 px-2">
-                <img
+                <Image
                   src={car.images[0] || "/placeholder.svg"}
                   alt={`${car.year} ${car.make} ${car.model}`}
+                  width={400} // or any suitable width
+                  height={150} // should match your intended aspect ratio
                   className="w-full h-[150px] object-cover rounded-lg"
+                  style={{ objectFit: "cover" }} // for good measure with Next.js
+                  priority // optional: if above the fold, for faster loading
                 />
+
                 <button className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-sm hover:bg-gray-50">
                   <HeartIcon className="h-5 w-5 text-gray-400" />
                 </button>
@@ -115,7 +118,7 @@ export default function CarCardGrid() {
                         {car.mileage}
                       </span>
                       <span className="text-[24px] font-bold text-[#7800B0] leading-tight">
-                        {car.price}
+                        ${car.price}
                       </span>
                     </div>
                     <div className="flex justify-between items-baseline mt-1">
@@ -131,7 +134,9 @@ export default function CarCardGrid() {
                 <div className="flex justify-end mb-3">
                   <div className="flex items-center gap-1">
                     <Image
-                      src={dealIconMap[car.deal ?? ""] || "/icons/default-deal.svg"}
+                      src={
+                        dealIconMap[car.deal ?? ""] || "/icons/default-deal.svg"
+                      }
                       alt={car.deal || "Deal icon"}
                       width={18}
                       height={18}
@@ -141,9 +146,7 @@ export default function CarCardGrid() {
                     </span>
                   </div>
                 </div>
-                <p className="text-[15px] text-gray-600 mb-4">
-                  {car.features}
-                </p>
+                <p className="text-[15px] text-gray-600 mb-4">{car.features}</p>
                 <div className="flex gap-6 mb-3 flex-col xs:flex-row">
                   <button className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors">
                     Request info
