@@ -168,7 +168,7 @@ export default function Header() {
           </div>
 
           {/* Auth Button */}
-          <Link href="/Auth/Register" passHref>
+          <Link href="/Auth/login" passHref>
   <button className="ml-6 flex items-center px-2 xl:px-6 py-2 rounded-full border border-[#7800B0] bg-[#7800B0] text-white text-[12px] xl:text-[16px] font-medium hover:bg-[#EFE3F5] hover:border-[#7800B0] hover:text-[#7800B0] transition-colors duration-300">
     Sign In / Register
   </button>

@@ -11,15 +11,18 @@ import { IoStar as StarIcon } from "react-icons/io5";
 import { AiOutlineExclamationCircle } from "react-icons/ai";
 import { IoChevronBackOutline } from "react-icons/io5";
 
-import { carListings } from "@/app/Data/CarData";
+import { fetchListingById } from "@/lib/api"; // << IMPORT API FUNCTION
 
 import NotifyMe from "@/app/AllCars/components/CarCardDetail/NotifyMe";
 import CarDetailsSection from "@/app/AllCars/components/CarCardDetail/Features";
 
 export default function CarDetails() {
   const params = useParams();
-  const id = Number(params?.id);
-  const car = carListings.find((c) => c.id === id);
+  const id = params?.id as string;
+
+  const [car, setCar] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const [activeImage, setActiveImage] = useState(0);
   const [thumbnailPage, setThumbnailPage] = useState(0);
@@ -35,18 +38,42 @@ export default function CarDetails() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  if (!car) return notFound();
+  useEffect(() => {
+    if (!id) return;
+    setLoading(true);
+    fetchListingById(id)
+      .then((data) => {
+        setCar(data);
+        setError(null);
+      })
+      .catch((err) => {
+        setError("Listing not found");
+        setCar(null);
+      })
+      .finally(() => setLoading(false));
+  }, [id]);
 
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div>Loading...</div>
+      </div>
+    );
+  }
+
+  if (error || !car) {
+    notFound();
+  }
+
+  // Thumbnails logic
+  const images = car.images || [];
   const startIndex = thumbnailPage * thumbnailsPerPage;
-  const visibleThumbnails = car.images.slice(
-    startIndex,
-    startIndex + thumbnailsPerPage
-  );
+  const visibleThumbnails = images.slice(startIndex, startIndex + thumbnailsPerPage);
 
   return (
     <div>
-      <main className="min-h-screen bg-white flex flex-col items-center justify-start py-6 px-2  overflow-x-hidden max-md:px-2 max-lg:px-10 ">
-        <div className="w-full max-w-[1300px]  mb-2">
+      <main className="min-h-screen bg-white flex flex-col items-center justify-start py-6 px-2 overflow-x-hidden max-md:px-2 max-lg:px-10">
+        <div className="w-full max-w-[1300px] mb-2">
           <Link
             href="/AllCars"
             className="flex items-center text-[14px] text-[#7800B0] font-bold hover:underline"
@@ -64,15 +91,13 @@ export default function CarDetails() {
               <button
                 className="p-1 w-8 h-8 flex items-center justify-center"
                 disabled={thumbnailPage === 0}
-                onClick={() =>
-                  setThumbnailPage((prev) => Math.max(prev - 1, 0))
-                }
+                onClick={() => setThumbnailPage((prev) => Math.max(prev - 1, 0))}
               >
                 <ChevronUp className="w-8 h-8 text-[#7800B0]" />
               </button>
 
               <div className="flex sm:flex-row md:flex-col gap-2 overflow-x-auto">
-                {visibleThumbnails.map((img, i) => {
+                {visibleThumbnails.map((img: string, i: number) => {
                   const actualIndex = startIndex + i;
                   return (
                     <button
@@ -99,9 +124,7 @@ export default function CarDetails() {
 
               <button
                 className="p-1 w-8 h-8 flex items-center justify-center"
-                disabled={
-                  (thumbnailPage + 1) * thumbnailsPerPage >= car.images.length
-                }
+                disabled={(thumbnailPage + 1) * thumbnailsPerPage >= images.length}
                 onClick={() => setThumbnailPage((prev) => prev + 1)}
               >
                 <ChevronDown className="w-8 h-8 text-[#7800B0]" />
@@ -111,10 +134,10 @@ export default function CarDetails() {
             {/* Main Image */}
             <div className="rounded-xl overflow-hidden w-full h-[300px] sm:h-[400px] md:w-[580px] md:h-[435px] relative">
               <Image
-                src={car.images[activeImage]}
+                src={images[activeImage]}
                 alt="Main car"
                 fill
-                className="object-contain p-2" // adds padding and prevents cut
+                className="object-contain p-2"
                 sizes="(max-width: 768px) 100vw, 580px"
                 priority
               />
@@ -184,7 +207,7 @@ export default function CarDetails() {
                   )}
                   {car.dealAmountBelowMarket && (
                     <span className="text-black text-xs font-semibold items-center gap-2 flex">
-                      {car.dealAmountBelowMarket}{" "}
+                      ${car.dealAmountBelowMarket}{" "}below market
                       <AiOutlineExclamationCircle size={18} />
                     </span>
                   )}
@@ -207,7 +230,6 @@ export default function CarDetails() {
                   <MdOutlineCall className="text-black w-6 h-6" />
                   Call (516) 871-4408
                 </a>
-
                 <button className="flex items-center gap-2 text-black">
                   <BsChatLeftText className="text-black w-5 h-5" />
                   Chat
@@ -249,7 +271,8 @@ export default function CarDetails() {
           </div>
         </div>
       </main>
-      <CarDetailsSection car={carListings[0]} />
+      {/* Pass the full car object, not a static index */}
+      <CarDetailsSection car={car} />
       <NotifyMe />
     </div>
   );

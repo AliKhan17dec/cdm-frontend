@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, ChevronDown } from "lucide-react";
-import { MdEdit } from "react-icons/md";
-import { RiDeleteBin6Fill } from "react-icons/ri";
 import Image from "next/image";
 import { uploadToCloudinary } from "@/lib/cloudinary";
-import { submitListing } from "@/lib/api";
+import {
+  submitListing,
+  fetchMyListings,
+  deleteListing,
+  updateListing,
+} from "@/lib/api";
+import DealerListingTable from "../Components/DealerListingTable";
+import { FaCloud } from "react-icons/fa";
 
 export default function ListingManagement() {
   const [showForm, setShowForm] = useState(false);
@@ -39,7 +44,7 @@ export default function ListingManagement() {
     deal: "",
     dealAmountBelowMarket: "",
     sponsored: "",
-    features: ""
+    features: "",
   });
 
   // Nested object fields
@@ -48,30 +53,30 @@ export default function ListingManagement() {
     condition: "Used",
     vin: "",
     stockNumber: "",
-    bodyType: ""
+    bodyType: "",
   });
   const [fuelEconomy, setFuelEconomy] = useState({
     tankSize: "",
     city: "",
     highway: "",
-    combined: ""
+    combined: "",
   });
   const [measurements, setMeasurements] = useState({
     doors: "",
     frontLegroom: "",
     backLegroom: "",
-    cargoVolume: ""
+    cargoVolume: "",
   });
   const [history, setHistory] = useState({
     accidentCount: "",
     ownerCount: "",
-    hasCleanTitle: "true"
+    hasCleanTitle: "true",
   });
   const [safetyRatings, setSafetyRatings] = useState({
     overall: "",
     side: "",
     frontal: "",
-    rollover: ""
+    rollover: "",
   });
 
   // Array fields
@@ -79,45 +84,53 @@ export default function ListingManagement() {
   const [options, setOptions] = useState<string[]>([]);
   const [optionsInput, setOptionsInput] = useState(""); // comma separated
 
-  // ---- Dummy Table Data ----
-  const listings = [
-    { id: 1, vehicle: "2024 Honda Civic", seller: "John Doe", status: "Active", date: "May 21, 2021" },
-    { id: 2, vehicle: "2021 Tesla Model S", seller: "Jane Smith", status: "Sold", date: "June 15, 2021" },
-    { id: 3, vehicle: "2019 Ford Mustang", seller: "Mike Johnson", status: "Active", date: "July 10, 2021" },
-    { id: 4, vehicle: "2020 BMW 3 Series", seller: "Sarah Lee", status: "Pending", date: "August 5, 2021" },
-    { id: 5, vehicle: "2022 Audi A4", seller: "Robert Brown", status: "Active", date: "September 12, 2021" }
-  ];
+  // Real API listings
+  const [listings, setListings] = useState<any[]>([]);
+  const [loadingListings, setLoadingListings] = useState(true);
+
+  // Fetch listings on mount and after submit
+  useEffect(() => {
+    const token = localStorage.getItem("dealerToken");
+    if (!token) return;
+    setLoadingListings(true);
+    fetchMyListings(token)
+      .then((res) => setListings(res))
+      .catch((e) => alert("Failed to fetch listings: " + e.message))
+      .finally(() => setLoadingListings(false));
+  }, [isSubmitting]); // re-fetch after submit
 
   // ---- HANDLERS ----
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
   const handleOverviewChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setOverview(prev => ({ ...prev, [name]: value }));
+    setOverview((prev) => ({ ...prev, [name]: value }));
   };
   const handleFuelEconomyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFuelEconomy(prev => ({ ...prev, [name]: value }));
+    setFuelEconomy((prev) => ({ ...prev, [name]: value }));
   };
   const handleMeasurementsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setMeasurements(prev => ({ ...prev, [name]: value }));
+    setMeasurements((prev) => ({ ...prev, [name]: value }));
   };
   const handleHistoryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setHistory(prev => ({ ...prev, [name]: value }));
+    setHistory((prev) => ({ ...prev, [name]: value }));
   };
-  const handleSafetyRatingsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSafetyRatingsChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const { name, value } = e.target;
-    setSafetyRatings(prev => ({ ...prev, [name]: value }));
+    setSafetyRatings((prev) => ({ ...prev, [name]: value }));
   };
 
   // Arrays
   const handleSafetyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = e.target;
-    setSafety(prev =>
+    setSafety((prev) =>
       checked ? [...prev, value] : prev.filter((item) => item !== value)
     );
   };
@@ -133,17 +146,28 @@ export default function ListingManagement() {
   const handleSubImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setSubImageFiles(prev => [...prev, file]);
-      setSubImagePreviews(prev => [...prev, URL.createObjectURL(file)]);
+      setSubImageFiles((prev) => [...prev, file]);
+      setSubImagePreviews((prev) => [...prev, URL.createObjectURL(file)]);
     }
   };
   const removeSubImage = (idx: number) => {
-    setSubImageFiles(prev => prev.filter((_, i) => i !== idx));
-    setSubImagePreviews(prev => prev.filter((_, i) => i !== idx));
+    setSubImageFiles((prev) => prev.filter((_, i) => i !== idx));
+    setSubImagePreviews((prev) => prev.filter((_, i) => i !== idx));
   };
+  // Remove Main Image and promote sub if present
   const removeMainImage = () => {
-    setMainImageFile(null);
-    setMainImagePreview(null);
+    if (subImageFiles.length > 0) {
+      // Promote first subimage to main
+      const [nextMainFile, ...restSubFiles] = subImageFiles;
+      const [nextMainPreview, ...restSubPreviews] = subImagePreviews;
+      setMainImageFile(nextMainFile);
+      setMainImagePreview(nextMainPreview);
+      setSubImageFiles(restSubFiles);
+      setSubImagePreviews(restSubPreviews);
+    } else {
+      setMainImageFile(null);
+      setMainImagePreview(null);
+    }
   };
 
   // SUBMIT
@@ -170,14 +194,19 @@ export default function ListingManagement() {
       }
 
       // Parse options from comma-separated
-      const parsedOptions = optionsInput.split(",").map(s => s.trim()).filter(Boolean);
+      const parsedOptions = optionsInput
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
 
       // Build payload matching backend/Postman
       const payload = {
         ...formData,
         year: formData.year ? Number(formData.year) : null,
         price: formData.price ? Number(formData.price) : null,
-        averageprice: formData.averageprice ? Number(formData.averageprice) : null,
+        averageprice: formData.averageprice
+          ? Number(formData.averageprice)
+          : null,
         mainImage: mainImageUrl,
         subImages: subImageUrls,
         images: [mainImageUrl, ...subImageUrls].filter(Boolean),
@@ -193,9 +222,12 @@ export default function ListingManagement() {
         safety,
         options: parsedOptions,
         history: {
-          accidentCount: history.accidentCount ? Number(history.accidentCount) : 0,
+          accidentCount: history.accidentCount
+            ? Number(history.accidentCount)
+            : 0,
           ownerCount: history.ownerCount ? Number(history.ownerCount) : 0,
-          hasCleanTitle: history.hasCleanTitle === "true" || history.hasCleanTitle === true,
+          hasCleanTitle:
+            history.hasCleanTitle === "true" || history.hasCleanTitle === true,
         },
         safetyRatings: {
           overall: safetyRatings.overall ? Number(safetyRatings.overall) : 0,
@@ -213,19 +245,52 @@ export default function ListingManagement() {
       alert("Listing submitted!");
       // Reset everything
       setFormData({
-        title: "", year: "", make: "", model: "", price: "", averageprice: "", originalPrice: "",
-        mileage: "", engine: "", horsepower: "", drivetrain: "", transmission: "", fuelType: "",
-        mpg: "", exteriorColor: "", interiorColor: "", condition: "Used", location: "", deal: "",
-        dealAmountBelowMarket: "", sponsored: "", features: ""
+        title: "",
+        year: "",
+        make: "",
+        model: "",
+        price: "",
+        averageprice: "",
+        originalPrice: "",
+        mileage: "",
+        engine: "",
+        horsepower: "",
+        drivetrain: "",
+        transmission: "",
+        fuelType: "",
+        mpg: "",
+        exteriorColor: "",
+        interiorColor: "",
+        condition: "Used",
+        location: "",
+        deal: "",
+        dealAmountBelowMarket: "",
+        sponsored: "",
+        features: "",
       });
-      setOverview({ trim: "", condition: "Used", vin: "", stockNumber: "", bodyType: "" });
+      setOverview({
+        trim: "",
+        condition: "Used",
+        vin: "",
+        stockNumber: "",
+        bodyType: "",
+      });
       setFuelEconomy({ tankSize: "", city: "", highway: "", combined: "" });
-      setMeasurements({ doors: "", frontLegroom: "", backLegroom: "", cargoVolume: "" });
+      setMeasurements({
+        doors: "",
+        frontLegroom: "",
+        backLegroom: "",
+        cargoVolume: "",
+      });
       setHistory({ accidentCount: "", ownerCount: "", hasCleanTitle: "true" });
       setSafetyRatings({ overall: "", side: "", frontal: "", rollover: "" });
-      setSafety([]); setOptions([]); setOptionsInput("");
-      setMainImageFile(null); setMainImagePreview(null);
-      setSubImageFiles([]); setSubImagePreviews([]);
+      setSafety([]);
+      setOptions([]);
+      setOptionsInput("");
+      setMainImageFile(null);
+      setMainImagePreview(null);
+      setSubImageFiles([]);
+      setSubImagePreviews([]);
       setShowForm(false);
     } catch (err: any) {
       alert("Error: " + err.message);
@@ -233,6 +298,39 @@ export default function ListingManagement() {
       setIsSubmitting(false);
     }
   };
+  const handleDeleteListing = async (listingId: string | number) => {
+    const token = localStorage.getItem("dealerToken");
+    if (!token) {
+      alert("You must be logged in.");
+      return;
+    }
+    try {
+      await deleteListing(listingId, token);
+      setIsSubmitting((prev) => !prev); // triggers listings refetch via useEffect
+      alert("Listing deleted!");
+    } catch (err: any) {
+      alert("Failed to delete listing: " + err.message);
+    }
+  };
+
+  const handleUpdateListing = async (data: any) => {
+    const token = localStorage.getItem("dealerToken");
+    if (!token) {
+      alert("You must be logged in.");
+      return;
+    }
+    try {
+      await updateListing(data.id, data, token); // PATCH request to backend
+      setIsSubmitting((prev) => !prev); // triggers listings refetch via useEffect
+      alert("Listing updated!");
+    } catch (err: any) {
+      alert("Failed to update listing: " + err.message);
+    }
+  };
+  // Always up-to-date year dropdown (current year to 39 years back)
+const currentYear = new Date().getFullYear();
+const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
+
 
   // ---- RENDER ----
   return (
@@ -247,45 +345,74 @@ export default function ListingManagement() {
       </div>
 
       {showForm && (
-        <form onSubmit={handleSubmit} className="border border-gray-300 rounded-lg p-6 bg-white space-y-4">
-          {/* Image Upload */}
-          <div className="relative w-full max-w-xs h-48 border border-gray-300 rounded-md flex items-center justify-center overflow-hidden">
-            {mainImagePreview ? (
-              <>
-                <Image
-                  src={mainImagePreview}
-                  alt="Main Car"
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-                <button
-                  onClick={removeMainImage}
-                  type="button"
-                  className="absolute top-2 right-2 bg-white text-black rounded-full w-5 h-5 text-xs font-bold hover:text-red-600 flex items-center justify-center shadow"
-                  title="Remove"
-                >
-                  ×
-                </button>
-              </>
-            ) : (
-              <label className="text-gray-400 text-sm cursor-pointer">
-                Upload Car Image
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleMainImageChange}
-                  className="hidden"
-                />
-              </label>
-            )}
+        <form
+          onSubmit={handleSubmit}
+          className="border border-gray-300 rounded-lg p-6 bg-white space-y-4"
+        >
+          {/* Main Image Upload UI */}
+          <div className="w-full max-w-md my-2">
+            <div
+              className={`
+      border-2 border-dashed border-blue-400 rounded-lg
+      flex flex-col items-center justify-center
+      px-8 py-8 bg-white
+      hover:shadow transition relative
+      min-h-[220px]
+    `}
+            >
+              {mainImagePreview ? (
+                <div className="flex flex-col items-center gap-2 w-full">
+                  <div className="relative w-full h-44">
+                    <Image
+                      src={mainImagePreview}
+                      alt="Main Car"
+                      fill
+                      className="object-contain rounded-md border border-gray-200"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={removeMainImage}
+                    className="mt-2 text-xs text-red-600 underline"
+                  >
+                    Remove file
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <FaCloud size={48} className="text-blue-400 mb-2" />
+                  <div className="font-semibold text-base text-gray-800 mb-1 text-center">
+                    Upload your file here
+                  </div>
+                  <div className="text-xs text-gray-500 mb-2 text-center">
+                    Files supported: JPG, PNG, WebP
+                  </div>
+                  <label>
+                    <div className="mb-2">
+                      <span className="bg-[#7800B0] hover:bg-white text-white hover:text-[#7800B0] text-xs font-semibold py-2 px-7 rounded shadow border-2 border-[#7800B0] cursor-pointer transition-all duration-300">
+                        BROWSE
+                      </span>
+                    </div>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handleMainImageChange}
+                      className="hidden"
+                    />
+                  </label>
+                  <div className="my-1 font-bold text-gray-500">OR</div>
+                  <div className="text-xs text-gray-400">Maximum size: 2MB</div>
+                </>
+              )}
+            </div>
           </div>
+
           {mainImagePreview && (
             <div className="flex flex-wrap gap-3 items-center pt-4">
               {subImagePreviews.map((img, idx) => (
                 <div
                   key={idx}
-                  className="relative w-20 h-20 border border-gray-300 rounded-md overflow-hidden flex items-center justify-center"
+                  className="relative w-20 h-20 border border-gray-500 rounded-md overflow-hidden flex items-center justify-center"
                 >
                   <Image
                     src={img}
@@ -304,7 +431,7 @@ export default function ListingManagement() {
                   </button>
                 </div>
               ))}
-              <label className="w-20 h-20 border border-dashed border-gray-400 rounded-md flex items-center justify-center text-sm text-gray-500 cursor-pointer">
+              <label className="w-20 h-20 border border-dashed border-gray-500 rounded-md flex items-center justify-center text-sm text-gray-500 cursor-pointer">
                 +
                 <input
                   type="file"
@@ -320,64 +447,191 @@ export default function ListingManagement() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* BASIC STRING/NUMBER INPUTS */}
             {Object.entries(formData).map(([key, val]) => {
-              if (["condition"].includes(key)) return null;
-              return (
-                <input
-                  key={key}
-                  type="text"
-                  name={key}
-                  value={val}
-                  placeholder={key.charAt(0).toUpperCase() + key.slice(1)}
-                  onChange={handleInputChange}
-                  className="border p-2 rounded text-sm"
-                />
-              );
-            })}
+  if (["condition"].includes(key)) return null;
+  if (key === "year") {
+    return (
+      <select
+        key={key}
+        name="year"
+        value={val}
+        onChange={handleInputChange}
+        className="border p-2 rounded text-sm text-black"
+      >
+        <option value="">Select Year</option>
+        {yearOptions.map((year) => (
+          <option key={year} value={year}>
+            {year}
+          </option>
+        ))}
+      </select>
+    );
+  }
+  return (
+    <input
+      key={key}
+      type="text"
+      name={key}
+      value={val}
+      placeholder={key.charAt(0).toUpperCase() + key.slice(1)}
+      onChange={handleInputChange}
+      className="border p-2 rounded text-sm text-black"
+    />
+  );
+})}
+
           </div>
           {/* Radio for Condition */}
           <div className="flex gap-6 items-center">
             <label className="flex items-center gap-2 text-sm text-gray-700">
-              <input type="radio" name="condition" value="New" checked={formData.condition === "New"} onChange={handleInputChange} className="accent-[#7800B0]" />
+              <input
+                type="radio"
+                name="condition"
+                value="New"
+                checked={formData.condition === "New"}
+                onChange={handleInputChange}
+                className="accent-[#7800B0]"
+              />
               New
             </label>
             <label className="flex items-center gap-2 text-sm text-gray-700">
-              <input type="radio" name="condition" value="Used" checked={formData.condition === "Used"} onChange={handleInputChange} className="accent-[#7800B0]" />
+              <input
+                type="radio"
+                name="condition"
+                value="Used"
+                checked={formData.condition === "Used"}
+                onChange={handleInputChange}
+                className="accent-[#7800B0]"
+              />
               Used
             </label>
           </div>
           {/* Overview */}
-          <div className="grid grid-cols-5 gap-2">
-            <input type="text" name="trim" value={overview.trim} placeholder="Trim" onChange={handleOverviewChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="vin" value={overview.vin} placeholder="VIN" onChange={handleOverviewChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="stockNumber" value={overview.stockNumber} placeholder="Stock #" onChange={handleOverviewChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="bodyType" value={overview.bodyType} placeholder="Body Type" onChange={handleOverviewChange} className="border p-2 rounded text-sm" />
+          <div className="grid grid-cols-5 gap-2 text-black">
+            <input
+              type="text"
+              name="trim"
+              value={overview.trim}
+              placeholder="Trim"
+              onChange={handleOverviewChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="vin"
+              value={overview.vin}
+              placeholder="VIN"
+              onChange={handleOverviewChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="stockNumber"
+              value={overview.stockNumber}
+              placeholder="Stock #"
+              onChange={handleOverviewChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="bodyType"
+              value={overview.bodyType}
+              placeholder="Body Type"
+              onChange={handleOverviewChange}
+              className="border p-2 rounded text-sm"
+            />
           </div>
           {/* Fuel Economy */}
-          <div className="grid grid-cols-4 gap-2">
-            <input type="text" name="tankSize" value={fuelEconomy.tankSize} placeholder="Tank Size" onChange={handleFuelEconomyChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="city" value={fuelEconomy.city} placeholder="City MPG" onChange={handleFuelEconomyChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="highway" value={fuelEconomy.highway} placeholder="Highway MPG" onChange={handleFuelEconomyChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="combined" value={fuelEconomy.combined} placeholder="Combined MPG" onChange={handleFuelEconomyChange} className="border p-2 rounded text-sm" />
+          <div className="grid grid-cols-4 gap-2 text-black">
+            <input
+              type="text"
+              name="tankSize"
+              value={fuelEconomy.tankSize}
+              placeholder="Tank Size"
+              onChange={handleFuelEconomyChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="city"
+              value={fuelEconomy.city}
+              placeholder="City MPG"
+              onChange={handleFuelEconomyChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="highway"
+              value={fuelEconomy.highway}
+              placeholder="Highway MPG"
+              onChange={handleFuelEconomyChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="combined"
+              value={fuelEconomy.combined}
+              placeholder="Combined MPG"
+              onChange={handleFuelEconomyChange}
+              className="border p-2 rounded text-sm"
+            />
           </div>
           {/* Measurements */}
-          <div className="grid grid-cols-4 gap-2">
-            <input type="text" name="doors" value={measurements.doors} placeholder="Doors" onChange={handleMeasurementsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="frontLegroom" value={measurements.frontLegroom} placeholder="Front Legroom" onChange={handleMeasurementsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="backLegroom" value={measurements.backLegroom} placeholder="Back Legroom" onChange={handleMeasurementsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="cargoVolume" value={measurements.cargoVolume} placeholder="Cargo Volume" onChange={handleMeasurementsChange} className="border p-2 rounded text-sm" />
+          <div className="grid grid-cols-4 gap-2 text-black">
+            <input
+              type="text"
+              name="doors"
+              value={measurements.doors}
+              placeholder="Doors"
+              onChange={handleMeasurementsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="frontLegroom"
+              value={measurements.frontLegroom}
+              placeholder="Front Legroom"
+              onChange={handleMeasurementsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="backLegroom"
+              value={measurements.backLegroom}
+              placeholder="Back Legroom"
+              onChange={handleMeasurementsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="cargoVolume"
+              value={measurements.cargoVolume}
+              placeholder="Cargo Volume"
+              onChange={handleMeasurementsChange}
+              className="border p-2 rounded text-sm"
+            />
           </div>
           {/* Safety */}
-          <div className="col-span-full">
+          <div className="col-span-full text-black">
             <label className="block text-sm font-medium">Safety Features</label>
             <div className="flex gap-4">
-              {["ABS", "Airbags", "Traction Control", "Blind Spot Monitor", "Lane Keep Assist"].map(item => (
+              {[
+                "ABS Brakes",
+                "Curtain Airbags",
+                "Adaptive Cruise Control",
+                "Driver Airbag",
+                "Backup Camera",
+                "Front Side Airbags",
+                "Blind Spot Monitoring",
+                "Passenger Airbag",
+              ].map((item) => (
                 <label key={item} className="flex items-center gap-1 text-sm">
                   <input
                     type="checkbox"
                     value={item}
                     checked={safety.includes(item)}
                     onChange={handleSafetyChange}
-                  /> {item}
+                  />{" "}
+                  {item}
                 </label>
               ))}
             </div>
@@ -386,25 +640,72 @@ export default function ListingManagement() {
           <input
             type="text"
             value={optionsInput}
-            onChange={e => setOptionsInput(e.target.value)}
+            onChange={(e) => setOptionsInput(e.target.value)}
             placeholder="Options (comma separated, e.g. Bluetooth, Backup Camera)"
-            className="border p-2 rounded text-sm"
+            className="border p-2 rounded text-sm text-black"
           />
           {/* History */}
-          <div className="grid grid-cols-3 gap-2">
-            <input type="text" name="accidentCount" value={history.accidentCount} placeholder="Accident Count" onChange={handleHistoryChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="ownerCount" value={history.ownerCount} placeholder="Owner Count" onChange={handleHistoryChange} className="border p-2 rounded text-sm" />
-            <select name="hasCleanTitle" value={history.hasCleanTitle} onChange={handleHistoryChange} className="border p-2 rounded text-sm">
+          <div className="grid grid-cols-3 gap-2 text-black">
+            <input
+              type="text"
+              name="accidentCount"
+              value={history.accidentCount}
+              placeholder="Accident Count"
+              onChange={handleHistoryChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="ownerCount"
+              value={history.ownerCount}
+              placeholder="Owner Count"
+              onChange={handleHistoryChange}
+              className="border p-2 rounded text-sm"
+            />
+            <select
+              name="hasCleanTitle"
+              value={history.hasCleanTitle}
+              onChange={handleHistoryChange}
+              className="border p-2 rounded text-sm"
+            >
               <option value="true">Clean Title</option>
               <option value="false">Not Clean Title</option>
             </select>
           </div>
           {/* Safety Ratings */}
-          <div className="grid grid-cols-4 gap-2">
-            <input type="text" name="overall" value={safetyRatings.overall} placeholder="Overall" onChange={handleSafetyRatingsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="side" value={safetyRatings.side} placeholder="Side" onChange={handleSafetyRatingsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="frontal" value={safetyRatings.frontal} placeholder="Frontal" onChange={handleSafetyRatingsChange} className="border p-2 rounded text-sm" />
-            <input type="text" name="rollover" value={safetyRatings.rollover} placeholder="Rollover" onChange={handleSafetyRatingsChange} className="border p-2 rounded text-sm" />
+          <div className="grid grid-cols-4 gap-2 text-black">
+            <input
+              type="text"
+              name="overall"
+              value={safetyRatings.overall}
+              placeholder="Overall"
+              onChange={handleSafetyRatingsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="side"
+              value={safetyRatings.side}
+              placeholder="Side"
+              onChange={handleSafetyRatingsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="frontal"
+              value={safetyRatings.frontal}
+              placeholder="Frontal"
+              onChange={handleSafetyRatingsChange}
+              className="border p-2 rounded text-sm"
+            />
+            <input
+              type="text"
+              name="rollover"
+              value={safetyRatings.rollover}
+              placeholder="Rollover"
+              onChange={handleSafetyRatingsChange}
+              className="border p-2 rounded text-sm"
+            />
           </div>
 
           <div className="pt-4 flex justify-start">
@@ -430,59 +731,21 @@ export default function ListingManagement() {
         </div>
         <div className="flex items-center space-x-2">
           <button className="flex items-center space-x-2 bg-transparent">
-            <span className="text-sm text-black font-bold whitespace-nowrap">Sort by</span>
+            <span className="text-sm text-black font-bold whitespace-nowrap">
+              Sort by
+            </span>
             <ChevronDown className="w-4 h-4 text-black font-bold" />
           </button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-[#F8F8F8] rounded-lg border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-medium text-gray-900">Listings</h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead className="bg-[#EFF4FA]">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">Vehicle</th>
-                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">Seller</th>
-                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">Date</th>
-                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">Action</th>
-              </tr>
-            </thead>
-            <tbody className="bg-[#F8F8F8] divide-y divide-gray-200">
-              {listings.map((listing) => (
-                <tr key={listing.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{listing.vehicle}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{listing.seller}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`inline-flex px-2 py-1 text-sm font-semibold rounded-full ${
-                      listing.status === "Active" ? "text-[#81C926]" :
-                        listing.status === "Sold" ? "text-[#FF5733]" :
-                          "text-[#F1C232]"
-                    }`}>
-                      {listing.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{listing.date}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <div className="flex items-center space-x-2">
-                      <button className="p-1">
-                        <MdEdit className="w-6 h-6 text-[#444444] hover:text-gray-400" />
-                      </button>
-                      <button className="p-1">
-                        <RiDeleteBin6Fill className="w-6 h-6 text-[#444444] hover:text-red-600" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <DealerListingTable
+        listings={listings}
+        loadingListings={loadingListings}
+        onDelete={handleDeleteListing}
+        onUpdate={handleUpdateListing} // <-- ADD THIS LINE
+      />
     </div>
   );
 }

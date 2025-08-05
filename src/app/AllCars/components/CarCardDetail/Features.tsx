@@ -56,7 +56,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               />
               <span>
                 <div>Mileage</div>
-                <div>{car.mileage}</div>
+                <div>{car.mileage} mi</div>
               </span>
             </div>
             {/* Drivetrain */}
@@ -108,7 +108,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               />
               <span>
                 <div>MPG</div>
-                <div>{car.mpg}</div>
+                <div>{car.mpg} MPG</div>
               </span>
             </div>
             {/* Engine */}
@@ -168,7 +168,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               <span className="text-[#7800B0]">Model:</span> {car.model}
             </span>
             <span>
-              <span className="text-[#7800B0]">Mileage:</span> {car.mileage}
+              <span className="text-[#7800B0]">Mileage:</span> {car.mileage} mi
             </span>
             <span>
               <span className="text-[#7800B0]">Year:</span> {car.year}
@@ -204,22 +204,22 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
               <span className="text-[#7800B0]">Fuel tank size:</span>{" "}
-              {car.fuelEconomy.tankSize}
+              {car.fuelEconomy.tankSize} gal
             </span>
             <span>
               <span className="text-[#7800B0]">Highway gas mileage:</span>{" "}
-              {car.fuelEconomy.highway}
+              {car.fuelEconomy.highway} MPG
             </span>
             <span>
               <span className="text-[#7800B0]">Combined gas mileage:</span>{" "}
-              {car.fuelEconomy.combined}
+              {car.fuelEconomy.combined} MPG
             </span>
             <span>
               <span className="text-[#7800B0]">Fuel type:</span> {car.fuelType}
             </span>
             <span>
               <span className="text-[#7800B0]">City gas mileage:</span>{" "}
-              {car.fuelEconomy.city}
+              {car.fuelEconomy.city} MPG
             </span>
           </div>
         </div>
@@ -288,19 +288,19 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
               <span className="text-[#7800B0] text-[15px]">Doors:</span>
-              {car.measurements.doors}
+              {car.measurements.doors} Doors
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Back legroom:</span>
-              {car.measurements.backLegroom}
+              {car.measurements.backLegroom} in
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Front legroom:</span>
-              {car.measurements.frontLegroom}
+              {car.measurements.frontLegroom} in
             </span>
             <span>
               <span className="text-[#7800B0] text-[15px]">Cargo volume:</span>
-              {car.measurements.cargoVolume}
+              {car.measurements.cargoVolume} cu ft
             </span>
           </div>
         </div>

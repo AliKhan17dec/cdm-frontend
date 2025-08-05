@@ -3,7 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { HeartIcon } from "@heroicons/react/24/outline";
-import { carListings } from "../../../Data/CarData";
+import { fetchAllListings } from "@/lib/api";
+import type { CarListing } from "../../../Data/CarData"; // Adjust this import if you have a shared types location
 
 const dealIconMap: Record<string, string> = {
   "Great Deal": "/icons/Great Deal.svg",
@@ -16,8 +17,27 @@ const dealIconMap: Record<string, string> = {
 };
 
 export default function CarCardGrid() {
+  const [carListings, setCarListings] = useState<CarListing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [cardsPerRow, setCardsPerRow] = useState(3); // default fallback
+  const [cardsPerRow, setCardsPerRow] = useState(3);
+
+  // Fetch live listings from backend API
+  useEffect(() => {
+    async function loadCars() {
+      try {
+        setLoading(true);
+        const cars = await fetchAllListings();
+        setCarListings(cars);
+      } catch (err: any) {
+        setError(err?.message || "Failed to load car listings.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadCars();
+  }, []);
 
   // Dynamically determine cards per row based on screen width
   useEffect(() => {
@@ -31,7 +51,6 @@ export default function CarCardGrid() {
       else if (width >= 1024) setCardsPerRow(2);
       else setCardsPerRow(1);
     };
-
     updateLayout();
     window.addEventListener("resize", updateLayout);
     return () => window.removeEventListener("resize", updateLayout);
@@ -47,7 +66,7 @@ export default function CarCardGrid() {
 
   // Generate compact pagination with ellipsis
   const getPagination = () => {
-    const pages = [];
+    const pages: (number | string)[] = [];
     for (let i = 1; i <= totalPages; i++) {
       if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
         pages.push(i);
@@ -58,12 +77,16 @@ export default function CarCardGrid() {
         pages.push("...");
       }
     }
-
     // Remove duplicate "..." entries
     return pages.filter((item, index, arr) =>
       item === "..." ? arr[index - 1] !== "..." : true
     );
   };
+
+  // Loading and error states
+  if (loading) return <div className="p-6 text-center">Loading cars...</div>;
+  if (error) return <div className="p-6 text-red-500">{error}</div>;
+  if (!carListings.length) return <div className="p-6 text-gray-500">No listings found.</div>;
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -93,15 +116,13 @@ export default function CarCardGrid() {
             <div className="w-[280px] h-[500px] 2xl:w-[300px] 2xl:h-[510px] bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden group-hover:shadow-lg transition-shadow flex flex-col">
               <div className="relative mt-4 px-2">
                 <Image
-                  src={car.images[0] || "/placeholder.svg"}
+                  src={car.images?.[0] || "/placeholder.svg"}
                   alt={`${car.year} ${car.make} ${car.model}`}
-                  width={400} // or any suitable width
-                  height={150} // should match your intended aspect ratio
+                  width={400}
+                  height={150}
                   className="w-full h-[150px] object-cover rounded-lg"
-                  style={{ objectFit: "cover" }} // for good measure with Next.js
-                  priority // optional: if above the fold, for faster loading
+                  priority
                 />
-
                 <button className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-sm hover:bg-gray-50">
                   <HeartIcon className="h-5 w-5 text-gray-400" />
                 </button>
