@@ -179,7 +179,7 @@ export default function ListingManagement() {
       let mainImageUrl = "";
       if (mainImageFile) mainImageUrl = await uploadToCloudinary(mainImageFile);
 
-      let subImageUrls: string[] = [];
+      const subImageUrls: string[] = [];
       for (const file of subImageFiles) {
         const url = await uploadToCloudinary(file);
         subImageUrls.push(url);
@@ -226,9 +226,9 @@ export default function ListingManagement() {
             ? Number(history.accidentCount)
             : 0,
           ownerCount: history.ownerCount ? Number(history.ownerCount) : 0,
-          hasCleanTitle:
-            history.hasCleanTitle === "true" || history.hasCleanTitle === true,
+          hasCleanTitle: history.hasCleanTitle === "true",
         },
+
         safetyRatings: {
           overall: safetyRatings.overall ? Number(safetyRatings.overall) : 0,
           side: safetyRatings.side ? Number(safetyRatings.side) : 0,
@@ -328,9 +328,8 @@ export default function ListingManagement() {
     }
   };
   // Always up-to-date year dropdown (current year to 39 years back)
-const currentYear = new Date().getFullYear();
-const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
-
+  const currentYear = new Date().getFullYear();
+  const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
 
   // ---- RENDER ----
   return (
@@ -338,7 +337,7 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
       <div className="flex justify-start">
         <button
           onClick={() => setShowForm(!showForm)}
-          className="bg-[#7800B0] border-[#7800B0] border hover:bg-transparent text-white hover:text-[#7800B0] font-semibold px-5 py-2 rounded-md text-sm transition-all duration-300"
+          className="bg-[#7800B0] border-[#7800B0] border-2 hover:bg-transparent text-white hover:text-[#7800B0] font-semibold px-5 py-2 rounded-md text-sm transition-all duration-300"
         >
           + Add New Listing
         </button>
@@ -353,7 +352,7 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
           <div className="w-full max-w-md my-2">
             <div
               className={`
-      border-2 border-dashed border-blue-400 rounded-lg
+      border-2 border-dashed border-[#7800B0] rounded-lg
       flex flex-col items-center justify-center
       px-8 py-8 bg-white
       hover:shadow transition relative
@@ -380,7 +379,7 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
                 </div>
               ) : (
                 <>
-                  <FaCloud size={48} className="text-blue-400 mb-2" />
+                  <FaCloud size={48} className="text-[#7800B0] mb-2" />
                   <div className="font-semibold text-base text-gray-800 mb-1 text-center">
                     Upload your file here
                   </div>
@@ -445,41 +444,85 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
 
           {/* Flat fields */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {/* BASIC STRING/NUMBER INPUTS */}
             {Object.entries(formData).map(([key, val]) => {
-  if (["condition"].includes(key)) return null;
-  if (key === "year") {
-    return (
-      <select
-        key={key}
-        name="year"
-        value={val}
-        onChange={handleInputChange}
-        className="border p-2 rounded text-sm text-black"
-      >
-        <option value="">Select Year</option>
-        {yearOptions.map((year) => (
-          <option key={year} value={year}>
-            {year}
-          </option>
-        ))}
-      </select>
-    );
-  }
-  return (
-    <input
-      key={key}
-      type="text"
-      name={key}
-      value={val}
-      placeholder={key.charAt(0).toUpperCase() + key.slice(1)}
-      onChange={handleInputChange}
-      className="border p-2 rounded text-sm text-black"
-    />
-  );
-})}
+              if (["condition"].includes(key)) return null;
+              if (key === "year") {
+                return (
+                  <div key={key} className="flex flex-col gap-1">
+                    <label
+                      htmlFor={key}
+                      className="text-black font-normal text-sm mb-1"
+                    >
+                      Year
+                    </label>
+                    <select
+                      id={key}
+                      name={key}
+                      value={val}
+                      onChange={handleInputChange}
+                      className="border p-2 rounded text-sm text-black"
+                    >
+                      <option value="">Select Year</option>
+                      {yearOptions.map((year) => (
+                        <option key={year} value={year}>
+                          {year}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              }
 
+              // Capitalize label, make readable (e.g. averageprice -> Average Price)
+              const prettyLabel = key
+                .replace(/([A-Z])/g, " $1")
+                .replace(/^./, (str) => str.toUpperCase());
+
+              let placeholderText = prettyLabel; // Default to field name as placeholder
+
+              // Set custom placeholders for specific fields
+              if (key === "price") {
+                placeholderText = "e.g. $20000"; // Custom placeholder for price
+              } else if (key === "title") {
+                placeholderText = "e.g. Honda Civic 2025"; // Custom placeholder for mileage
+              } else if (key === "make") {
+                placeholderText = "e.g. Honda"; // Custom placeholder for mileage
+              } else if (key === "model") {
+                placeholderText = "e.g. CR-V"; // Custom placeholder for mileage
+              } else if (key === "mileage") {
+                placeholderText = "e.g. 15000"; // Custom placeholder for mileage
+              } else if (key === "engine") {
+                placeholderText = "e.g. V6 3.5L"; // Custom placeholder for engine
+              } else if (key === "horsepower") {
+                placeholderText = "e.g. 300hp"; // Custom placeholder for horsepower
+              } else if (key === "transmission") {
+                placeholderText = "e.g. Automatic"; // Custom placeholder for transmission
+              } else if (key === "fuelType") {
+                placeholderText = "e.g. Gasoline"; // Custom placeholder for fuel type
+              }
+
+              return (
+                <div key={key} className="flex flex-col gap-1">
+                  <label
+                    htmlFor={key}
+                    className="text-black font-normal text-sm mb-1"
+                  >
+                    {prettyLabel}
+                  </label>
+                  <input
+                    id={key}
+                    type="text"
+                    name={key}
+                    value={val}
+                    placeholder={placeholderText} // Set the placeholder
+                    onChange={handleInputChange}
+                    className="border p-2 rounded text-sm text-black"
+                  />
+                </div>
+              );
+            })}
           </div>
+
           {/* Radio for Condition */}
           <div className="flex gap-6 items-center">
             <label className="flex items-center gap-2 text-sm text-gray-700">
@@ -507,109 +550,217 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
           </div>
           {/* Overview */}
           <div className="grid grid-cols-5 gap-2 text-black">
-            <input
-              type="text"
-              name="trim"
-              value={overview.trim}
-              placeholder="Trim"
-              onChange={handleOverviewChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="vin"
-              value={overview.vin}
-              placeholder="VIN"
-              onChange={handleOverviewChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="stockNumber"
-              value={overview.stockNumber}
-              placeholder="Stock #"
-              onChange={handleOverviewChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="bodyType"
-              value={overview.bodyType}
-              placeholder="Body Type"
-              onChange={handleOverviewChange}
-              className="border p-2 rounded text-sm"
-            />
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="trim"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Trim
+              </label>
+              <input
+                type="text"
+                name="trim"
+                value={overview.trim}
+                placeholder="e.g. Sport"
+                onChange={handleOverviewChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="vin"
+                className="text-black font-normal text-sm mb-1"
+              >
+                VIN
+              </label>
+              <input
+                type="text"
+                name="vin"
+                value={overview.vin}
+                placeholder="e.g. 1HGCM82633A123456"
+                onChange={handleOverviewChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="stockNumber"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Stock #
+              </label>
+              <input
+                type="text"
+                name="stockNumber"
+                value={overview.stockNumber}
+                placeholder="e.g. 12345"
+                onChange={handleOverviewChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="bodyType"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Body Type
+              </label>
+              <input
+                type="text"
+                name="bodyType"
+                value={overview.bodyType}
+                placeholder="e.g. Sedan"
+                onChange={handleOverviewChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
           </div>
+
           {/* Fuel Economy */}
           <div className="grid grid-cols-4 gap-2 text-black">
-            <input
-              type="text"
-              name="tankSize"
-              value={fuelEconomy.tankSize}
-              placeholder="Tank Size"
-              onChange={handleFuelEconomyChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="city"
-              value={fuelEconomy.city}
-              placeholder="City MPG"
-              onChange={handleFuelEconomyChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="highway"
-              value={fuelEconomy.highway}
-              placeholder="Highway MPG"
-              onChange={handleFuelEconomyChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="combined"
-              value={fuelEconomy.combined}
-              placeholder="Combined MPG"
-              onChange={handleFuelEconomyChange}
-              className="border p-2 rounded text-sm"
-            />
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="tankSize"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Tank Size
+              </label>
+              <input
+                type="text"
+                name="tankSize"
+                value={fuelEconomy.tankSize}
+                placeholder="e.g. 15.5 gallons"
+                onChange={handleFuelEconomyChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="city"
+                className="text-black font-normal text-sm mb-1"
+              >
+                City MPG
+              </label>
+              <input
+                type="text"
+                name="city"
+                value={fuelEconomy.city}
+                placeholder="e.g. 25"
+                onChange={handleFuelEconomyChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="highway"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Highway MPG
+              </label>
+              <input
+                type="text"
+                name="highway"
+                value={fuelEconomy.highway}
+                placeholder="e.g. 30"
+                onChange={handleFuelEconomyChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="combined"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Combined MPG
+              </label>
+              <input
+                type="text"
+                name="combined"
+                value={fuelEconomy.combined}
+                placeholder="e.g. 27"
+                onChange={handleFuelEconomyChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
           </div>
+
           {/* Measurements */}
           <div className="grid grid-cols-4 gap-2 text-black">
-            <input
-              type="text"
-              name="doors"
-              value={measurements.doors}
-              placeholder="Doors"
-              onChange={handleMeasurementsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="frontLegroom"
-              value={measurements.frontLegroom}
-              placeholder="Front Legroom"
-              onChange={handleMeasurementsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="backLegroom"
-              value={measurements.backLegroom}
-              placeholder="Back Legroom"
-              onChange={handleMeasurementsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="cargoVolume"
-              value={measurements.cargoVolume}
-              placeholder="Cargo Volume"
-              onChange={handleMeasurementsChange}
-              className="border p-2 rounded text-sm"
-            />
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="doors"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Doors
+              </label>
+              <input
+                type="text"
+                name="doors"
+                value={measurements.doors}
+                placeholder="e.g. 4"
+                onChange={handleMeasurementsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="frontLegroom"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Front Legroom
+              </label>
+              <input
+                type="text"
+                name="frontLegroom"
+                value={measurements.frontLegroom}
+                placeholder="e.g. 42 inches"
+                onChange={handleMeasurementsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="backLegroom"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Back Legroom
+              </label>
+              <input
+                type="text"
+                name="backLegroom"
+                value={measurements.backLegroom}
+                placeholder="e.g. 38 inches"
+                onChange={handleMeasurementsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="cargoVolume"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Cargo Volume
+              </label>
+              <input
+                type="text"
+                name="cargoVolume"
+                value={measurements.cargoVolume}
+                placeholder="e.g. 15.5 cu ft"
+                onChange={handleMeasurementsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
           </div>
+
           {/* Safety */}
           <div className="col-span-full text-black">
             <label className="block text-sm font-medium">Safety Features</label>
@@ -636,76 +787,149 @@ const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
               ))}
             </div>
           </div>
+
           {/* Options (comma separated) */}
-          <input
-            type="text"
-            value={optionsInput}
-            onChange={(e) => setOptionsInput(e.target.value)}
-            placeholder="Options (comma separated, e.g. Bluetooth, Backup Camera)"
-            className="border p-2 rounded text-sm text-black"
-          />
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor="options"
+              className="text-black font-normal text-sm mb-1"
+            >
+              Options
+            </label>
+            <input
+              type="text"
+              id="options"
+              value={optionsInput}
+              onChange={(e) => setOptionsInput(e.target.value)}
+              placeholder="e.g. Bluetooth, Backup Camera"
+              className="border p-2 rounded text-sm text-black"
+            />
+          </div>
+
           {/* History */}
           <div className="grid grid-cols-3 gap-2 text-black">
-            <input
-              type="text"
-              name="accidentCount"
-              value={history.accidentCount}
-              placeholder="Accident Count"
-              onChange={handleHistoryChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="ownerCount"
-              value={history.ownerCount}
-              placeholder="Owner Count"
-              onChange={handleHistoryChange}
-              className="border p-2 rounded text-sm"
-            />
-            <select
-              name="hasCleanTitle"
-              value={history.hasCleanTitle}
-              onChange={handleHistoryChange}
-              className="border p-2 rounded text-sm"
-            >
-              <option value="true">Clean Title</option>
-              <option value="false">Not Clean Title</option>
-            </select>
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="accidentCount"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Accident Count
+              </label>
+              <input
+                type="text"
+                name="accidentCount"
+                value={history.accidentCount}
+                placeholder="e.g. 1"
+                onChange={handleHistoryChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="ownerCount"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Owner Count
+              </label>
+              <input
+                type="text"
+                name="ownerCount"
+                value={history.ownerCount}
+                placeholder="e.g. 2"
+                onChange={handleHistoryChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="hasCleanTitle"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Clean Title
+              </label>
+              <select
+                name="hasCleanTitle"
+                value={history.hasCleanTitle}
+                onChange={handleHistoryChange}
+                className="border p-2 rounded text-sm"
+              >
+                <option value="true">Clean Title</option>
+                <option value="false">Not Clean Title</option>
+              </select>
+            </div>
           </div>
+
           {/* Safety Ratings */}
           <div className="grid grid-cols-4 gap-2 text-black">
-            <input
-              type="text"
-              name="overall"
-              value={safetyRatings.overall}
-              placeholder="Overall"
-              onChange={handleSafetyRatingsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="side"
-              value={safetyRatings.side}
-              placeholder="Side"
-              onChange={handleSafetyRatingsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="frontal"
-              value={safetyRatings.frontal}
-              placeholder="Frontal"
-              onChange={handleSafetyRatingsChange}
-              className="border p-2 rounded text-sm"
-            />
-            <input
-              type="text"
-              name="rollover"
-              value={safetyRatings.rollover}
-              placeholder="Rollover"
-              onChange={handleSafetyRatingsChange}
-              className="border p-2 rounded text-sm"
-            />
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="overall"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Overall
+              </label>
+              <input
+                type="text"
+                name="overall"
+                value={safetyRatings.overall}
+                placeholder="e.g. 5"
+                onChange={handleSafetyRatingsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="side"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Side
+              </label>
+              <input
+                type="text"
+                name="side"
+                value={safetyRatings.side}
+                placeholder="e.g. 4"
+                onChange={handleSafetyRatingsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="frontal"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Frontal
+              </label>
+              <input
+                type="text"
+                name="frontal"
+                value={safetyRatings.frontal}
+                placeholder="e.g. 4"
+                onChange={handleSafetyRatingsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="rollover"
+                className="text-black font-normal text-sm mb-1"
+              >
+                Rollover
+              </label>
+              <input
+                type="text"
+                name="rollover"
+                value={safetyRatings.rollover}
+                placeholder="e.g. 4"
+                onChange={handleSafetyRatingsChange}
+                className="border p-2 rounded text-sm"
+              />
+            </div>
           </div>
 
           <div className="pt-4 flex justify-start">
