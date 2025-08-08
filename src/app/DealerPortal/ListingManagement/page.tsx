@@ -20,7 +20,7 @@ export default function ListingManagement() {
   const [subImageFiles, setSubImageFiles] = useState<File[]>([]);
   const [subImagePreviews, setSubImagePreviews] = useState<string[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
   // Flat fields
   const [formData, setFormData] = useState({
     title: "",
@@ -137,19 +137,29 @@ export default function ListingManagement() {
 
   // IMAGE HANDLERS
   const handleMainImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setMainImageFile(file);
-      setMainImagePreview(URL.createObjectURL(file));
+  const file = e.target.files?.[0];
+  if (file) {
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("File too large! Maximum size is 2MB.");
+      return;
     }
-  };
-  const handleSubImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setSubImageFiles((prev) => [...prev, file]);
-      setSubImagePreviews((prev) => [...prev, URL.createObjectURL(file)]);
+    setMainImageFile(file);
+    setMainImagePreview(URL.createObjectURL(file));
+  }
+};
+
+ const handleSubImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("File too large! Maximum size is 2MB.");
+      return;
     }
-  };
+    setSubImageFiles((prev) => [...prev, file]);
+    setSubImagePreviews((prev) => [...prev, URL.createObjectURL(file)]);
+  }
+};
+
   const removeSubImage = (idx: number) => {
     setSubImageFiles((prev) => prev.filter((_, i) => i !== idx));
     setSubImagePreviews((prev) => prev.filter((_, i) => i !== idx));

@@ -1,11 +1,11 @@
 "use client";
-
 import type React from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { loginDealer } from "@/lib/api";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { signIn, signOut } from "next-auth/react"; // Import signOut
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -14,8 +14,13 @@ export default function LoginForm() {
     email: "",
     password: "",
   });
-
   const router = useRouter();
+
+  // --- Clear tokens and sessions on page load ---
+  useEffect(() => {
+    localStorage.removeItem("dealerToken");    // Always clear old token
+    signOut({ redirect: false });              // Always clear Google/NextAuth session (no redirect)
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -27,20 +32,16 @@ export default function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     if (!formData.email || !formData.password) {
       alert("Please enter email and password.");
       return;
     }
-
     if (!agreed) {
       alert("You must agree to the terms of service.");
       return;
     }
-
     try {
       const response = await loginDealer(formData);
-
       if (response.access_token) {
         localStorage.setItem("dealerToken", response.access_token);
         router.push("/DealerPortal");
@@ -118,6 +119,33 @@ export default function LoginForm() {
             LOGIN
           </button>
         </form>
+
+        {/* OR divider */}
+        <div className="my-6 flex items-center gap-2">
+          <div className="flex-1 h-px bg-gray-200"></div>
+          <span className="text-gray-400 text-xs font-medium">or</span>
+          <div className="flex-1 h-px bg-gray-200"></div>
+        </div>
+
+        {/* Google OAuth Login Button */}
+        <div className="mt-0">
+          <button
+            type="button"
+            onClick={() => signIn("google", { callbackUrl: "/DealerPortal" })}
+            className="w-full h-12 flex items-center justify-center gap-2 bg-white border border-gray-300 text-gray-800 rounded-md shadow-sm hover:bg-gray-50 transition-all duration-200"
+          >
+            {/* Google Icon SVG */}
+            <svg className="h-5 w-5" viewBox="0 0 48 48">
+              <g>
+                <path fill="#4285F4" d="M44.5,20H24v8.5h11.7C34.6,33.9,30,37,24,37c-7.2,0-13-5.8-13-13s5.8-13,13-13c3.1,0,6,.8,8.3,2.3l6.4-6.4C35.4,4.5,29.9,2,24,2C12.4,2,3,11.4,3,23s9.4,21,21,21c10.5,0,20-8,20-21C44.9,22.8,44.7,21.4,44.5,20z"/>
+                <path fill="#34A853" d="M6.3,14.8l7,5.1C15.3,16.5,19.3,14,24,14c3.1,0,6,.8,8.3,2.3l6.4-6.4C35.4,4.5,29.9,2,24,2C16.5,2,9.8,6.6,6.3,14.8z"/>
+                <path fill="#FBBC05" d="M24,44c5.5,0,10.2-1.8,13.5-4.9l-6.2-5.1c-1.8,1.2-4.1,1.9-7.3,1.9c-6,0-10.9-3.9-12.7-9.3l-7,5.4C9.8,41.4,16.5,44,24,44z"/>
+                <path fill="#EA4335" d="M44.5,20H24v8.5h11.7c-1,2.8-3.2,5-6.2,6.6l6.2,5.1c3.6-3.3,5.8-8,5.8-13.2C44.9,22.8,44.7,21.4,44.5,20z"/>
+              </g>
+            </svg>
+            Continue with Google
+          </button>
+        </div>
 
         {/* Signup link */}
         <div className="mt-8 text-center">

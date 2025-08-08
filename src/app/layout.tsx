@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "../app/globals.css";
 import LayoutWrapper from "@/components/LayoutWrapper";
+import SessionProviderWrapper from "@/components/SessionProviderWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} antialiased`}>
         {/* Server-side LayoutWrapper */}
-        <LayoutWrapper>{children}</LayoutWrapper>
+        <LayoutWrapper>
+           <SessionProviderWrapper>
+            {children}
+           </SessionProviderWrapper>
+        </LayoutWrapper>
       </body>
     </html>
   );

@@ -34,7 +34,7 @@ export async function loginDealer(data: { email: string; password: string }) {
 }
 
 // GET DEALER PROFILE
-export async function getDealerProfile(token: string) {
+export async function getDealerProfile(token) {
   const res = await fetch(`${API_URL}/dealer/profile`, {
     method: 'GET',
     headers: {
@@ -49,9 +49,26 @@ export async function getDealerProfile(token: string) {
   }
 
   const data = await res.json();
-  console.log("Dealer profile response:", data); // ✅ Useful for debugging
-  return data; // should be { id, name, email }
+  // Map profileImage to logo for your frontend state
+  return {
+    ...data,
+    logo: data.profileImage || "",
+  };
 }
+
+export async function updateDealerProfile(data, token) {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/dealer/profile`, {
+    method: "PATCH",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+}
+
 
 export async function submitListing(data: any, token: string) {
   const res = await fetch(`${API_URL}/listing`, {

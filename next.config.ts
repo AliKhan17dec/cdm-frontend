@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     domains: [
       "res.cloudinary.com", // For Cloudinary images
       "example.com",        // For testing/demo images
+      "ui-avatars.com",
+      "lh3.googleusercontent.com", // <-- Google profile pics!
       // Add more domains here if you use other CDNs or sources!
     ],
   },

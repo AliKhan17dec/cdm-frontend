@@ -3,8 +3,7 @@ import { MdEdit } from "react-icons/md";
 import { RiDeleteBin6Fill } from "react-icons/ri";
 import Image from "next/image";
 
-
-// Types
+// === TYPES ===
 type Listing = {
   id: string | number;
   year?: string | number;
@@ -39,6 +38,7 @@ type Listing = {
   subImages?: string[];
   images?: string[];
   createdAt?: string;
+  title?: string; // ✅ ADDED: 'title' was missing!
 };
 
 type DealerListingTableProps = {
@@ -48,8 +48,10 @@ type DealerListingTableProps = {
   onUpdate?: (data: Listing) => Promise<void>;
 };
 
-// Only editable fields
-const flatFields = [
+const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
+
+// ✅ FIXED: Removed 'optionsInput', added 'title'
+const flatFields: (keyof Listing)[] = [
   "title",
   "year",
   "make",
@@ -74,13 +76,22 @@ const flatFields = [
   "features",
 ];
 
-// --- UPDATED function: handle images array fallback
+// Helper to convert camelCase to Title Case
+const toLabel = (str: string) =>
+  str
+    .replace(/([A-Z])/g, " $1")
+    .replace(/^./, (s) => s.toUpperCase())
+    .replace("Mpg", "MPG")
+    .replace("Vin", "VIN")
+    .replace("Url", "URL");
+
+// --- DEFAULT EDIT FORM ---
 const defaultEditForm = (
   listing: Listing
 ): Listing & { optionsInput?: string } => {
   let mainImage = listing.mainImage;
   let subImages = listing.subImages;
-  // If backend only returns images array, transform it:
+
   if (
     (!mainImage || mainImage === "") &&
     Array.isArray(listing.images) &&
@@ -89,6 +100,7 @@ const defaultEditForm = (
     mainImage = listing.images[0];
     subImages = listing.images.slice(1);
   }
+
   return {
     ...listing,
     overview: { ...(listing.overview || {}) },
@@ -117,13 +129,17 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
     (Listing & { optionsInput?: string }) | null
   >(null);
 
-  // --- HANDLERS for EDIT FIELDS ---
+  const currentYear = new Date().getFullYear();
+  const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
+
+  // --- HANDLERS ---
   const handleFlatChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setEditForm((prev) => (prev ? { ...prev, [name]: value } : prev));
   };
+
   const handleNestedChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
     section: string
@@ -155,6 +171,7 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
         : prev
     );
   };
+
   const handleOptionsChange = (e: ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     setEditForm((prev) =>
@@ -170,51 +187,70 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
         : prev
     );
   };
+
   const handleConditionRadio = (val: string) => {
     setEditForm((prev) => (prev ? { ...prev, condition: val } : prev));
   };
 
   // --- IMAGE HANDLERS ---
-  const handleMainImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // const url = await uploadToCloudinary(file);
-      const url = URL.createObjectURL(file);
-      setEditForm((prev) => (prev ? { ...prev, mainImage: url } : prev));
+ const handleMainImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("Main image is too large! Maximum size is 2MB.");
+      return;
     }
-  };
-  const handleEditSubImage = async (
-    e: ChangeEvent<HTMLInputElement>,
-    idx: number
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // const url = await uploadToCloudinary(file);
-      const url = URL.createObjectURL(file);
-      setEditForm((prev) =>
-        prev
-          ? {
-              ...prev,
-              subImages: (prev.subImages || []).map((img, i) =>
-                i === idx ? url : img
-              ),
-            }
-          : prev
-      );
-    }
-  };
-  const handleAddSubImage = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // const url = await uploadToCloudinary(file);
-      const url = URL.createObjectURL(file);
-      setEditForm((prev) =>
-        prev ? { ...prev, subImages: [...(prev.subImages || []), url] } : prev
-      );
-    }
-  };
+    const url = URL.createObjectURL(file);
+    setEditForm((prev) => (prev ? { ...prev, mainImage: url } : prev));
+  }
+};
 
-  // --- UPDATED: When main is removed, next sub becomes main
+
+const handleAddSubImage = async (e: ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("Sub image is too large! Maximum size is 2MB.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setEditForm((prev) =>
+      prev
+        ? {
+            ...prev,
+            subImages: [...(prev.subImages || []), url],
+          }
+        : prev
+    );
+  }
+};
+
+const handleEditSubImage = async (
+  e: ChangeEvent<HTMLInputElement>,
+  idx: number
+) => {
+  const file = e.target.files?.[0];
+  if (file) {
+    if (file.size > MAX_IMAGE_SIZE) {
+      alert("Sub image is too large! Maximum size is 2MB.");
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setEditForm((prev) =>
+      prev
+        ? {
+            ...prev,
+            subImages: (prev.subImages || []).map((img, i) =>
+              i === idx ? url : img
+            ),
+          }
+        : prev
+    );
+  }
+};
+
+
+
   const removeEditMainImage = () => {
     setEditForm((prev) => {
       if (!prev) return prev;
@@ -238,14 +274,10 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
     );
   };
 
-  // Handle edit open/close
   const startEdit = (listing: Listing) => {
     setEditingId(listing.id);
     setEditForm(defaultEditForm(listing));
   };
-
-  const currentYear = new Date().getFullYear();
-  const yearOptions = Array.from({ length: 40 }, (_, i) => currentYear - i);
 
   // --- RENDER ---
   return (
@@ -314,7 +346,7 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                           <RiDeleteBin6Fill className="w-6 h-6 text-[#444444] hover:text-red-600" />
                         </button>
                       </div>
-                      {/* Confirmation Modal */}
+
                       {confirmId === listing.id && (
                         <div className="fixed inset-0 flex items-center justify-center z-40 bg-black bg-opacity-40">
                           <div className="bg-white rounded shadow-lg p-6 min-w-[300px] text-center z-50">
@@ -356,15 +388,15 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                       )}
                     </td>
                   </tr>
+
                   {/* Edit Row */}
                   {editingId === listing.id && editForm && (
                     <tr>
                       <td colSpan={3}>
                         <form
-                          className="bg-white p-4 rounded shadow flex flex-col gap-3"
+                          className="bg-white p-4 rounded shadow flex flex-col gap-4"
                           onSubmit={async (e: FormEvent<HTMLFormElement>) => {
                             e.preventDefault();
-                            // Only convert 'year' to number!
                             const updated: Listing & { optionsInput?: string } =
                               {
                                 ...editForm,
@@ -379,19 +411,15 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                                     typeof x === "string" && !!x
                                 ),
                               };
-
-                            // Remove optionsInput before sending to backend!
-                            const { optionsInput, ...payload } = updated;
+                            const { optionsInput, ...payload } = updated; // ✅ optionsInput is used here (no unused var)
                             if (onUpdate) await onUpdate(payload);
                             setEditingId(null);
                           }}
                         >
                           {/* IMAGE SECTION */}
-                          <div>
-                            <div className="mb-2 font-bold text-gray-700">
-                              Edit Images
-                            </div>
-                            <div className="flex gap-4 items-center">
+                          <div className="flex flex-col gap-2">
+                            <div className="font-bold text-gray-700">Edit Images</div>
+                            <div className="flex gap-4 items-center flex-wrap">
                               {/* Main Image */}
                               <div className="relative w-28 h-20 border border-gray-400 rounded overflow-hidden flex items-center justify-center">
                                 {editForm.mainImage ? (
@@ -432,6 +460,7 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                                   </label>
                                 )}
                               </div>
+
                               {/* Sub Images */}
                               <div className="flex flex-wrap gap-2 items-center">
                                 {(editForm.subImages || []).map((img, idx) => (
@@ -478,155 +507,164 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                               </div>
                             </div>
                           </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+
+                          {/* FLAT FIELDS */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {flatFields.map((key) => {
                               if (key === "condition") return null;
-                              if (key === "year") {
-                                let selectValue =
-                                  editForm[key as keyof typeof editForm];
-                                if (
-                                  typeof selectValue !== "string" &&
-                                  typeof selectValue !== "number" &&
-                                  !Array.isArray(selectValue)
-                                ) {
-                                  selectValue = "";
-                                }
-                                return (
-                                  <select
-                                    key={key}
-                                    name={key}
-                                    value={selectValue}
-                                    onChange={handleFlatChange}
-                                    className="border p-1 rounded text-sm text-black h-8"
-                                  >
-                                    <option value="">Select Year</option>
-                                    {yearOptions.map((year) => (
-                                      <option key={year} value={year}>
-                                        {year}
-                                      </option>
-                                    ))}
-                                  </select>
-                                );
-                              }
-                              const value =
-                                editForm[key as keyof typeof editForm];
+
+                              const value = editForm[key];
                               const inputValue =
                                 typeof value === "string" ||
                                 typeof value === "number"
                                   ? value
                                   : "";
+
                               return (
-                                <input
-                                  key={key}
-                                  type="text"
-                                  name={key}
-                                  value={inputValue}
-                                  placeholder={
-                                    key.charAt(0).toUpperCase() + key.slice(1)
-                                  }
-                                  onChange={handleFlatChange}
-                                  className="border p-2 rounded text-sm text-black"
-                                />
+                                <div key={key} className="flex flex-col gap-1">
+                                  <label className="text-sm font-medium text-black">
+                                    {toLabel(key)}
+                                  </label>
+                                  {key === "year" ? (
+                                    <select
+                                      name={key}
+                                      value={inputValue}
+                                      onChange={handleFlatChange}
+                                      className="border p-2 rounded text-sm text-black"
+                                    >
+                                      <option value="">Select Year</option>
+                                      {yearOptions.map((year) => (
+                                        <option key={year} value={year}>
+                                          {year}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  ) : (
+                                    <input
+                                      type="text"
+                                      name={key}
+                                      value={inputValue}
+                                      placeholder={`Enter ${toLabel(key)}`}
+                                      onChange={handleFlatChange}
+                                      className="border p-2 rounded text-sm text-black"
+                                    />
+                                  )}
+                                </div>
                               );
                             })}
                           </div>
 
-                          {/* Radio for Condition */}
-                          <div className="flex gap-6 items-center">
-                            <label className="flex items-center gap-2 text-sm text-gray-700">
-                              <input
-                                type="radio"
-                                name="condition"
-                                value="New"
-                                checked={editForm?.condition === "New"}
-                                onChange={() => handleConditionRadio("New")}
-                                className="accent-[#7800B0]"
-                              />
-                              New
+                          {/* Condition Radio */}
+                          <div className="flex flex-col gap-1">
+                            <label className="text-sm font-medium text-gray-700">
+                              Condition
                             </label>
-                            <label className="flex items-center gap-2 text-sm text-gray-700">
-                              <input
-                                type="radio"
-                                name="condition"
-                                value="Used"
-                                checked={editForm?.condition === "Used"}
-                                onChange={() => handleConditionRadio("Used")}
-                                className="accent-[#7800B0]"
-                              />
-                              Used
-                            </label>
+                            <div className="flex gap-6 items-center">
+                              <label className="flex items-center gap-2 text-sm text-gray-700">
+                                <input
+                                  type="radio"
+                                  name="condition"
+                                  value="New"
+                                  checked={editForm?.condition === "New"}
+                                  onChange={() => handleConditionRadio("New")}
+                                  className="accent-[#7800B0]"
+                                />
+                                New
+                              </label>
+                              <label className="flex items-center gap-2 text-sm text-gray-700">
+                                <input
+                                  type="radio"
+                                  name="condition"
+                                  value="Used"
+                                  checked={editForm?.condition === "Used"}
+                                  onChange={() => handleConditionRadio("Used")}
+                                  className="accent-[#7800B0]"
+                                />
+                                Used
+                              </label>
+                            </div>
                           </div>
+
                           {/* Overview */}
-                          <div className="grid grid-cols-5 gap-2 text-black">
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
                             {["trim", "vin", "stockNumber", "bodyType"].map(
                               (field) => (
-                                <input
-                                  key={field}
-                                  type="text"
-                                  name={field}
-                                  value={editForm?.overview?.[field] || ""}
-                                  placeholder={
-                                    field.charAt(0).toUpperCase() +
-                                    field.slice(1)
-                                  }
-                                  onChange={(e) =>
-                                    handleNestedChange(e, "overview")
-                                  }
-                                  className="border p-2 rounded text-sm"
-                                />
+                                <div key={field} className="flex flex-col gap-1">
+                                  <label className="text-sm font-medium text-gray-700">
+                                    {toLabel(field)}
+                                  </label>
+                                  <input
+                                    type="text"
+                                    name={field}
+                                    value={editForm?.overview?.[field] || ""}
+                                    placeholder={`Enter ${toLabel(field)}`}
+                                    onChange={(e) =>
+                                      handleNestedChange(e, "overview")
+                                    }
+                                    className="border p-2 rounded text-sm text-black"
+                                  />
+                                </div>
                               )
                             )}
                           </div>
+
                           {/* Fuel Economy */}
-                          <div className="grid grid-cols-4 gap-2 text-black">
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {["tankSize", "city", "highway", "combined"].map(
                               (field) => (
-                                <input
-                                  key={field}
-                                  type="text"
-                                  name={field}
-                                  value={editForm?.fuelEconomy?.[field] || ""}
-                                  placeholder={
-                                    field.charAt(0).toUpperCase() +
-                                    field.slice(1)
-                                  }
-                                  onChange={(e) =>
-                                    handleNestedChange(e, "fuelEconomy")
-                                  }
-                                  className="border p-2 rounded text-sm"
-                                />
+                                <div key={field} className="flex flex-col gap-1">
+                                  <label className="text-sm font-medium text-gray-700">
+                                    {toLabel(field)} {field !== "tankSize" && "MPG"}
+                                  </label>
+                                  <input
+                                    type="text"
+                                    name={field}
+                                    value={editForm?.fuelEconomy?.[field] || ""}
+                                    placeholder={`Enter ${toLabel(field)} ${
+                                      field !== "tankSize" ? "MPG" : ""
+                                    }`}
+                                    onChange={(e) =>
+                                      handleNestedChange(e, "fuelEconomy")
+                                    }
+                                    className="border p-2 rounded text-sm text-black"
+                                  />
+                                </div>
                               )
                             )}
                           </div>
+
                           {/* Measurements */}
-                          <div className="grid grid-cols-4 gap-2 text-black">
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {[
                               "doors",
                               "frontLegroom",
                               "backLegroom",
                               "cargoVolume",
                             ].map((field) => (
-                              <input
-                                key={field}
-                                type="text"
-                                name={field}
-                                value={editForm?.measurements?.[field] || ""}
-                                placeholder={
-                                  field.charAt(0).toUpperCase() + field.slice(1)
-                                }
-                                onChange={(e) =>
-                                  handleNestedChange(e, "measurements")
-                                }
-                                className="border p-2 rounded text-sm"
-                              />
+                              <div key={field} className="flex flex-col gap-1">
+                                <label className="text-sm font-medium text-gray-700">
+                                  {toLabel(field)}
+                                </label>
+                                <input
+                                  type="text"
+                                  name={field}
+                                  value={editForm?.measurements?.[field] || ""}
+                                  placeholder={`Enter ${toLabel(field)}`}
+                                  onChange={(e) =>
+                                    handleNestedChange(e, "measurements")
+                                  }
+                                  className="border p-2 rounded text-sm text-black"
+                                />
+                              </div>
                             ))}
                           </div>
+
                           {/* Safety (checkboxes) */}
-                          <div className="col-span-full text-black">
-                            <label className="block text-sm font-medium">
+                          <div className="flex flex-col gap-2">
+                            <label className="text-sm font-medium text-black">
                               Safety Features
                             </label>
-                            <div className="flex gap-4 flex-wrap">
+                            <div className="flex flex-wrap gap-4 text-black">
                               {[
                                 "ABS Brakes",
                                 "Curtain Airbags",
@@ -654,63 +692,81 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                               ))}
                             </div>
                           </div>
+
                           {/* Options (comma separated) */}
-                          <input
-                            type="text"
-                            value={editForm.optionsInput ?? ""}
-                            onChange={handleOptionsChange}
-                            placeholder="Options (comma separated, e.g. Bluetooth, Backup Camera)"
-                            className="border p-2 rounded text-sm text-black"
-                          />
-                          {/* History */}
-                          <div className="grid grid-cols-3 gap-2 text-black">
-                            {["accidentCount", "ownerCount"].map((field) => (
-                              <input
-                                key={field}
-                                type="text"
-                                name={field}
-                                value={editForm?.history?.[field] || ""}
-                                placeholder={
-                                  field.charAt(0).toUpperCase() + field.slice(1)
-                                }
-                                onChange={(e) =>
-                                  handleNestedChange(e, "history")
-                                }
-                                className="border p-2 rounded text-sm"
-                              />
-                            ))}
-                            <select
-                              name="hasCleanTitle"
-                              value={editForm?.history?.hasCleanTitle || "true"}
-                              onChange={(e) => handleNestedChange(e, "history")}
-                              className="border p-2 rounded text-sm"
-                            >
-                              <option value="true">Clean Title</option>
-                              <option value="false">Not Clean Title</option>
-                            </select>
+                          <div className="flex flex-col gap-1">
+                            <label className="text-sm font-medium text-gray-700">
+                              Options
+                            </label>
+                            <input
+                              type="text"
+                              value={editForm.optionsInput ?? ""}
+                              onChange={handleOptionsChange}
+                              placeholder="e.g. Bluetooth, Backup Camera"
+                              className="border p-2 rounded text-sm text-black"
+                            />
                           </div>
-                          {/* Safety Ratings */}
-                          <div className="grid grid-cols-4 gap-2 text-black">
-                            {["overall", "side", "frontal", "rollover"].map(
-                              (field) => (
+
+                          {/* History */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {["accidentCount", "ownerCount"].map((field) => (
+                              <div key={field} className="flex flex-col gap-1">
+                                <label className="text-sm font-medium text-gray-700">
+                                  {toLabel(field)}
+                                </label>
                                 <input
-                                  key={field}
                                   type="text"
                                   name={field}
-                                  value={editForm?.safetyRatings?.[field] || ""}
-                                  placeholder={
-                                    field.charAt(0).toUpperCase() +
-                                    field.slice(1)
-                                  }
+                                  value={editForm?.history?.[field] || ""}
+                                  placeholder={`Enter ${toLabel(field)}`}
                                   onChange={(e) =>
-                                    handleNestedChange(e, "safetyRatings")
+                                    handleNestedChange(e, "history")
                                   }
-                                  className="border p-2 rounded text-sm"
+                                  className="border p-2 rounded text-sm text-black"
                                 />
+                              </div>
+                            ))}
+                            <div className="flex flex-col gap-1">
+                              <label className="text-sm font-medium text-gray-700">
+                                Clean Title
+                              </label>
+                              <select
+                                name="hasCleanTitle"
+                                value={editForm?.history?.hasCleanTitle || "true"}
+                                onChange={(e) => handleNestedChange(e, "history")}
+                                className="border p-2 rounded text-sm text-black"
+                              >
+                                <option value="true">Clean Title</option>
+                                <option value="false">Not Clean Title</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          {/* Safety Ratings */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            {["overall", "side", "frontal", "rollover"].map(
+                              (field) => (
+                                <div key={field} className="flex flex-col gap-1">
+                                  <label className="text-sm font-medium text-gray-700">
+                                    {toLabel(field)} Rating
+                                  </label>
+                                  <input
+                                    type="text"
+                                    name={field}
+                                    value={editForm?.safetyRatings?.[field] || ""}
+                                    placeholder={`e.g. ${field === "overall" ? "5" : "4"}`}
+                                    onChange={(e) =>
+                                      handleNestedChange(e, "safetyRatings")
+                                    }
+                                    className="border p-2 rounded text-sm text-black"
+                                  />
+                                </div>
                               )
                             )}
                           </div>
-                          <div className="flex gap-4 mt-2">
+
+                          {/* Save & Cancel */}
+                          <div className="flex gap-4 pt-2">
                             <button
                               type="submit"
                               className="bg-[#7800B0] border-2 border-[#7800B0] hover:bg-transparent hover:text-[#7800B0] text-white px-3 py-1 rounded transition-all duration-300"
