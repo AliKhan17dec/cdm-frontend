@@ -3,6 +3,8 @@ import { VscLinkExternal } from "react-icons/vsc";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoMdCall } from "react-icons/io";
 import type { CarListing } from "@/app/Data/CarData"; // Fix the path as needed
+import Link from "next/link";
+
 
 const StarRating = ({ rating }: { rating: number }) => (
   <span className="inline-flex">
@@ -605,123 +607,126 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
         </div>
 
         {/* Dealer Info Section */}
-        <div className="mt-16 text-sm text-black">
-          <h2 className="font-semibold text-2xl mb-6">Dealer</h2>
+<div className="mt-16 text-sm text-black">
+  <h2 className="font-semibold text-2xl mb-6">Dealer</h2>
 
-          <div className="">
-            <div className="flex items-center gap-4">
-              <Image
-                src="/AllCars/icons/Frame 705.png" // Replace with actual dealer badge image
-                alt="Dealer Logo"
-                width={170}
-                height={170}
-                className="object-contain"
-              />
-              <div className="border-l-1 border-gray-300 px-7">
-                <h3 className="font-semibold text-[18px] mb-1">
-                  5 Towns Drive
-                </h3>
-                <p className="text-green-600 text-[15px] font-semibold mb-5">
-                  Open <span className="text-black">· Closes at 7:00 PM</span>
-                </p>
+  <div className="">
+    <div className="flex items-center gap-4">
+      {/* Dynamic dealer profile image */}
+      <Image
+        src={car.dealer.profileImage} // Dynamic dealer profile image from the car object
+        alt="Dealer Logo"
+        width={170}
+        height={170}
+        className="object-contain"
+      />
+      <div className="border-l-1 border-gray-300 px-7">
+        {/* Dynamic dealer name */}
+        <h3 className="font-semibold text-[18px] mb-1">
+          {car.dealer.name} {/* Dynamic dealer name */}
+        </h3>
+        <p className="text-green-600 text-[15px] font-semibold mb-5">
+          Open <span className="text-black">· Closes at 7:00 PM</span> {/* Static working hours */}
+        </p>
 
-                <p className="text-[16px] font-medium mt-1 flex items-center gap-1 mb-3 underline">
-                  <IoMdCall size={25} className="text-[#7800B0]" />
-                  <a
-                    href="tel:+15168714408"
-                    className="text-[#7800B0] font-semibold"
-                  >
-                    (516) 871-4408
-                  </a>
-                </p>
+        {/* Dynamic phone number */}
+        <p className="text-[16px] font-medium mt-1 flex items-center gap-1 mb-3 underline">
+          <IoMdCall size={25} className="text-[#7800B0]" />
+          <a
+            href={`tel:${car.dealer.phone}`} // Dynamic dealer phone number from car.dealer
+            className="text-[#7800B0] font-semibold"
+          >
+            {car.dealer.phone} {/* Dynamic phone number */}
+          </a>
+        </p>
 
-                <p className="text-[16px] font-medium flex items-center gap-1 underline mb-5">
-                  <FaLocationDot size={22} className="text-[#7800B0]" />
-                  <a
-                    href="https://maps.google.com/?q=670+Burnside+Ave,+Inwood,+NY+11096"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#7800B0] font-semibold"
-                  >
-                    670 Burnside Ave, Inwood, NY 11096
-                  </a>
-                </p>
+        {/* Static location */}
+        <p className="text-[16px] font-medium flex items-center gap-1 underline mb-5">
+          <FaLocationDot size={22} className="text-[#7800B0]" />
+          <a
+            href="https://maps.google.com/?q=670+Burnside+Ave,+Inwood,+NY+11096"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#7800B0] font-semibold"
+          >
+            670 Burnside Ave, Inwood, NY 11096 {/* Static location */}
+          </a>
+        </p>
 
-                <div className="space-y-4 mt-2">
-                  <a
-                    href="#"
-                    className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold"
-                  >
-                    View inventory{" "}
-                    <VscLinkExternal className="text-[#7800B0]" />
-                  </a>
-                  <a
-                    href="#"
-                    className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold"
-                  >
-                    Dealer website{" "}
-                    <VscLinkExternal className="text-[#7800B0]" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Reviews */}
-            <div className="pt-4 flex items-center justify-between">
-              <h3 className="font-semibold text-2xl mb-2">Dealer Reviews</h3>
-              <div className="flex items-center gap-2 text-[#7800B0]">
-                <span className="text-lg font-bold">★</span>
-                <span className="text-[20px]  font-semibold text-black">
-                  3.5
-                </span>
-                <a
-                  href="#"
-                  className="text-[15px] font-semibold text-[#7800B0] underline"
-                >
-                  (17 reviews)
-                </a>
-              </div>
-            </div>
-
-            {/* Description */}
-            <div className="pt-12 space-y-1">
-              <h3 className="font-semibold text-2xl mb-6">
-                Dealer’s Description
-              </h3>
-              <p className="text-[#7800B0] text-[18px] font-semibold">
-                Additional Information
-              </p>
-              <p className="text-[15px] text-gray-800">
-                4 Cylinder Engine,ABS,4-Wheel Disc Brakes,A/C,A/T,Adaptive
-                Cruise Control,Adjustable Steering Wheel,Security System,All
-                Wheel Drive,Aluminum Wheels,AM/FM Stereo,Automatic
-                Headlights,Auxiliary Audio Input,Back-Up Camera,Blind Spot
-                Monitor,Brake Assist,Bucket Seats,Cargo Shade,Child Safety
-                Locks,Climate...
-              </p>
-              <button className="mt-2 text-sm text-white bg-[#7800B0] font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-[#7800B0] hover:bg-transparent">
-                Show full description
-              </button>
-            </div>
-
-            {/* Disclaimer */}
-            <div className="pt-12  space-y-1">
-              <h3 className="font-semibold text-2xl mb-6">
-                Dealer’s Disclaimer
-              </h3>
-              <p className="text-[13px] text-gray-800">
-                The advertised prices are cash prices that do not require
-                financing and trade in.
-              </p>
-              <p className="text-[#7800B0] text-[20px] font-semibold">
-                Additional Information
-              </p>
-              <button className="mt-2 text-sm text-[#7800B0] bg-transparent font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-white hover:bg-[#7800B0]">
-                Show all reviews
-              </button>
-            </div>
-          </div>
+        <div className="space-y-4 mt-2">
+          {/* Use Link to dynamically route to the dealer's profile */}
+  <Link href={`/dealer-profile/${car.dealer.id}`} className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold">
+    View Profile{" "}
+    <VscLinkExternal className="text-[#7800B0]" />
+  </Link>
+          <a
+            href="#"
+            className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold"
+          >
+            Dealer website{" "}
+            <VscLinkExternal className="text-[#7800B0]" />
+          </a>
         </div>
+      </div>
+    </div>
+
+    {/* Reviews */}
+    <div className="pt-4 flex items-center justify-between">
+      <h3 className="font-semibold text-2xl mb-2">Dealer Reviews</h3>
+      <div className="flex items-center gap-2 text-[#7800B0]">
+        <span className="text-lg font-bold">★</span>
+        <span className="text-[20px] font-semibold text-black">
+          {car.dealerRating || 0} {/* Dynamic dealer rating */}
+        </span>
+        <a
+          href="#"
+          className="text-[15px] font-semibold text-[#7800B0] underline"
+        >
+          ({car.dealerReviewCount || 0} reviews) {/* Dynamic review count */}
+        </a>
+      </div>
+    </div>
+
+    {/* Description */}
+    <div className="pt-12 space-y-1">
+      <h3 className="font-semibold text-2xl mb-6">
+        Dealer’s Description
+      </h3>
+      <p className="text-[#7800B0] text-[18px] font-semibold">
+        Additional Information
+      </p>
+      <p className="text-[15px] text-gray-800">
+        4 Cylinder Engine,ABS,4-Wheel Disc Brakes,A/C,A/T,Adaptive
+        Cruise Control,Adjustable Steering Wheel,Security System,All
+        Wheel Drive,Aluminum Wheels,AM/FM Stereo,Automatic
+        Headlights,Auxiliary Audio Input,Back-Up Camera,Blind Spot
+        Monitor,Brake Assist,Bucket Seats,Cargo Shade,Child Safety
+        Locks,Climate...
+      </p>
+      <button className="mt-2 text-sm text-white bg-[#7800B0] font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-[#7800B0] hover:bg-transparent">
+        Show full description
+      </button>
+    </div>
+
+    {/* Disclaimer */}
+    <div className="pt-12 space-y-1">
+      <h3 className="font-semibold text-2xl mb-6">
+        Dealer’s Disclaimer
+      </h3>
+      <p className="text-[13px] text-gray-800">
+        The advertised prices are cash prices that do not require
+        financing and trade in.
+      </p>
+      <p className="text-[#7800B0] text-[20px] font-semibold">
+        Additional Information
+      </p>
+      <button className="mt-2 text-sm text-[#7800B0] bg-transparent font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-white hover:bg-[#7800B0]">
+        Show all reviews
+      </button>
+    </div>
+  </div>
+</div>
+
       </div>
 
       {/* Right Section - Placeholder Image */}

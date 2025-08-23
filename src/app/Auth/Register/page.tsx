@@ -18,6 +18,7 @@ export default function RegisterForm() {
     password: "",
     repeatPassword: "",
   });
+  const [error, setError] = useState<string>("");
 
   const router = useRouter();
 
@@ -31,40 +32,38 @@ export default function RegisterForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(""); // Clear previous error
 
     const { name, email, password, repeatPassword } = formData;
 
+    // Validate fields
     if (!name || !email || !password || !repeatPassword) {
-      alert("Please fill in all fields.");
+      setError("Please fill in all fields.");
       return;
     }
 
     if (password !== repeatPassword) {
-      alert("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
     if (!agreed) {
-      alert("You must agree to the terms of service.");
+      setError("You must agree to the terms of service.");
       return;
     }
 
     try {
-      const response = await registerDealer({
-        name,
-        email,
+      await registerDealer({
+        name: name.trim(),
+        email: email.trim(),
         password,
       });
-
-      if (response.access_token) {
-        localStorage.setItem("dealerToken", response.access_token);
-        router.push("/Auth/login");
-      } else {
-        alert("Registration failed. Please try again.");
-      }
-    } catch (err) {
-      console.error("Registration error:", err);
-      alert("An error occurred during registration.");
+      // On success
+      router.replace("/Auth/login");
+    } catch (err: any) {
+      // Display the actual error from backend
+      const message = err?.message || "An error occurred during registration.";
+      setError(message);
     }
   };
 
@@ -74,6 +73,13 @@ export default function RegisterForm() {
         <h1 className="text-2xl font-semibold text-gray-800 text-center mb-8 tracking-wide">
           Register as Dealer
         </h1>
+
+        {/* Display error if exists */}
+        {error && (
+          <p className="text-red-500 text-center mb-4 text-sm font-medium">
+            {error}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Name */}
@@ -182,7 +188,6 @@ export default function RegisterForm() {
             onClick={() => signIn("google", { callbackUrl: "/DealerPortal" })}
             className="w-full h-12 flex items-center justify-center gap-2 bg-white border border-gray-300 text-gray-800 rounded-md shadow-sm hover:bg-gray-50 transition"
           >
-            {/* Google icon SVG */}
             <svg className="h-5 w-5" viewBox="0 0 48 48">
               <g>
                 <path fill="#4285F4" d="M44.5,20H24v8.5h11.7C34.6,33.9,30,37,24,37c-7.2,0-13-5.8-13-13s5.8-13,13-13c3.1,0,6,.8,8.3,2.3l6.4-6.4C35.4,4.5,29.9,2,24,2C12.4,2,3,11.4,3,23s9.4,21,21,21c10.5,0,20-8,20-21C44.9,22.8,44.7,21.4,44.5,20z"/>

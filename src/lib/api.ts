@@ -1,7 +1,7 @@
 // src/lib/api.ts
 export const API_URL = process.env.NEXT_PUBLIC_API_URL as string;
 
-// REGISTER (cookie not required, but credentials won't hurt)
+// REGISTER — show the server's exact message (no merging)
 export async function registerDealer(data: { name: string; email: string; password: string }) {
   const res = await fetch(`${API_URL}/auth/register`, {
     method: 'POST',
@@ -9,9 +9,36 @@ export async function registerDealer(data: { name: string; email: string; passwo
     credentials: 'include',
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
+
+  const contentType = res.headers.get('content-type') || '';
+  const bodyText = await res.text();
+  let bodyJson: any = null;
+  if (bodyText && contentType.includes('application/json')) {
+    try { bodyJson = JSON.parse(bodyText); } catch {/* ignore parse errors */}
+  }
+
+  if (!res.ok) {
+    // If the backend sends an error with a message, pass it directly to the frontend
+    let msg =
+      (bodyJson && (Array.isArray(bodyJson.message) ? bodyJson.message[0] : bodyJson.message)) ||
+      (bodyJson && bodyJson.error) ||
+      bodyText ||
+      '';
+
+    // Handle conflict errors more precisely if no message is present
+    if (res.status === 409 && !msg) msg = 'Email or dealer name is already taken';
+    if (!msg) msg = `Registration failed (${res.status})`;
+
+    const err: any = new Error(msg);
+    err.status = res.status;
+    err.data = bodyJson ?? bodyText;
+    throw err;
+  }
+
+  return bodyJson ?? { ok: true };
 }
+
+
 
 // LOGIN -> server sets HTTP-only cookie
 export async function loginDealer(data: { email: string; password: string }) {
@@ -39,13 +66,35 @@ export async function getDealerProfile() {
 // UPDATE DEALER PROFILE (cookie-based)
 export async function updateDealerProfile(data: any) {
   const res = await fetch(`${API_URL}/dealer/profile`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
     body: JSON.stringify(data),
   });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
+
+  // Read response once
+  const contentType = res.headers.get('content-type') || '';
+  const bodyText = await res.text();
+
+  if (res.ok) {
+    return bodyText ? JSON.parse(bodyText) : { ok: true };
+  }
+
+  // Parse error message
+  let message = bodyText;
+  if (contentType.includes('application/json')) {
+    try {
+      const json = JSON.parse(bodyText);
+      message = json.message || json.error || bodyText;
+    } catch (e) {
+      /* fallback */
+    }
+  }
+
+  const err = new Error(message);
+  err.status = res.status;
+  err.response = bodyText;
+  throw err;
 }
 
 // CREATE LISTING (cookie-based)

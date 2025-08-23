@@ -17,75 +17,80 @@ const Profile = () => {
     phone: "",
     profileImage: "",
   });
-  const [isEditing, setIsEditing] = useState({ name: false, email: false, phone: false, profileImage: false });
+  const [isEditing, setIsEditing] = useState({
+    name: false,
+    email: false,
+    phone: false,
+    profileImage: false,
+  });
   const [loadingField, setLoadingField] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<string | null>(null); // ← Error for name/phone
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Ensure backend cookie exists for Google sign-in flows
-useEffect(() => {
-  async function ensureCookieAndLoad() {
-    // Try current cookie
-    let res = await fetch(`${API_URL}/dealer/profile`, { credentials: 'include' });
+  useEffect(() => {
+    async function ensureCookieAndLoad() {
+      let res = await fetch(`${API_URL}/dealer/profile`, { credentials: 'include' });
+      let needsSync = false;
 
-    let needsSync = false;
-
-    if (!res.ok) {
-      // No backend cookie or expired
-      needsSync = !!session?.user?.email;
-    } else {
-      // We DO have a cookie; make sure it matches the Google session user
-      const current = await res.json();
-      if (session?.user?.email && current?.email !== session.user.email) {
-        needsSync = true; // cookie is for a previous user
+      if (!res.ok) {
+        needsSync = !!session?.user?.email;
       } else {
-        // already correct → set state and return
-        setDealerInfo({
-          name: current.name || "",
-          email: current.email || "",
-          phone: current.phone || "",
-          profileImage: current.profileImage || "",
+        const current = await res.json();
+        if (session?.user?.email && current?.email !== session.user.email) {
+          needsSync = true;
+        } else {
+          setDealerInfo({
+            name: current.name || "",
+            email: current.email || "",
+            phone: current.phone || "",
+            profileImage: current.profileImage || "",
+          });
+          return;
+        }
+      }
+
+      if (needsSync && session?.user?.email) {
+        await fetch(`${API_URL}/auth/google-login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: session.user.email,
+            name: session.user.name,
+            profileImage: session.user.image,
+          }),
         });
-        return;
+
+        const res2 = await fetch(`${API_URL}/dealer/profile`, { credentials: 'include' });
+        if (res2.ok) {
+          const profile = await res2.json();
+          setDealerInfo({
+            name: profile.name || "",
+            email: profile.email || "",
+            phone: profile.phone || "",
+            profileImage: profile.profileImage || "",
+          });
+        } else {
+          setDealerInfo((p) => ({ ...p, email: "" }));
+        }
       }
     }
 
-    if (needsSync && session?.user?.email) {
-      // Overwrite Nest cookie to match Google user
-      await fetch(`${API_URL}/auth/google-login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          email: session.user.email,
-          name: session.user.name,
-          profileImage: session.user.image,
-        }),
-      });
-      // Refetch profile with the new cookie
-      const res2 = await fetch(`${API_URL}/dealer/profile`, { credentials: 'include' });
-      if (res2.ok) {
-        const profile = await res2.json();
-        setDealerInfo({
-          name: profile.name || "",
-          email: profile.email || "",
-          phone: profile.phone || "",
-          profileImage: profile.profileImage || "",
-        });
-      } else {
-        setDealerInfo((p) => ({ ...p, email: "" })); // unauthenticated state
-      }
-    }
-  }
+    ensureCookieAndLoad();
+  }, [session?.user?.email, session?.user?.name, session?.user?.image]);
 
-  // Run when session identity becomes known
-  ensureCookieAndLoad();
-}, [session?.user?.email, session?.user?.name, session?.user?.image]);
-
+  // Save field (name or phone)
   const handleSave = async (field: "name" | "phone" | "profileImage") => {
     setLoadingField(field);
+    setFieldError(null); // Clear previous error
+
     try {
-      if (field === "profileImage") return; // handled by file change
-      await updateDealerProfile({ [field]: (dealerInfo as any)[field] });
+      if (field === "profileImage") return;
+
+      await updateDealerProfile({ [field]: dealerInfo[field] });
+
+      // Refresh profile
       const profile = await getDealerProfile();
       setDealerInfo({
         name: profile.name || "",
@@ -93,9 +98,11 @@ useEffect(() => {
         phone: profile.phone || "",
         profileImage: profile.profileImage || "",
       });
+
       setIsEditing((prev) => ({ ...prev, [field]: false }));
     } catch (e: any) {
-      alert("Update failed: " + (e.message || "Unknown error"));
+      const msg = e.message || "Update failed. Please try again.";
+      setFieldError(msg);
     } finally {
       setLoadingField(null);
     }
@@ -104,6 +111,7 @@ useEffect(() => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setDealerInfo((prev) => ({ ...prev, [name]: value }));
+    if (name === 'name') setFieldError(null); // Clear error while typing
   };
 
   const toggleEdit = (field: "name" | "phone" | "profileImage") => {
@@ -116,9 +124,9 @@ useEffect(() => {
     if (!file) return;
     setLoadingField("profileImage");
     try {
-      const url = await uploadToCloudinary(file);        // 1) upload
-      await updateDealerProfile({ profileImage: url });   // 2) save
-      const profile = await getDealerProfile();           // 3) refresh
+      const url = await uploadToCloudinary(file);
+      await updateDealerProfile({ profileImage: url });
+      const profile = await getDealerProfile();
       setDealerInfo({
         name: profile.name || "",
         email: profile.email || "",
@@ -126,13 +134,13 @@ useEffect(() => {
         profileImage: profile.profileImage || "",
       });
     } catch (err: any) {
-      alert("Image upload failed: " + (err.message || "Unknown error"));
+      setFieldError(err.message || "Image upload failed. Please try again.");
     } finally {
       setLoadingField(null);
     }
   };
 
-  if (!dealerInfo.email) return <div>Loading...</div>;
+  if (!dealerInfo.email) return <div className="p-6">Loading...</div>;
 
   return (
     <div className="p-6 rounded-lg space-y-5 items-start gap-6 w-full max-w-3xl mb-10">
@@ -143,7 +151,7 @@ useEffect(() => {
           <Image
             src={
               dealerInfo.profileImage ||
-              "https://ui-avatars.com/api/?name=" + encodeURIComponent(dealerInfo.name || "D")
+              `https://ui-avatars.com/api/?name=${encodeURIComponent(dealerInfo.name || 'D')}`
             }
             alt="Dealership Logo"
             fill
@@ -183,12 +191,27 @@ useEffect(() => {
             value={dealerInfo.name}
             onChange={handleInputChange}
             readOnly={!isEditing.name}
-            className={`border border-gray-300 rounded-md p-2 px-4 text-sm w-full text-black pr-14 ${isEditing.name ? "bg-white" : "bg-gray-100 cursor-default"}`}
+            className={`border ${
+              isEditing.name ? 'border-gray-300' : 'border-transparent'
+            } rounded-md p-2 px-4 text-sm w-full text-black pr-14 ${
+              isEditing.name ? "bg-white" : "bg-gray-100 cursor-default"
+            }`}
             placeholder="e.g. Al-Madina Motors"
           />
+
+          {/* Inline Error */}
+          {fieldError && (
+            <p className="text-red-600 text-xs mt-1 font-medium bg-red-50 px-2 py-1 rounded">
+              {fieldError}
+            </p>
+          )}
+
+          {/* Edit/Save Button */}
           <div className="absolute right-3 top-8 text-gray-600 text-sm cursor-pointer">
             {isEditing.name ? (
-              <span onClick={() => handleSave("name")}>{loadingField === "name" ? "Saving..." : "Save"}</span>
+              <span onClick={() => handleSave("name")}>
+                {loadingField === "name" ? "Saving..." : "Save"}
+              </span>
             ) : (
               <FiEdit2 onClick={() => toggleEdit("name")} />
             )}
@@ -205,12 +228,16 @@ useEffect(() => {
             value={dealerInfo.phone}
             onChange={handleInputChange}
             readOnly={!isEditing.phone}
-            className={`border border-gray-300 rounded-md p-2 px-4 text-sm w-full text-black pr-14 ${isEditing.phone ? "bg-white" : "bg-gray-100 cursor-default"}`}
+            className={`border border-gray-300 rounded-md p-2 px-4 text-sm w-full text-black pr-14 ${
+              isEditing.phone ? "bg-white" : "bg-gray-100 cursor-default"
+            }`}
             placeholder="e.g. 0302190022983"
           />
           <div className="absolute right-3 top-8 text-gray-600 text-sm cursor-pointer">
             {isEditing.phone ? (
-              <span onClick={() => handleSave("phone")}>{loadingField === "phone" ? "Saving..." : "Save"}</span>
+              <span onClick={() => handleSave("phone")}>
+                {loadingField === "phone" ? "Saving..." : "Save"}
+              </span>
             ) : (
               <FiEdit2 onClick={() => toggleEdit("phone")} />
             )}
