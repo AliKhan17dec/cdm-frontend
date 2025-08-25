@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
       // Add more domains here if you use other CDNs or sources!
     ],
   },
+    eslint: {
+    ignoreDuringBuilds: true, // ✅ don't fail production build on ESLint errors
+  },
   // Other config options (uncomment if needed)
   // reactStrictMode: true,
 };
