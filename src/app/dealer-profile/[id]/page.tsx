@@ -1,42 +1,62 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import ProfileSection from "../components/ProfileSection";
-import { getDealerProfile } from "@/lib/api";  // Import the API function
+import { fetchDealerPublicProfile } from "@/lib/api";
+import DealerListings from "../components/DealerLisitings";
 
-export default function DealerProfile() {
+export default function DealerProfilePage() {
+  const params = useParams();
+  const dealerId = params?.id as string | undefined;
+
   const [dealerData, setDealerData] = useState<any>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // Fetch dealer profile when the component mounts
+    if (!dealerId) return;
+
     const fetchDealerData = async () => {
       try {
-        const data = await getDealerProfile();  // Get the profile data
-        setDealerData(data);
+        setLoading(true);
+        setError(null);
+
+        const data = await fetchDealerPublicProfile(dealerId);
+        const dealer = data?.dealer || data;
+
+        if (!dealer) {
+          setError("Dealer data not found");
+          setDealerData(null);
+          return;
+        }
+
+        setDealerData(dealer);
       } catch (err: any) {
-        setError("Error fetching dealer data");
+        setError(err?.message || "Error fetching dealer data");
+        setDealerData(null);
       } finally {
         setLoading(false);
       }
     };
 
     fetchDealerData();
-  }, []);
+  }, [dealerId]);
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
-
-  if (error) {
-    return <div>{error}</div>;
-  }
-
+  // IMPORTANT: do NOT early-return on loading. Render structure immediately.
   return (
-    <div>
-      {/* Pass the fetched dealer data as props to the ProfileSection component */}
-      <ProfileSection dealer={dealerData} />
+    <div className="min-h-[60vh]">
+      <ProfileSection
+        // pass loading + error to control skeleton / status UI
+        isLoading={loading}
+        error={error}
+        // pass data if present; skeleton will show until these exist
+        name={dealerData?.name}
+        profileImage={dealerData?.profileImage}
+        phone={dealerData?.phone}
+        email={dealerData?.email}
+      />
+      <DealerListings dealerId={dealerId} />
     </div>
   );
 }

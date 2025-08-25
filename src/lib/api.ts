@@ -162,3 +162,29 @@ export async function updateListing(id: string, data: any) {
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
+
+// PUBLIC: SINGLE DEALER PROFILE (public, no auth)
+export async function fetchDealerPublicProfile(id: string) {
+  const res = await fetch(`${API_URL}/dealer/public/${id}`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+    cache: 'no-store', // always fetch fresh data
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    let message = text;
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      try {
+        const json = JSON.parse(text);
+        message = json.message || json.error || text;
+      } catch { /* ignore parse errors */ }
+    }
+    const err = new Error(message);
+    err.status = res.status;
+    throw err;
+  }
+
+  return res.json();
+}
