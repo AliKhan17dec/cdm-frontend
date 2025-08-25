@@ -1,12 +1,96 @@
 // src/app/dealer-profile/components/DealerLisitings.tsx
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useMemo } from "react";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { fetchAllListings /* or add fetchDealerListings */ } from "@/lib/api";
-import type { CarListing } from "../../../Data/CarData";
 
+/* ================== Types aligned with Prisma/API ================== */
+type Dealer = {
+  id: string;
+  name: string;
+  email?: string;
+  phone?: string | null;
+  profileImage?: string | null;
+};
+
+type Overview = {
+  trim: string;
+  condition: string;
+  vin: string;
+  stockNumber: string;
+  bodyType: string;
+};
+
+type FuelEconomy = {
+  tankSize: string;
+  city: string;
+  highway: string;
+  combined: string;
+};
+
+type Measurements = {
+  doors: string;
+  frontLegroom: string;
+  backLegroom: string;
+  cargoVolume: string;
+};
+
+type History = {
+  accidentCount: number;
+  ownerCount: number;
+  hasCleanTitle: boolean;
+};
+
+type SafetyRatings = {
+  overall: number;
+  side: number;
+  frontal: number;
+  rollover: number;
+};
+
+type CarListing = {
+  id: string;
+  dealerId: string;
+  dealer?: Dealer; // present when API includes dealer relation
+  title: string;
+  year: number;
+  make: string;
+  model: string;
+  price: number;
+  averageprice: number;
+  originalPrice: string;
+  mileage: string;
+  engine: string;
+  horsepower: string;
+  drivetrain: string;
+  transmission: string;
+  fuelType: string;
+  mpg: string;
+  exteriorColor: string;
+  interiorColor: string;
+  overview: Overview;
+  fuelEconomy: FuelEconomy;
+  measurements: Measurements;
+  safety: string[];
+  options: string[];
+  location: string;
+  images?: string[];
+  isFavorited?: boolean;
+  deal: string;
+  dealerRating?: number;
+  dealerReviewCount?: number;
+  dealAmountBelowMarket?: string;
+  sponsored?: string;
+  features?: string;
+  history: History;
+  safetyRatings: SafetyRatings;
+  createdAt?: string; // ISO string
+};
+
+/* ================== Local config ================== */
 const dealIconMap: Record<string, string> = {
   "Great Deal": "/icons/Great Deal.svg",
   "Good Deal": "/icons/Good Deal.svg",
@@ -19,6 +103,7 @@ const dealIconMap: Record<string, string> = {
 
 type Props = { dealerId?: string };
 
+/* ================== Component ================== */
 export default function DealerListings({ dealerId }: Props) {
   const [allListings, setAllListings] = useState<CarListing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,35 +111,36 @@ export default function DealerListings({ dealerId }: Props) {
   const [currentPage, setCurrentPage] = useState(1);
   const [cardsPerRow, setCardsPerRow] = useState(3);
 
-  // Fetch live listings from backend API (all, then filter by dealer)
+  // Fetch live listings from backend API (all, then filter by dealer if provided)
   useEffect(() => {
     async function loadCars() {
       try {
         setLoading(true);
         setError(null);
 
-        // OPTION A (no backend change): get all and filter
-        const cars = await fetchAllListings();
+        // OPTION A (no backend change): get all and filter on client
+        const cars: CarListing[] = await fetchAllListings();
 
-        // Robust dealerId extraction (supports several shapes)
-        const filtered =
-          dealerId
-            ? cars.filter((c: any) => {
-                const id =
-                  c.dealerId ??
-                  c.dealer_id ??
-                  c.dealerID ??
-                  c.dealer?.id ??
-                  c.dealer?.dealerId ??
-                  c.dealer?.dealer_id;
-                return String(id) === String(dealerId);
-              })
-            : cars;
+        const filtered = dealerId
+          ? cars.filter((c) => {
+              // robust extraction in case API shape varies
+              const idCandidate =
+                (c as any).dealerId ??
+                (c as any).dealer_id ??
+                (c as any).dealerID ??
+                (c as any).dealer?.id ??
+                (c as any).dealer?.dealerId ??
+                (c as any).dealer?.dealer_id;
+              return String(idCandidate) === String(dealerId);
+            })
+          : cars;
 
-        setAllListings(filtered);
-        setCurrentPage(1); // reset page when dealer changes
+        setAllListings(filtered ?? []);
+        setCurrentPage(1); // reset page on dealer change
       } catch (err: any) {
+        console.error(err);
         setError(err?.message || "Failed to load car listings.");
+        setAllListings([]);
       } finally {
         setLoading(false);
       }
@@ -125,7 +211,7 @@ export default function DealerListings({ dealerId }: Props) {
     );
 
   return (
-    <div className="w-full max-w-7xl mx-auto flex flex-col items-center my-14">
+    <div className="w-full max-w-7xl mx-auto flex flex-col items-center my-12">
       {/* Card Grid */}
       <div
         className="grid 
@@ -134,91 +220,103 @@ export default function DealerListings({ dealerId }: Props) {
         md:grid-cols-2
         lg:grid-cols-3 
         xl:grid-cols-4 
-
         gap-6
         place-items-center
         w-full"
       >
-        {paginatedCars.map((car) => (
-          <Link
-            href={`/AllCars/${car.id}`}
-            key={car.id}
-            className="block group"
-            prefetch={false}
-          >
-            <div className="w-[280px] h-[500px] 2xl:w-[300px] 2xl:h-[510px] bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden group-hover:shadow-lg transition-shadow flex flex-col">
-              <div className="relative mt-4 px-2">
-                <Image
-                  src={(car as any).images?.[0] || "/placeholder.svg"}
-                  alt={`${(car as any).year} ${(car as any).make} ${(car as any).model}`}
-                  width={400}
-                  height={150}
-                  className="w-full h-[150px] object-cover rounded-lg"
-                  priority
-                />
-                <button className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-sm hover:bg-gray-50">
-                  <HeartIcon className="h-5 w-5 text-gray-400" />
-                </button>
-              </div>
-              <div className="p-4 flex flex-col flex-grow">
-                <p className="text-xs text-black mb-2">{(car as any).sponsored}</p>
-                <h3 className="font-bold text-gray-900 mb-2 text-base">
-                  {(car as any).year} {(car as any).make} {(car as any).model}
-                </h3>
-                <div className="mb-3">
-                  <div className="flex flex-col gap-0.5">
-                    <div className="flex justify-between items-baseline">
-                      <span className="text-[18px] text-black font-medium leading-tight">
-                        {(car as any).mileage}
-                      </span>
-                      <span className="text-[24px] font-bold text-[#7800B0] leading-tight">
-                        ${(car as any).price}
-                      </span>
-                    </div>
-                    <div className="flex justify-between items-baseline mt-1">
-                      <span className="text-[15px] text-black font-normal">
-                        {(car as any).engine}
-                      </span>
-                      <span className="text-[15px] text-black font-normal leading-tight">
-                        Est. {(car as any).originalPrice}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-end mb-3">
-                  <div className="flex items-center gap-1">
-                    <Image
-                      src={
-                        dealIconMap[(car as any).deal ?? ""] ||
-                        "/icons/default-deal.svg"
-                      }
-                      alt={(car as any).deal || "Deal icon"}
-                      width={18}
-                      height={18}
-                    />
-                    <span className="text-sm font-semibold text-black">
-                      {(car as any).deal}
-                    </span>
-                  </div>
-                </div>
-                <p className="text-[15px] text-gray-600 mb-4">{(car as any).features}</p>
-                <div className="flex gap-6 mb-3 flex-col xs:flex-row">
-                  <button className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors">
-                    Request info
+        {paginatedCars.map((car) => {
+          const img0 = car.images?.[0] ?? "/placeholder.svg";
+          const dealIcon = dealIconMap[car.deal] ?? "/icons/default-deal.svg";
+
+          return (
+            <Link
+              href={`/AllCars/${car.id}`}
+              key={car.id}
+              className="block group"
+              prefetch={false}
+            >
+              <div className="w-[280px] h-[500px] 2xl:w-[300px] 2xl:h-[510px] bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden group-hover:shadow-lg transition-shadow flex flex-col">
+                {/* Image */}
+                <div className="relative mt-4 px-2">
+                  <Image
+                    src={img0}
+                    alt={`${car.year} ${car.make} ${car.model}`}
+                    width={400}
+                    height={150}
+                    className="w-full h-[150px] object-cover rounded-lg"
+                    priority
+                  />
+                  <button
+                    aria-label="favorite"
+                    className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-sm hover:bg-gray-50"
+                  >
+                    <HeartIcon className="h-5 w-5 text-gray-400" />
                   </button>
                 </div>
+
+                {/* Content */}
+                <div className="p-4 flex flex-col flex-grow">
+                  {car.sponsored && (
+                    <p className="text-xs text-black mb-2">{car.sponsored}</p>
+                  )}
+
+                  <h3 className="font-bold text-gray-900 mb-2 text-base">
+                    {car.year} {car.make} {car.model}
+                  </h3>
+
+                  <div className="mb-3">
+                    <div className="flex flex-col gap-0.5">
+                      <div className="flex justify-between items-baseline">
+                        <span className="text-[18px] text-black font-medium leading-tight">
+                          {car.mileage}
+                        </span>
+                        <span className="text-[24px] font-bold text-[#7800B0] leading-tight">
+                          ${car.price.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="flex justify-between items-baseline mt-1">
+                        <span className="text-[15px] text-black font-normal">
+                          {car.engine}
+                        </span>
+                        <span className="text-[15px] text-black font-normal leading-tight">
+                          Est. {car.originalPrice}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end mb-3">
+                    <div className="flex items-center gap-1">
+                      <Image src={dealIcon} alt={car.deal} width={18} height={18} />
+                      <span className="text-sm font-semibold text-black">
+                        {car.deal}
+                      </span>
+                    </div>
+                  </div>
+
+                  {car.features && (
+                    <p className="text-[15px] text-gray-600 mb-4">{car.features}</p>
+                  )}
+
+                  <div className="flex gap-6 mb-3 flex-col sm:flex-row">
+                    <button className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors">
+                      Request info
+                    </button>
+                  </div>
+                </div>
+
+                <div className="bg-[#EFE3F5] px-5 py-2 flex items-center justify-between rounded-b-2xl">
+                  <span className="text-[15px] text-black">{car.location}</span>
+                  <span className="flex gap-1 items-center">
+                    <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block" />
+                    <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block" />
+                    <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block" />
+                  </span>
+                </div>
               </div>
-              <div className="bg-[#EFE3F5] px-5 py-2 flex items-center justify-between rounded-b-2xl">
-                <span className="text-[15px] text-black">{(car as any).location}</span>
-                <button className="flex gap-1 items-center">
-                  <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block"></span>
-                  <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block"></span>
-                  <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block"></span>
-                </button>
-              </div>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          );
+        })}
       </div>
 
       {/* Pagination */}

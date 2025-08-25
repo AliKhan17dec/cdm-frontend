@@ -1,19 +1,102 @@
+"use client";
+
 import Image from "next/image";
 import { VscLinkExternal } from "react-icons/vsc";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoMdCall } from "react-icons/io";
-import type { CarListing } from "@/app/Data/CarData"; // Fix the path as needed
 import Link from "next/link";
 
+/** ===== Types aligned with your Prisma models ===== */
+type Dealer = {
+  id: string;
+  name: string;
+  email?: string;
+  phone?: string | null;
+  profileImage?: string | null;
+};
+
+type Overview = {
+  trim: string;
+  condition: string;
+  vin: string;
+  stockNumber: string;
+  bodyType: string;
+};
+
+type FuelEconomy = {
+  tankSize: string;
+  city: string;
+  highway: string;
+  combined: string;
+};
+
+type Measurements = {
+  doors: string;
+  frontLegroom: string;
+  backLegroom: string;
+  cargoVolume: string;
+};
+
+type History = {
+  accidentCount: number;
+  ownerCount: number;
+  hasCleanTitle: boolean;
+};
+
+type SafetyRatings = {
+  overall: number;
+  side: number;
+  frontal: number;
+  rollover: number;
+};
+
+export type ListingWithDealer = {
+  id: string;
+  dealerId: string;
+  dealer?: Dealer; // optional in case API doesn't include it
+  title: string;
+  year: number;
+  make: string;
+  model: string;
+  price: number;
+  averageprice: number;
+  originalPrice: string;
+  mileage: string;
+  engine: string;
+  horsepower: string;
+  drivetrain: string;
+  transmission: string;
+  fuelType: string;
+  mpg: string;
+  exteriorColor: string;
+  interiorColor: string;
+
+  overview: Overview;
+  fuelEconomy: FuelEconomy;
+  measurements: Measurements;
+
+  safety: string[];
+  options: string[];
+  location: string;
+  images?: string[];
+  isFavorited?: boolean;
+  deal: string;
+  dealerRating?: number;
+  dealerReviewCount?: number;
+  dealAmountBelowMarket?: string;
+  sponsored?: string;
+  features?: string;
+
+  history: History;
+  safetyRatings: SafetyRatings;
+};
 
 const StarRating = ({ rating }: { rating: number }) => (
   <span className="inline-flex">
     {[1, 2, 3, 4, 5].map((i) => (
       <svg
         key={i}
-        className={`w-5 h-5 ${
-          i <= rating ? "text-[#7800B0]" : "text-gray-300"
-        }`}
+        className={`w-5 h-5 ${i <= rating ? "text-[#7800B0]" : "text-gray-300"}`}
         fill="currentColor"
         viewBox="0 0 20 20"
       >
@@ -23,22 +106,25 @@ const StarRating = ({ rating }: { rating: number }) => (
   </span>
 );
 
-export default function CarDetailsSection({ car }: { car: CarListing }) {
-  const price = Number(car.price); // e.g. 22,000
-  const average = Number(car.averageprice); // e.g. 24,000
+export default function CarDetailsSection({ car }: { car: ListingWithDealer }) {
+  const price = Number(car.price);
+  const average = Number(car.averageprice);
 
-  // Clamp distance to ±30% of the bar (so markers don’t go off edge)
-  const MAX_OFFSET = 0.4; // 40% of bar width to either side
-
+  // Clamp distance to ±40% so markers don’t go off edge
+  const MAX_OFFSET = 0.4;
   const priceOffset = (() => {
     if (!price || !average) return 0;
-    // (price - average) / average = e.g. -0.083 if $22k vs $24k
     let diff = (price - average) / average;
-    // Clamp between -MAX_OFFSET and +MAX_OFFSET
     if (diff < -MAX_OFFSET) diff = -MAX_OFFSET;
     if (diff > MAX_OFFSET) diff = MAX_OFFSET;
     return diff;
   })();
+
+  // Safe dealer values (avoid undefined at runtime + satisfy TS)
+  const dealerName = car.dealer?.name ?? "Unknown Dealer";
+  const dealerPhone = car.dealer?.phone ?? "";
+  const dealerImage = car.dealer?.profileImage ?? "/placeholder-dealer.png";
+  const dealerId = car.dealer?.id;
 
   return (
     <div className=" md:mx-10 lg:mx-24 p-6 grid grid-cols-1 md:grid-cols-5  text-sm text-gray-800">
@@ -163,8 +249,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               <span className="text-[#7800B0]">Make:</span> {car.make}
             </span>
             <span>
-              <span className="text-[#7800B0]">Interior color:</span>{" "}
-              {car.interiorColor}
+              <span className="text-[#7800B0]">Interior color:</span> {car.interiorColor}
             </span>
             <span>
               <span className="text-[#7800B0]">Model:</span> {car.model}
@@ -176,8 +261,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               <span className="text-[#7800B0]">Year:</span> {car.year}
             </span>
             <span>
-              <span className="text-[#7800B0]">Condition:</span>{" "}
-              {car.overview.condition}
+              <span className="text-[#7800B0]">Condition:</span> {car.overview.condition}
             </span>
             <span>
               <span className="text-[#7800B0]">Trim:</span> {car.overview.trim}
@@ -186,16 +270,13 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
               <span className="text-[#7800B0]">VIN:</span> {car.overview.vin}
             </span>
             <span>
-              <span className="text-[#7800B0]">Body type:</span>{" "}
-              {car.overview.bodyType}
+              <span className="text-[#7800B0]">Body type:</span> {car.overview.bodyType}
             </span>
             <span>
-              <span className="text-[#7800B0]">Stock number:</span>{" "}
-              {car.overview.stockNumber}
+              <span className="text-[#7800B0]">Stock number:</span> {car.overview.stockNumber}
             </span>
             <span>
-              <span className="text-[#7800B0]">Exterior color:</span>{" "}
-              {car.exteriorColor}
+              <span className="text-[#7800B0]">Exterior color:</span> {car.exteriorColor}
             </span>
           </div>
         </div>
@@ -205,23 +286,19 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <h2 className="font-semibold text-2xl mb-6">Fuel Economy</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0]">Fuel tank size:</span>{" "}
-              {car.fuelEconomy.tankSize} gal
+              <span className="text-[#7800B0]">Fuel tank size:</span> {car.fuelEconomy.tankSize} gal
             </span>
             <span>
-              <span className="text-[#7800B0]">Highway gas mileage:</span>{" "}
-              {car.fuelEconomy.highway} MPG
+              <span className="text-[#7800B0]">Highway gas mileage:</span> {car.fuelEconomy.highway} MPG
             </span>
             <span>
-              <span className="text-[#7800B0]">Combined gas mileage:</span>{" "}
-              {car.fuelEconomy.combined} MPG
+              <span className="text-[#7800B0]">Combined gas mileage:</span> {car.fuelEconomy.combined} MPG
             </span>
             <span>
               <span className="text-[#7800B0]">Fuel type:</span> {car.fuelType}
             </span>
             <span>
-              <span className="text-[#7800B0]">City gas mileage:</span>{" "}
-              {car.fuelEconomy.city} MPG
+              <span className="text-[#7800B0]">City gas mileage:</span> {car.fuelEconomy.city} MPG
             </span>
           </div>
         </div>
@@ -231,52 +308,42 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <h2 className="font-semibold text-2xl mb-6">Performance</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
             <span>
-              <span className="text-[#7800B0]">Transmission:</span>{" "}
-              {car.transmission}
+              <span className="text-[#7800B0]">Transmission:</span> {car.transmission}
             </span>
             <span>
               <span className="text-[#7800B0]">Engine:</span> {car.engine}
             </span>
             <span>
-              <span className="text-[#7800B0]">Drivetrain:</span>{" "}
-              {car.drivetrain}
+              <span className="text-[#7800B0]">Drivetrain:</span> {car.drivetrain}
             </span>
             <span>
-              <span className="text-[#7800B0]">Horsepower:</span>{" "}
-              {car.horsepower}
+              <span className="text-[#7800B0]">Horsepower:</span> {car.horsepower}
             </span>
           </div>
         </div>
 
+        {/* Safety */}
         <div>
           <h2 className="font-semibold text-2xl mb-6">Safety</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-[#7800B0] text-[20px] font-semibold">
             <span className="items-center flex">
-              <span className="text-black text-[15px]">
-                NHTSA overall safety rating:
-              </span>
+              <span className="text-black text-[15px]">NHTSA overall safety rating:</span>
               <StarRating rating={car.safetyRatings.overall} />
             </span>
             <span className="items-center flex">
-              <span className="text-black text-[15px]">
-                NHTSA side crash rating:
-              </span>
+              <span className="text-black text-[15px]">NHTSA side crash rating:</span>
               <StarRating rating={car.safetyRatings.side} />
             </span>
             <span className="items-center flex">
-              <span className="text-black text-[15px]">
-                NHTSA frontal crash rating:
-              </span>
+              <span className="text-black text-[15px]">NHTSA frontal crash rating:</span>
               <StarRating rating={car.safetyRatings.frontal} />
             </span>
             <span className="items-center flex">
-              <span className="text-black text-[15px]">
-                NHTSA rollover rating:
-              </span>
+              <span className="text-black text-[15px]">NHTSA rollover rating:</span>
               <StarRating rating={car.safetyRatings.rollover} />
             </span>
             {/* Dynamic Safety Items */}
-            {car.safety.map((item, idx) => (
+            {(car.safety ?? []).map((item: string, idx: number) => (
               <span key={idx} className="text-black text-[15px]">
                 {item}
               </span>
@@ -284,7 +351,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           </div>
         </div>
 
-        {/* Measurement */}
+        {/* Measurements */}
         <div>
           <h2 className="font-semibold text-2xl mb-6">Measurements</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-black text-[15px] font-semibold">
@@ -311,7 +378,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
         <div>
           <h2 className="font-semibold text-2xl mb-6">Options</h2>
           <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-[#7800B0] text-[20px] font-semibold">
-            {car.options.map((item, idx) => (
+            {(car.options ?? []).map((item: string, idx: number) => (
               <span key={idx} className="text-black text-[15px]">
                 {item}
               </span>
@@ -320,21 +387,13 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
         </div>
 
         {/* How It Works */}
-
         <div className="mt-12 space-y-8">
-          <h2 className="font-semibold text-2xl">
-            Ready To Buy? Here’s How It Works.
-          </h2>
+          <h2 className="font-semibold text-2xl">Ready To Buy? Here’s How It Works.</h2>
 
           <div className="space-y-6">
             {/* Step 1 */}
             <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/la_donate.png" // 🟣 Replace with your image path
-                alt="Deal Icon"
-                width={36}
-                height={36}
-              />
+              <Image src="/AllCars/icons/la_donate.png" alt="Deal Icon" width={36} height={36} />
               <div className="text-sm sm:text-[15px]">
                 <p className="font-semibold">
                   1. Build your deal{" "}
@@ -342,42 +401,25 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
                     Start now
                   </a>
                 </p>
-                <p className="text-black">
-                  Find financing options, value your trade-in, and choose
-                  service and protection plans.
-                </p>
+                <p className="text-black">Find financing options, value your trade-in, and choose service and protection plans.</p>
               </div>
             </div>
 
             {/* Step 2 */}
             <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/prime_car.png" // 🚗 Replace with your image path
-                alt="Car Icon"
-                width={36}
-                height={36}
-              />
+              <Image src="/AllCars/icons/prime_car.png" alt="Car Icon" width={36} height={36} />
               <div className="text-sm sm:text-[15px]">
                 <p className="font-semibold">2. Reserve your car</p>
-                <p className="text-black">
-                  Confirm your reservation with a refundable deposit.
-                </p>
+                <p className="text-black">Confirm your reservation with a refundable deposit.</p>
               </div>
             </div>
 
             {/* Step 3 */}
             <div className="flex items-start gap-4">
-              <Image
-                src="/AllCars/icons/uiw_date.png" // 🗓️ Replace with your image path
-                alt="Calendar Icon"
-                width={36}
-                height={36}
-              />
+              <Image src="/AllCars/icons/uiw_date.png" alt="Calendar Icon" width={36} height={36} />
               <div className="text-sm sm:text-[15px]">
                 <p className="font-semibold">3. Choose a pick up time</p>
-                <p className="text-black">
-                  Schedule a time to get your new car at the dealership.
-                </p>
+                <p className="text-black">Schedule a time to get your new car at the dealership.</p>
               </div>
             </div>
           </div>
@@ -389,40 +431,23 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <div className="space-y-4 max-w-[400px]">
             {/* Clean title */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
-              <Image
-                src="/AllCars/icons/Group (1).png"
-                alt="Check Icon"
-                width={34}
-                height={34}
-                className="w-8 h-8"
-              />
+              <Image src="/AllCars/icons/Group (1).png" alt="Check Icon" width={34} height={34} className="w-8 h-8" />
               <div className="text-[15px]">
                 <div className="text-black font-semibold">
-                  {car.history.hasCleanTitle
-                    ? "Clean title"
-                    : "Title issue reported"}
+                  {car.history.hasCleanTitle ? "Clean title" : "Title issue reported"}
                 </div>
                 <div className="text-sm text-gray-600">
-                  {car.history.hasCleanTitle
-                    ? "No issues reported."
-                    : "Title issues reported."}
+                  {car.history.hasCleanTitle ? "No issues reported." : "Title issues reported."}
                 </div>
               </div>
             </div>
 
             {/* Accident report */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
-              <Image
-                src="/AllCars/icons/Group (1).png"
-                alt="Check Icon"
-                width={34}
-                height={34}
-                className="w-8 h-8"
-              />
+              <Image src="/AllCars/icons/Group (1).png" alt="Check Icon" width={34} height={34} className="w-8 h-8" />
               <div className="text-[15px]">
                 <div className="text-black font-semibold">
-                  {car.history.accidentCount} accident
-                  {car.history.accidentCount !== 1 ? "s" : ""} reported
+                  {car.history.accidentCount} accident{car.history.accidentCount !== 1 ? "s" : ""} reported
                 </div>
                 <div className="text-sm text-gray-600">
                   {car.history.accidentCount === 0
@@ -434,21 +459,13 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
 
             {/* Previous owners */}
             <div className="flex items-center gap-3 p-2 px-5 bg-[#EFE3F5] rounded-3xl">
-              <Image
-                src="/AllCars/icons/ic_twotone-sync-problem.png"
-                alt="Owner Icon"
-                width={34}
-                height={34}
-                className="w-8 h-8"
-              />
+              <Image src="/AllCars/icons/ic_twotone-sync-problem.png" alt="Owner Icon" width={34} height={34} className="w-8 h-8" />
               <div className="text-[15px]">
                 <div className="text-black font-semibold">
-                  {car.history.ownerCount} previous owner
-                  {car.history.ownerCount !== 1 ? "s" : ""}
+                  {car.history.ownerCount} previous owner{car.history.ownerCount !== 1 ? "s" : ""}
                 </div>
                 <div className="text-sm text-gray-600">
-                  Vehicle has {car.history.ownerCount} previous owner
-                  {car.history.ownerCount !== 1 ? "s" : ""}.
+                  Vehicle has {car.history.ownerCount} previous owner{car.history.ownerCount !== 1 ? "s" : ""}.
                 </div>
               </div>
             </div>
@@ -456,9 +473,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
 
           <p className="mt-4 text-sm text-black">
             <div className="flex items-center">
-              <div className="font-semibold">
-                Save 20% on the full AutoCheck vehicle history report.{" "}
-              </div>
+              <div className="font-semibold">Save 20% on the full AutoCheck vehicle history report. </div>
               <div>
                 <VscLinkExternal className="text-[#7800B0]" />
               </div>
@@ -473,7 +488,6 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
         </div>
 
         {/* Pricing */}
-
         <div className="relative w-full h-44">
           {/* Horizontal bar */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 bg-black h-1.5 w-11/12 rounded-full"></div>
@@ -482,13 +496,11 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <div
             className="absolute bottom-1/2 flex flex-col items-center transition-all duration-500"
             style={{
-              left: `calc(50% + ${priceOffset * 100}% )`, // 50% is center, add offset in percent
+              left: `calc(50% + ${priceOffset * 100}% )`,
               transform: "translateX(-50%)",
             }}
           >
-            <div className="text-[#7800B0] font-bold text-2xl">
-              ${car.price}
-            </div>
+            <div className="text-[#7800B0] font-bold text-2xl">${car.price}</div>
             <div className="flex items-center text-green-600 font-semibold text-sm mt-1">
               <svg
                 className="w-4 h-4 text-green-600 mr-1"
@@ -497,11 +509,7 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
                 strokeWidth="2"
                 viewBox="0 0 24 24"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M5 13l4 4L19 7"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
               <span>{car.deal}</span>
             </div>
@@ -514,40 +522,29 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
             <div className="h-3 w-3 bg-black rounded-full"></div>
             <div className="bg-black w-[2px] h-4 my-0.5"></div>
             <div className="font-bold">${car.averageprice}</div>
-            <div className="text-sm text-gray-600 mt-1">
-              Avg. market price (IMV)
-            </div>
+            <div className="text-sm text-gray-600 mt-1">Avg. market price (IMV)</div>
           </div>
         </div>
 
         {/* Estimated Financing */}
-
         <div className=" mx-auto mt-12 space-y-8">
           <h2 className="font-semibold text-2xl mb-6">Estimate Financing</h2>
 
           <div className="bg-[#EFE3F5] rounded-xl p-8  text-center">
-            <p className="text-black font-semibold text-xl">
-              Your estimated payment is
-            </p>
+            <p className="text-black font-semibold text-xl">Your estimated payment is</p>
             <div className="flex items-baseline justify-center">
               <div className="text-7xl font-bold mt-2">$0</div>
               <p className="text-sm text-black font-medium">/mo est</p>
             </div>
-            <p className="text-md font-semibold text-black mt-2">
-              18.44% Dealer APR
-            </p>
+            <p className="text-md font-semibold text-black mt-2">18.44% Dealer APR</p>
           </div>
 
           <div>
             <div className="flex justify-between items-center mb-1 font-semibold text-lg">
               <span>Down payment</span>
-              <span className="text-[20px] border-2 border-black rounded-full px-8 py-0.5">
-                0%
-              </span>
+              <span className="text-[20px] border-2 border-black rounded-full px-8 py-0.5">0%</span>
             </div>
-            <div className="bg-[#EBEBEB] rounded-full px-4 py-3 text-sm text-gray-500 font-semibold">
-              $0
-            </div>
+            <div className="bg-[#EBEBEB] rounded-full px-4 py-3 text-sm text-gray-500 font-semibold">$0</div>
           </div>
 
           <div>
@@ -571,162 +568,132 @@ export default function CarDetailsSection({ car }: { car: CarListing }) {
           <div>
             <h3 className="font-semibold text-sm mb-2">Loan Term</h3>
             <div className="flex flex-wrap gap-4 md:gap-12">
-              <button className="bg-[#7800B0] text-white text-sm px-5 py-1  md:px-14 md:py-3 rounded-full font-normal">
-                36 mo
-              </button>
-              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">
-                48 mo
-              </button>
-              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">
-                60 mo
-              </button>
-              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">
-                72 mo
-              </button>
+              <button className="bg-[#7800B0] text-white text-sm px-5 py-1  md:px-14 md:py-3 rounded-full font-normal">36 mo</button>
+              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">48 mo</button>
+              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">60 mo</button>
+              <button className="bg-[#EBEBEB] text-gray-800 text-sm px-8 py-2  md:px-14 md:py-3 rounded-full font-normal">72 mo</button>
             </div>
           </div>
 
           <p className="text-sm text-black font-bold">
-            Sound good? Start your purchase to complete paperwork online before
-            heading to the dealership.
+            Sound good? Start your purchase to complete paperwork online before heading to the dealership.
           </p>
 
           <div className="flex flex-wrap gap-4 justify-center">
-            <button className="bg-[#7800B0] hover:bg-[#5e0093] text-white text-sm font-semibold px-6 py-2 rounded-full">
-              Check Availability
-            </button>
+            <button className="bg-[#7800B0] hover:bg-[#5e0093] text-white text-sm font-semibold px-6 py-2 rounded-full">Check Availability</button>
             <button className="border-2 border-[#7800B0] text-[#7800B0] text-sm font-semibold px-6 py-2 rounded-full">
               See finance & trade-in options
             </button>
           </div>
 
           <p className="text-sm text-[#626262] text-start mt-6">
-            Estimated payments are for informational purposes only, and do not
-            represent a financing offer or guarantee of credit from the seller.
+            Estimated payments are for informational purposes only, and do not represent a financing offer or guarantee of credit from the seller.
           </p>
         </div>
 
         {/* Dealer Info Section */}
-<div className="mt-16 text-sm text-black">
-  <h2 className="font-semibold text-2xl mb-6">Dealer</h2>
+        <div className="mt-16 text-sm text-black">
+          <h2 className="font-semibold text-2xl mb-6">Dealer</h2>
 
-  <div className="">
-    <div className="flex items-center gap-4">
-      {/* Dynamic dealer profile image */}
-      <Image
-        src={car.dealer.profileImage} // Dynamic dealer profile image from the car object
-        alt="Dealer Logo"
-        width={170}
-        height={170}
-        className="object-contain"
-      />
-      <div className="border-l-1 border-gray-300 px-7">
-        {/* Dynamic dealer name */}
-        <h3 className="font-semibold text-[18px] mb-1">
-          {car.dealer.name} {/* Dynamic dealer name */}
-        </h3>
-        <p className="text-green-600 text-[15px] font-semibold mb-5">
-          Open <span className="text-black">· Closes at 7:00 PM</span> {/* Static working hours */}
-        </p>
+          <div className="">
+            <div className="flex items-center gap-4">
+              {/* Dynamic dealer profile image */}
+              <Image
+                src={dealerImage}
+                alt="Dealer Logo"
+                width={170}
+                height={170}
+                className="object-contain"
+              />
+              <div className="border-l-1 border-gray-300 px-7">
+                {/* Dynamic dealer name */}
+                <h3 className="font-semibold text-[18px] mb-1">{dealerName}</h3>
+                <p className="text-green-600 text-[15px] font-semibold mb-5">
+                  Open <span className="text-black">· Closes at 7:00 PM</span>
+                </p>
 
-        {/* Dynamic phone number */}
-        <p className="text-[16px] font-medium mt-1 flex items-center gap-1 mb-3 underline">
-          <IoMdCall size={25} className="text-[#7800B0]" />
-          <a
-            href={`tel:${car.dealer.phone}`} // Dynamic dealer phone number from car.dealer
-            className="text-[#7800B0] font-semibold"
-          >
-            {car.dealer.phone} {/* Dynamic phone number */}
-          </a>
-        </p>
+                {/* Dynamic phone number */}
+                <p className="text-[16px] font-medium mt-1 flex items-center gap-1 mb-3 underline">
+                  <IoMdCall size={25} className="text-[#7800B0]" />
+                  {dealerPhone ? (
+                    <a href={`tel:${dealerPhone}`} className="text-[#7800B0] font-semibold">
+                      {dealerPhone}
+                    </a>
+                  ) : (
+                    <span className="text-gray-600">N/A</span>
+                  )}
+                </p>
 
-        {/* Static location */}
-        <p className="text-[16px] font-medium flex items-center gap-1 underline mb-5">
-          <FaLocationDot size={22} className="text-[#7800B0]" />
-          <a
-            href="https://maps.google.com/?q=670+Burnside+Ave,+Inwood,+NY+11096"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#7800B0] font-semibold"
-          >
-            670 Burnside Ave, Inwood, NY 11096 {/* Static location */}
-          </a>
-        </p>
+                {/* Static location */}
+                <p className="text-[16px] font-medium flex items-center gap-1 underline mb-5">
+                  <FaLocationDot size={22} className="text-[#7800B0]" />
+                  <a
+                    href="https://maps.google.com/?q=670+Burnside+Ave,+Inwood,+NY+11096"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#7800B0] font-semibold"
+                  >
+                    670 Burnside Ave, Inwood, NY 11096
+                  </a>
+                </p>
 
-        <div className="space-y-4 mt-2">
-          {/* Use Link to dynamically route to the dealer's profile */}
-  <Link href={`/dealer-profile/${car.dealer.id}`} className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold">
-    View Profile{" "}
-    <VscLinkExternal className="text-[#7800B0]" />
-  </Link>
-          <a
-            href="#"
-            className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold"
-          >
-            Dealer website{" "}
-            <VscLinkExternal className="text-[#7800B0]" />
-          </a>
+                <div className="space-y-4 mt-2">
+                  {/* Dealer profile link only if we have an id */}
+                  {dealerId ? (
+                    <Link
+                      href={`/dealer-profile/${dealerId}`}
+                      className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold"
+                    >
+                      View Profile <VscLinkExternal className="text-[#7800B0]" />
+                    </Link>
+                  ) : null}
+
+                  <a href="#" className="flex items-center gap-1 text-[#7800B0] underline text-[15px] font-semibold">
+                    Dealer website <VscLinkExternal className="text-[#7800B0]" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Reviews */}
+            <div className="pt-4 flex items-center justify-between">
+              <h3 className="font-semibold text-2xl mb-2">Dealer Reviews</h3>
+              <div className="flex items-center gap-2 text-[#7800B0]">
+                <span className="text-lg font-bold">★</span>
+                <span className="text-[20px] font-semibold text-black">{car.dealerRating || 0}</span>
+                <a href="#" className="text-[15px] font-semibold text-[#7800B0] underline">
+                  ({car.dealerReviewCount || 0} reviews)
+                </a>
+              </div>
+            </div>
+
+            {/* Description */}
+            <div className="pt-12 space-y-1">
+              <h3 className="font-semibold text-2xl mb-6">Dealer’s Description</h3>
+              <p className="text-[#7800B0] text-[18px] font-semibold">Additional Information</p>
+              <p className="text-[15px] text-gray-800">
+                4 Cylinder Engine,ABS,4-Wheel Disc Brakes,A/C,A/T,Adaptive Cruise Control,Adjustable Steering Wheel,Security System,All
+                Wheel Drive,Aluminum Wheels,AM/FM Stereo,Automatic Headlights,Auxiliary Audio Input,Back-Up Camera,Blind Spot
+                Monitor,Brake Assist,Bucket Seats,Cargo Shade,Child Safety Locks,Climate...
+              </p>
+              <button className="mt-2 text-sm text-white bg-[#7800B0] font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-[#7800B0] hover:bg-transparent">
+                Show full description
+              </button>
+            </div>
+
+            {/* Disclaimer */}
+            <div className="pt-12 space-y-1">
+              <h3 className="font-semibold text-2xl mb-6">Dealer’s Disclaimer</h3>
+              <p className="text-[13px] text-gray-800">
+                The advertised prices are cash prices that do not require financing and trade in.
+              </p>
+              <p className="text-[#7800B0] text-[20px] font-semibold">Additional Information</p>
+              <button className="mt-2 text-sm text-[#7800B0] bg-transparent font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-white hover:bg-[#7800B0]">
+                Show all reviews
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-
-    {/* Reviews */}
-    <div className="pt-4 flex items-center justify-between">
-      <h3 className="font-semibold text-2xl mb-2">Dealer Reviews</h3>
-      <div className="flex items-center gap-2 text-[#7800B0]">
-        <span className="text-lg font-bold">★</span>
-        <span className="text-[20px] font-semibold text-black">
-          {car.dealerRating || 0} {/* Dynamic dealer rating */}
-        </span>
-        <a
-          href="#"
-          className="text-[15px] font-semibold text-[#7800B0] underline"
-        >
-          ({car.dealerReviewCount || 0} reviews) {/* Dynamic review count */}
-        </a>
-      </div>
-    </div>
-
-    {/* Description */}
-    <div className="pt-12 space-y-1">
-      <h3 className="font-semibold text-2xl mb-6">
-        Dealer’s Description
-      </h3>
-      <p className="text-[#7800B0] text-[18px] font-semibold">
-        Additional Information
-      </p>
-      <p className="text-[15px] text-gray-800">
-        4 Cylinder Engine,ABS,4-Wheel Disc Brakes,A/C,A/T,Adaptive
-        Cruise Control,Adjustable Steering Wheel,Security System,All
-        Wheel Drive,Aluminum Wheels,AM/FM Stereo,Automatic
-        Headlights,Auxiliary Audio Input,Back-Up Camera,Blind Spot
-        Monitor,Brake Assist,Bucket Seats,Cargo Shade,Child Safety
-        Locks,Climate...
-      </p>
-      <button className="mt-2 text-sm text-white bg-[#7800B0] font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-[#7800B0] hover:bg-transparent">
-        Show full description
-      </button>
-    </div>
-
-    {/* Disclaimer */}
-    <div className="pt-12 space-y-1">
-      <h3 className="font-semibold text-2xl mb-6">
-        Dealer’s Disclaimer
-      </h3>
-      <p className="text-[13px] text-gray-800">
-        The advertised prices are cash prices that do not require
-        financing and trade in.
-      </p>
-      <p className="text-[#7800B0] text-[20px] font-semibold">
-        Additional Information
-      </p>
-      <button className="mt-2 text-sm text-[#7800B0] bg-transparent font-semibold border border-[#7800B0] px-8 py-2 rounded-full hover:text-white hover:bg-[#7800B0]">
-        Show all reviews
-      </button>
-    </div>
-  </div>
-</div>
-
       </div>
 
       {/* Right Section - Placeholder Image */}

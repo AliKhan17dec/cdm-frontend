@@ -62,6 +62,7 @@ export interface CarListing {
     frontal: number;
     rollover: number;
   };
+  
 }
 
 export const carListings: CarListing[] = [
