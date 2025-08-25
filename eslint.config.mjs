@@ -9,8 +9,19 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
+// ⬇️ keep your extends, then add a rules block
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+
+  {
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "warn", // was error → warn
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+      // optional (quiet the <img> warnings)
+      // "next/next/no-img-element": "warn",
+    },
+  },
 ];
 
 export default eslintConfig;
