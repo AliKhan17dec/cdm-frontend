@@ -1,16 +1,28 @@
-"use client"
+"use client";
 
-import { usePathname } from 'next/navigation';  // Import from next/navigation
+import { usePathname } from "next/navigation";
 import { Bell, MessageSquare } from "lucide-react";
 
 const Header = () => {
-  const pathname = usePathname();  // Access the current pathname
-  const pageName = pathname.split("/").pop();  // Extract page name from the URL
+  const pathname = usePathname(); // string | null
+
+  // Safely derive a readable page name from the URL
+  const lastSegment =
+    (pathname ?? "/")
+      .split("/")
+      .filter(Boolean)
+      .pop() ?? "";
+
+  const pageNameRaw =
+    lastSegment ? decodeURIComponent(lastSegment).replace(/-/g, " ") : "dashboard";
+
+  const pageName =
+    pageNameRaw.charAt(0).toUpperCase() + pageNameRaw.slice(1);
 
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">{pageName}</h1>  {/* Use dynamic page name here */}
+        <h1 className="text-2xl font-semibold text-gray-900">{pageName}</h1>
 
         <div className="flex items-center gap-4">
           {/* Time Period Filters */}
