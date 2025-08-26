@@ -4,24 +4,27 @@ import { useEffect, useState } from "react";
 import { Bell, MessageSquare } from "lucide-react";
 import { getDealerProfile } from "@/lib/api";
 
+type DealerProfile = { name?: string; email?: string; profileImage?: string };
+
 const Header = () => {
-  const [dealerInfo, setDealerInfo] = useState<{ name?: string; email?: string }>({});
+  const [dealerInfo, setDealerInfo] = useState<DealerProfile>({});
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      const token = localStorage.getItem("dealerToken");
-
-      if (!token) return;
-
+    let mounted = true;
+    (async () => {
       try {
-        const profile = await getDealerProfile(token);
-        setDealerInfo(profile); // store full profile
-      } catch (error) {
-        console.error("Failed to fetch dealer profile:", error);
+        const profile = await getDealerProfile(); // cookie is sent by the fetch in api.ts
+        if (mounted) setDealerInfo(profile);
+      } catch (err: any) {
+        // Likely 401 when not logged in; keep header usable
+        if (process.env.NODE_ENV !== "production") {
+          console.warn("Dealer profile not available:", err?.message || err);
+        }
       }
+    })();
+    return () => {
+      mounted = false;
     };
-
-    fetchProfile();
   }, []);
 
   const displayName = dealerInfo.name || dealerInfo.email || "Dealer";
@@ -32,7 +35,6 @@ const Header = () => {
         <h1 className="text-2xl font-semibold text-gray-900">Dealer Portal</h1>
 
         <div className="flex items-center gap-4">
-          {/* Time Period Filters */}
           <div className="flex items-center gap-2 text-sm">
             <span className="text-purple-600 font-medium">Yearly</span>
             <span className="text-gray-500">Monthly</span>
@@ -40,12 +42,10 @@ const Header = () => {
             <span className="text-gray-500">Daily</span>
           </div>
 
-          {/* Date */}
           <div className="flex items-center gap-2 px-3 py-1 border border-gray-300 rounded">
             <span className="text-sm">May 21, 2021</span>
           </div>
 
-          {/* User Info */}
           <div className="flex items-center gap-3">
             <span className="text-sm text-gray-600">
               Hello, <span className="font-medium">{displayName}</span>
