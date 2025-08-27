@@ -113,10 +113,13 @@ export default function ListingManagement() {
   }, [isSubmitting]);
 
   // ---- HANDLERS ----
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+const handleInputChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+) => {
+  const { name, value } = e.target;
+  setFormData((prev) => ({ ...prev, [name]: value }));
+};
+
   const handleOverviewChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setOverview((prev) => ({ ...prev, [name]: value }));
@@ -129,10 +132,13 @@ export default function ListingManagement() {
     const { name, value } = e.target;
     setMeasurements((prev) => ({ ...prev, [name]: value }));
   };
-  const handleHistoryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setHistory((prev) => ({ ...prev, [name]: value }));
-  };
+const handleHistoryChange = (
+  e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+) => {
+  const { name, value } = e.target;
+  setHistory((prev) => ({ ...prev, [name]: value }));
+};
+
   const handleSafetyRatingsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setSafetyRatings((prev) => ({ ...prev, [name]: value }));
@@ -291,19 +297,20 @@ export default function ListingManagement() {
     }
   };
 
-  const handleDeleteListing = async (listingId: string | number) => {
-    try {
-      await deleteListing(listingId); // cookie-based
-      await loadListings();
-      alert("Listing deleted!");
-    } catch (err: any) {
-      if (err?.message?.toLowerCase().includes("unauthorized")) {
-        if (typeof window !== "undefined") window.location.href = "/Auth/login";
-      } else {
-        alert("Failed to delete listing: " + err.message);
-      }
+const handleDeleteListing = async (listingId: string | number) => {
+  try {
+    await deleteListing(String(listingId)); // <-- normalize to string
+    await loadListings();
+    alert("Listing deleted!");
+  } catch (err: any) {
+    if (err?.message?.toLowerCase().includes("unauthorized")) {
+      if (typeof window !== "undefined") window.location.href = "/Auth/login";
+    } else {
+      alert("Failed to delete listing: " + err.message);
     }
-  };
+  }
+};
+
 
   const handleUpdateListing = async (data: any) => {
     try {

@@ -7,7 +7,9 @@ import Image from "next/image";
 import Button from "@/components/Button";
 
 const CarDetailPage = () => {
-  const { id } = useParams(); // Get the dynamic ID from the URL using useParams
+const params = useParams<{ id?: string | string[] }>();
+const id = Array.isArray(params?.id) ? params.id[0] : params?.id ?? "";
+
   const [isPopupOpen, setIsPopupOpen] = useState(false); // Manage popup state
 
   const car = PNLcarListings.find((car) => car.id.toString() === id);
