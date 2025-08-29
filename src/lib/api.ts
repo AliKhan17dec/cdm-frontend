@@ -188,3 +188,38 @@ export async function fetchDealerPublicProfile(id: string) {
 
   return res.json();
 }
+
+// Lead Submit
+export async function createLead(data: { email: string; phone?: string; name?: string; listingId: string; dealerId: string }) {
+  const res = await fetch(`${API_URL}/leads/submit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    // If the request failed, throw an error with the message returned from the response
+    const bodyText = await res.text(); // Read response as text
+    throw new Error(bodyText); // Throw the error message
+  }
+
+  // If the response is successful, parse and return JSON
+  return await res.json();
+}
+
+// GET DEALER LEADS (cookie-based, protected route)
+export async function fetchDealerLeads() {
+  const res = await fetch(`${API_URL}/leads/my-leads`, {
+    method: 'GET',
+    credentials: 'include', // Include the cookies for authentication
+  });
+
+  if (!res.ok) {
+    const bodyText = await res.text();
+    throw new Error(bodyText); // Throw error if request fails
+  }
+
+  // Return the leads for the authenticated dealer
+  return await res.json();
+}

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { fetchAllListings } from "@/lib/api";
 import type { CarListing } from "../../../Data/CarData"; // Adjust this import if you have a shared types location
+import LeadForm from "./LeadForm"; // <-- Import LeadForm component
 
 const dealIconMap: Record<string, string> = {
   "Great Deal": "/icons/Great Deal.svg",
@@ -22,6 +23,9 @@ export default function CarCardGrid() {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [cardsPerRow, setCardsPerRow] = useState(3);
+  const [showPopup, setShowPopup] = useState(false); // State to show popup
+  const [selectedListingId, setSelectedListingId] = useState<string>(""); // State to hold selected listing ID
+  const [selectedDealerId, setSelectedDealerId] = useState<string>(""); // State to hold selected dealer ID
 
   // Fetch live listings from backend API
   useEffect(() => {
@@ -77,7 +81,6 @@ export default function CarCardGrid() {
         pages.push("...");
       }
     }
-    // Remove duplicate "..." entries
     return pages.filter((item, index, arr) =>
       item === "..." ? arr[index - 1] !== "..." : true
     );
@@ -155,9 +158,7 @@ export default function CarCardGrid() {
                 <div className="flex justify-end mb-3">
                   <div className="flex items-center gap-1">
                     <Image
-                      src={
-                        dealIconMap[car.deal ?? ""] || "/icons/default-deal.svg"
-                      }
+                      src={dealIconMap[car.deal ?? ""] || "/icons/default-deal.svg"}
                       alt={car.deal || "Deal icon"}
                       width={18}
                       height={18}
@@ -169,7 +170,15 @@ export default function CarCardGrid() {
                 </div>
                 <p className="text-[15px] text-gray-600 mb-4">{car.features}</p>
                 <div className="flex gap-6 mb-3 flex-col xs:flex-row">
-                  <button className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors">
+                  <button
+                    onClick={(e) => {
+                      e.preventDefault(); // Prevents Link from navigating
+                      setSelectedListingId(car.id); // Store the selected car's ID
+                      setSelectedDealerId(car.dealerId); // Store the selected dealer's ID
+                      setShowPopup(true); // Open the form popup
+                    }}
+                    className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors"
+                  >
                     Request info
                   </button>
                 </div>
@@ -186,6 +195,15 @@ export default function CarCardGrid() {
           </Link>
         ))}
       </div>
+
+      {/* Popup Form */}
+      {showPopup && (
+        <LeadForm
+          listingId={selectedListingId}
+          dealerId={selectedDealerId}
+          onClose={() => setShowPopup(false)} // Close the popup when canceled or after submission
+        />
+      )}
 
       {/* Pagination */}
       <div className="flex gap-2 mt-10">
