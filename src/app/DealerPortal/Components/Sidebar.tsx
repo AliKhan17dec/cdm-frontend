@@ -7,7 +7,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation"; // Use this hook instead of useRouter
 
 const navigationItems = [
-  { name: "Profile", link: "/DealerPortal" },
+  { name: "Dashboard", link: "/DealerPortal" },
+  { name: "Profile", link: "/DealerPortal/Profile" },
   { name: "Listings Management", link: "/DealerPortal/ListingManagement" },
   { name: "Leads Management", link: "/DealerPortal/LeadsManagement" },
   { name: "Lease Deal Management", link: "/AdminPanel/LeaseDealManagement" },

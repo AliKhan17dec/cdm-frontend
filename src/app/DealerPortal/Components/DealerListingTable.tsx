@@ -193,63 +193,60 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
   };
 
   // --- IMAGE HANDLERS ---
- const handleMainImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
-  const file = e.target.files?.[0];
-  if (file) {
-    if (file.size > MAX_IMAGE_SIZE) {
-      alert("Main image is too large! Maximum size is 2MB.");
-      return;
+  const handleMainImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > MAX_IMAGE_SIZE) {
+        alert("Main image is too large! Maximum size is 2MB.");
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      setEditForm((prev) => (prev ? { ...prev, mainImage: url } : prev));
     }
-    const url = URL.createObjectURL(file);
-    setEditForm((prev) => (prev ? { ...prev, mainImage: url } : prev));
-  }
-};
+  };
 
-
-const handleAddSubImage = async (e: ChangeEvent<HTMLInputElement>) => {
-  const file = e.target.files?.[0];
-  if (file) {
-    if (file.size > MAX_IMAGE_SIZE) {
-      alert("Sub image is too large! Maximum size is 2MB.");
-      return;
+  const handleAddSubImage = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > MAX_IMAGE_SIZE) {
+        alert("Sub image is too large! Maximum size is 2MB.");
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      setEditForm((prev) =>
+        prev
+          ? {
+              ...prev,
+              subImages: [...(prev.subImages || []), url],
+            }
+          : prev
+      );
     }
-    const url = URL.createObjectURL(file);
-    setEditForm((prev) =>
-      prev
-        ? {
-            ...prev,
-            subImages: [...(prev.subImages || []), url],
-          }
-        : prev
-    );
-  }
-};
+  };
 
-const handleEditSubImage = async (
-  e: ChangeEvent<HTMLInputElement>,
-  idx: number
-) => {
-  const file = e.target.files?.[0];
-  if (file) {
-    if (file.size > MAX_IMAGE_SIZE) {
-      alert("Sub image is too large! Maximum size is 2MB.");
-      return;
+  const handleEditSubImage = async (
+    e: ChangeEvent<HTMLInputElement>,
+    idx: number
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > MAX_IMAGE_SIZE) {
+        alert("Sub image is too large! Maximum size is 2MB.");
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      setEditForm((prev) =>
+        prev
+          ? {
+              ...prev,
+              subImages: (prev.subImages || []).map((img, i) =>
+                i === idx ? url : img
+              ),
+            }
+          : prev
+      );
     }
-    const url = URL.createObjectURL(file);
-    setEditForm((prev) =>
-      prev
-        ? {
-            ...prev,
-            subImages: (prev.subImages || []).map((img, i) =>
-              i === idx ? url : img
-            ),
-          }
-        : prev
-    );
-  }
-};
-
-
+  };
 
   const removeEditMainImage = () => {
     setEditForm((prev) => {
@@ -418,7 +415,9 @@ const handleEditSubImage = async (
                         >
                           {/* IMAGE SECTION */}
                           <div className="flex flex-col gap-2">
-                            <div className="font-bold text-gray-700">Edit Images</div>
+                            <div className="font-bold text-gray-700">
+                              Edit Images
+                            </div>
                             <div className="flex gap-4 items-center flex-wrap">
                               {/* Main Image */}
                               <div className="relative w-28 h-20 border border-gray-400 rounded overflow-hidden flex items-center justify-center">
@@ -586,35 +585,119 @@ const handleEditSubImage = async (
                           </div>
 
                           {/* Overview */}
-                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-                            {["trim", "vin", "stockNumber", "bodyType"].map(
-                              (field) => (
-                                <div key={field} className="flex flex-col gap-1">
-                                  <label className="text-sm font-medium text-gray-700">
-                                    {toLabel(field)}
-                                  </label>
-                                  <input
-                                    type="text"
-                                    name={field}
-                                    value={editForm?.overview?.[field] || ""}
-                                    placeholder={`Enter ${toLabel(field)}`}
-                                    onChange={(e) =>
-                                      handleNestedChange(e, "overview")
-                                    }
-                                    className="border p-2 rounded text-sm text-black"
-                                  />
-                                </div>
-                              )
-                            )}
-                          </div>
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+  {["trim", "vin", "stockNumber", "bodyType"].map((field) => {
+    const value = editForm?.overview?.[field] || "";
+
+    // Special-case: Body Type as custom dropdown
+    if (field === "bodyType") {
+      return (
+        <div key={field} className="flex flex-col gap-1 text-black">
+          <label className="text-black font-normal text-sm mb-1">
+            Body Type
+          </label>
+          <div className="relative">
+            {/* Custom Dropdown Button */}
+            <button
+              type="button"
+              className="w-full border p-2 rounded text-sm text-left flex items-center justify-between"
+              onClick={() => {
+                const dropdown = document.getElementById("bodyType-dropdown");
+                const chevron = document.getElementById("bodyType-chevron");
+                dropdown?.classList.toggle("hidden");
+                chevron?.classList.toggle("rotate-90");
+              }}
+            >
+              <span>{value || "Select Body Type"}</span>
+              {/* Chevron Icon */}
+              <svg
+                id="bodyType-chevron"
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 text-gray-600 transition-transform duration-200"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </button>
+
+            {/* Dropdown Options */}
+            <ul
+              id="bodyType-dropdown"
+              className="absolute z-10 mt-1 w-full bg-white border rounded shadow-lg max-h-60 overflow-auto hidden"
+            >
+              {[
+                "SUVs / Crossover",
+                "Sedans",
+                "Pickup Trucks",
+                "Coupes",
+                "Hatchbacks",
+                "Convertibles",
+                "Wagons",
+                "Minivans",
+              ].map((type) => (
+                <li key={type}>
+                  <button
+                    type="button"
+                    className="w-full text-left px-4 py-2 text-sm hover:bg-[#7800B0] hover:text-white transition-colors"
+                    onClick={() => {
+                      // Simulate event for handleNestedChange
+                      const event = {
+                        target: { name: "bodyType", value: type },
+                      };
+                      handleNestedChange(event, "overview");
+
+                      // Close dropdown and reset chevron
+                      document.getElementById("bodyType-dropdown")?.classList.add("hidden");
+                      document.getElementById("bodyType-chevron")?.classList.remove("rotate-90");
+                    }}
+                  >
+                    {type}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      );
+    }
+
+    // Default: text inputs for other overview fields
+    return (
+      <div key={field} className="flex flex-col gap-1">
+        <label className="text-sm font-medium text-gray-700">
+          {toLabel(field)}
+        </label>
+        <input
+          type="text"
+          name={field}
+          value={value}
+          placeholder={`Enter ${toLabel(field)}`}
+          onChange={(e) => handleNestedChange(e, "overview")}
+          className="border p-2 rounded text-sm text-black"
+        />
+      </div>
+    );
+  })}
+</div>
 
                           {/* Fuel Economy */}
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {["tankSize", "city", "highway", "combined"].map(
                               (field) => (
-                                <div key={field} className="flex flex-col gap-1">
+                                <div
+                                  key={field}
+                                  className="flex flex-col gap-1"
+                                >
                                   <label className="text-sm font-medium text-gray-700">
-                                    {toLabel(field)} {field !== "tankSize" && "MPG"}
+                                    {toLabel(field)}{" "}
+                                    {field !== "tankSize" && "MPG"}
                                   </label>
                                   <input
                                     type="text"
@@ -732,8 +815,12 @@ const handleEditSubImage = async (
                               </label>
                               <select
                                 name="hasCleanTitle"
-                                value={editForm?.history?.hasCleanTitle || "true"}
-                                onChange={(e) => handleNestedChange(e, "history")}
+                                value={
+                                  editForm?.history?.hasCleanTitle || "true"
+                                }
+                                onChange={(e) =>
+                                  handleNestedChange(e, "history")
+                                }
                                 className="border p-2 rounded text-sm text-black"
                               >
                                 <option value="true">Clean Title</option>
@@ -746,15 +833,22 @@ const handleEditSubImage = async (
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                             {["overall", "side", "frontal", "rollover"].map(
                               (field) => (
-                                <div key={field} className="flex flex-col gap-1">
+                                <div
+                                  key={field}
+                                  className="flex flex-col gap-1"
+                                >
                                   <label className="text-sm font-medium text-gray-700">
                                     {toLabel(field)} Rating
                                   </label>
                                   <input
                                     type="text"
                                     name={field}
-                                    value={editForm?.safetyRatings?.[field] || ""}
-                                    placeholder={`e.g. ${field === "overall" ? "5" : "4"}`}
+                                    value={
+                                      editForm?.safetyRatings?.[field] || ""
+                                    }
+                                    placeholder={`e.g. ${
+                                      field === "overall" ? "5" : "4"
+                                    }`}
                                     onChange={(e) =>
                                       handleNestedChange(e, "safetyRatings")
                                     }

@@ -1,20 +1,44 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useEffect, useMemo, useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { MdEdit } from "react-icons/md";
 import { RiDeleteBin6Fill } from "react-icons/ri";
-import { fetchDealerLeads } from "@/lib/api";
+import { fetchDealerLeads, fetchMyListings } from "@/lib/api";
+
+type Lead = {
+  id: string;
+  email: string;
+  phone?: string;
+  name: string;
+  listingId?: string;
+  dealerId?: string;
+  createdAt: string;
+};
+
+type Listing = {
+  id: string;
+  title?: string;
+  overview?: {
+    bodyType?: string;
+    [k: string]: any;
+  };
+  [k: string]: any;
+};
 
 export default function LeadsManagement() {
-  const [leads, setLeads] = useState<any[]>([]);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [listingsMap, setListingsMap] = useState<Record<string, Listing>>({});
   const [loading, setLoading] = useState(true);
+  const [listingsLoading, setListingsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
   const [showSortDropdown, setShowSortDropdown] = useState(false);
 
+  // Load leads
   useEffect(() => {
-    async function loadLeads() {
+    (async () => {
       try {
         setLoading(true);
         const data = await fetchDealerLeads();
@@ -24,28 +48,50 @@ export default function LeadsManagement() {
       } finally {
         setLoading(false);
       }
-    }
-
-    loadLeads();
+    })();
   }, []);
 
-  // Filter leads based on search term
-  const filteredLeads = leads
-    .filter((lead) => {
-      const term = searchTerm.toLowerCase();
-      return (
-        lead.name.toLowerCase().includes(term) ||
-        lead.email.toLowerCase().includes(term) ||
-        lead.phone?.toLowerCase().includes(term)
-      );
-    })
-    .sort((a, b) => {
-      if (sortOrder === "newest") {
-        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-      } else {
-        return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+  // Load my listings once; build id -> listing map
+  useEffect(() => {
+    (async () => {
+      try {
+        setListingsLoading(true);
+        const myListings: Listing[] = await fetchMyListings();
+        const map: Record<string, Listing> = {};
+        for (const l of myListings) map[l.id] = l;
+        setListingsMap(map);
+      } catch (e) {
+        console.error("Failed to load my listings", e);
+      } finally {
+        setListingsLoading(false);
       }
-    });
+    })();
+  }, []);
+
+  // Filter + sort; include listing title/bodyType in search
+  const filteredLeads = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return leads
+      .filter((lead) => {
+        const listing = lead.listingId
+          ? listingsMap[lead.listingId]
+          : undefined;
+        const title = listing?.title?.toLowerCase() || "";
+        const bodyType = listing?.overview?.bodyType?.toLowerCase() || "";
+        return (
+          lead.name.toLowerCase().includes(term) ||
+          lead.email.toLowerCase().includes(term) ||
+          (lead.phone ?? "").toLowerCase().includes(term) ||
+          title.includes(term) ||
+          bodyType.includes(term)
+        );
+      })
+      .sort((a, b) =>
+        sortOrder === "newest"
+          ? new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          : new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      );
+  }, [leads, listingsMap, searchTerm, sortOrder]);
 
   if (loading) return <div>Loading leads...</div>;
   if (error) return <div className="text-red-500">{error}</div>;
@@ -59,7 +105,7 @@ export default function LeadsManagement() {
           <input
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search by name, email, or phone"
+            placeholder="Search by name, email, phone, listing title, or body type"
             className="pl-10 text-black w-full border-2 border-[#EEEEEE] bg-[#F8F8F8] p-2 rounded-xl"
           />
         </div>
@@ -100,10 +146,17 @@ export default function LeadsManagement() {
         </div>
       </div>
 
-      {/* Listings Table */}
+      {/* Leads Table */}
       <div className="bg-[#F8F8F8] rounded-lg border border-gray-200">
         <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-medium text-gray-900">Leads</h2>
+          <h2 className="text-lg font-medium text-gray-900">
+            Leads{" "}
+            {listingsLoading && (
+              <span className="text-xs text-gray-500">
+                (loading listing details…)
+              </span>
+            )}
+          </h2>
         </div>
 
         <div className="overflow-x-auto">
@@ -120,6 +173,12 @@ export default function LeadsManagement() {
                   Phone
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">
+                  Listing Title
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">
+                  Body Type
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">
                   Date
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-bold text-[#8F9BB3] uppercase tracking-wider">
@@ -127,31 +186,59 @@ export default function LeadsManagement() {
                 </th>
               </tr>
             </thead>
+
             <tbody className="bg-[#F8F8F8] divide-y divide-gray-200">
-              {filteredLeads.map((lead) => (
-                <tr key={lead.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{lead.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{lead.email}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{lead.phone}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    {new Date(lead.createdAt).toLocaleString()}
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <div className="flex items-center space-x-2">
-                      <button className="p-1">
-                        <MdEdit className="w-6 h-6 text-[#444444] hover:text-gray-400" />
-                      </button>
-                      <button className="p-1">
-                        <RiDeleteBin6Fill className="w-6 h-6 text-[#444444] hover:text-red-600" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {filteredLeads.map((lead) => {
+                const listing = lead.listingId
+                  ? listingsMap[lead.listingId]
+                  : undefined;
+                return (
+                  <tr key={lead.id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {lead.name}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {lead.email}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {lead.phone}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {listing?.title ?? "—"}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {listing?.overview?.bodyType ?? "—"}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      {new Date(lead.createdAt).toLocaleString("en-US", {
+                        year: "numeric",
+                        month: "short", // "Sep"
+                        day: "numeric",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </td>
+
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <div className="flex items-center space-x-2">
+                        <button className="p-1">
+                          <MdEdit className="w-6 h-6 text-[#444444] hover:text-gray-400" />
+                        </button>
+                        <button className="p-1">
+                          <RiDeleteBin6Fill className="w-6 h-6 text-[#444444] hover:text-red-600" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
 
               {filteredLeads.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-6 py-4 text-center text-sm text-gray-500">
+                  <td
+                    colSpan={7}
+                    className="px-6 py-4 text-center text-sm text-gray-500"
+                  >
                     No leads found.
                   </td>
                 </tr>
