@@ -71,7 +71,7 @@ export default function EstimateBudget() {
           </div>
 
           {/* Amount Display */}
-          <div className="text-right w-full md:w-auto">
+          <div className=" w-full md:w-auto ">
             <p className="text-[42px] lg:text-[80px] font-bold text-[#7800B0] leading-none">
               $22,119
             </p>

@@ -170,7 +170,7 @@ export default function HomeHero() {
                 </div>
               )}
               <Button
-                className={`text-center py-3 px-4 rounded-3xl font-semibold ${
+                className={`text-center py-3 px-4 rounded-3xl font-semibold max-md-flex${
                   activeTab === "Sell/Trades" ? "w-full" : "w-1/2"
                 }`}
               >
