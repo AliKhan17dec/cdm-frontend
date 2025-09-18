@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 type DealOption = {
   img: string;        // Image file name (relative to /public/icons)
   label: string;
   count: number;
-  colorClass: string; // For label coloring (optional)
+  colorClass: string; // (unused visually, kept for data completeness)
 };
 
 const DEALS: DealOption[] = [
@@ -20,16 +20,25 @@ const DEALS: DealOption[] = [
   { img: "/icons/No Rating.svg",     label: "No Rating",    count: 4339,  colorClass: "text-gray-400" },
 ];
 
-export default function DealRatings() {
+type Props = {
+  /** Selected deal labels, e.g. ["Great Deal","Good Deal"] */
+  value: string[];
+  /** Parent setter */
+  onChange: (labels: string[]) => void;
+};
+
+export default function DealRatings({ value, onChange }: Props) {
   const [open, setOpen] = useState(false);
-  const [checked, setChecked] = useState<boolean[]>(Array(DEALS.length).fill(false));
+
+  // derive which labels are checked from parent value
+  const selected = useMemo(() => new Set(value ?? []), [value]);
 
   const handleToggle = (idx: number) => {
-    setChecked(list => {
-      const copy = [...list];
-      copy[idx] = !copy[idx];
-      return copy;
-    });
+    const label = DEALS[idx].label;
+    const next = new Set(selected);
+    if (next.has(label)) next.delete(label);
+    else next.add(label);
+    onChange(Array.from(next));
   };
 
   return (
@@ -45,6 +54,7 @@ export default function DealRatings() {
           className={`h-5 w-5 text-black transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
+
       {open && (
         <div className="mt-2">
           {DEALS.map((option, i) => (
@@ -56,7 +66,7 @@ export default function DealRatings() {
               <span className="relative flex items-center justify-center w-7 h-7">
                 <input
                   type="checkbox"
-                  checked={checked[i]}
+                  checked={selected.has(option.label)}
                   onChange={() => handleToggle(i)}
                   className="peer appearance-none w-7 h-7 rounded-md border-2 border-gray-300 bg-white checked:bg-white checked:border-[#7800B0] focus:ring-0 transition-all"
                   aria-label={`Select ${option.label}`}
@@ -74,6 +84,7 @@ export default function DealRatings() {
                   <polyline points="4,10 8,15 16,6" />
                 </svg>
               </span>
+
               {/* Deal Image */}
               <img
                 src={option.img}
@@ -81,10 +92,13 @@ export default function DealRatings() {
                 className="w-6 h-6"
                 draggable={false}
               />
+
               {/* Label */}
               <span className="text-[16px] font-normal text-black">
                 {option.label}
-                <span className="text-[15px] text-gray-600 font-normal"> ({option.count.toLocaleString()})</span>
+                <span className="text-[15px] text-gray-600 font-normal">
+                  {" "}({option.count.toLocaleString()})
+                </span>
               </span>
             </label>
           ))}

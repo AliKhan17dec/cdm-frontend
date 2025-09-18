@@ -8,20 +8,20 @@ type PhotosOption = {
   count: number
 }
 
-const TRANSMISSIONS: PhotosOption[] = [
+const PHOTOS: PhotosOption[] = [
   { label: "Hide vehicles without photos", count: 3682 },
 ]
 
-export default function PhotosOption() {
-  const [open, setOpen] = useState<boolean>(false)
-  const [checked, setChecked] = useState<boolean[]>(Array(TRANSMISSIONS.length).fill(false))
+type Props = {
+  value: boolean
+  onChange: (newValue: boolean) => void
+}
 
-  const handleToggle = (idx: number) => {
-    setChecked(list => {
-      const copy = [...list]
-      copy[idx] = !copy[idx]
-      return copy
-    })
+export default function PhotosOption({ value, onChange }: Props) {
+  const [open, setOpen] = useState<boolean>(false)
+
+  const handleToggle = () => {
+    onChange(!value)
   }
 
   return (
@@ -39,7 +39,7 @@ export default function PhotosOption() {
       </button>
       {open && (
         <div className="mt-2">
-          {TRANSMISSIONS.map((option, i) => (
+          {PHOTOS.map((option) => (
             <label
               key={option.label}
               className="flex items-center cursor-pointer gap-3 mb-1.5 group select-none pl-0.5"
@@ -48,8 +48,8 @@ export default function PhotosOption() {
               <span className="relative flex items-center justify-center w-6 h-6">
                 <input
                   type="checkbox"
-                  checked={checked[i]}
-                  onChange={() => handleToggle(i)}
+                  checked={value}
+                  onChange={handleToggle}
                   className="peer appearance-none w-6 h-6 rounded-md border-2 border-gray-300 bg-white checked:bg-white checked:border-[#7800B0] focus:ring-0 transition-all"
                   aria-label={`Select ${option.label}`}
                 />
@@ -68,7 +68,10 @@ export default function PhotosOption() {
               </span>
               {/* Label */}
               <span className="text-[16px] font-normal text-black">
-                {option.label} <span className="text-[15px] text-gray-600 font-normal">({option.count.toLocaleString()})</span>
+                {option.label}{" "}
+                <span className="text-[15px] text-gray-600 font-normal">
+                  ({option.count.toLocaleString()})
+                </span>
               </span>
             </label>
           ))}

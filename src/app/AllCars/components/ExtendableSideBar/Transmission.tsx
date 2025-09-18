@@ -1,46 +1,58 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { ChevronDownIcon } from "@heroicons/react/24/outline"
+import { useState, useMemo } from "react";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 type TransmissionOption = {
-  label: string
-  count: number
-}
+  label: "Automatic" | "Manual";
+  count: number;
+};
 
 const TRANSMISSIONS: TransmissionOption[] = [
   { label: "Automatic", count: 41929 },
-  { label: "Manual", count: 179 }
-]
+  { label: "Manual", count: 179 },
+];
 
-export default function Transmission() {
-  const [open, setOpen] = useState<boolean>(false)
-  const [checked, setChecked] = useState<boolean[]>(Array(TRANSMISSIONS.length).fill(false))
+type Props = {
+  value: string[];                          // selected transmission labels, e.g. ["Automatic"]
+  onChange: (vals: string[]) => void;       // setter from parent
+};
 
-  const handleToggle = (idx: number) => {
-    setChecked(list => {
-      const copy = [...list]
-      copy[idx] = !copy[idx]
-      return copy
-    })
-  }
+export default function Transmission({ value, onChange }: Props) {
+  const [open, setOpen] = useState<boolean>(false);
+
+  const isChecked = useMemo(
+    () => (label: string) => value.includes(label),
+    [value]
+  );
+
+  const toggle = (label: string) => {
+    if (value.includes(label)) {
+      onChange(value.filter((v) => v !== label));
+    } else {
+      onChange([...value, label]);
+    }
+  };
 
   return (
     <div className="border-b border-gray-200 pb-4 bg-white">
       {/* Header */}
       <button
-        onClick={() => setOpen(o => !o)}
+        onClick={() => setOpen((o) => !o)}
         className="flex items-center justify-between w-full text-left"
         type="button"
       >
         <span className="font-medium text-black text-lg">Transmission</span>
         <ChevronDownIcon
-          className={`h-5 w-5 text-black transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 text-black transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
         />
       </button>
+
       {open && (
         <div className="mt-2">
-          {TRANSMISSIONS.map((option, i) => (
+          {TRANSMISSIONS.map((option) => (
             <label
               key={option.label}
               className="flex items-center cursor-pointer gap-3 mb-1.5 group select-none pl-0.5"
@@ -49,8 +61,8 @@ export default function Transmission() {
               <span className="relative flex items-center justify-center w-6 h-6">
                 <input
                   type="checkbox"
-                  checked={checked[i]}
-                  onChange={() => handleToggle(i)}
+                  checked={isChecked(option.label)}
+                  onChange={() => toggle(option.label)}
                   className="peer appearance-none w-6 h-6 rounded-md border-2 border-gray-300 bg-white checked:bg-white checked:border-[#A020F0] focus:ring-0 transition-all"
                   aria-label={`Select ${option.label}`}
                 />
@@ -69,12 +81,26 @@ export default function Transmission() {
               </span>
               {/* Label */}
               <span className="text-[16px] font-normal text-black">
-                {option.label} <span className="text-[15px] text-gray-600 font-normal">({option.count.toLocaleString()})</span>
+                {option.label}{" "}
+                <span className="text-[15px] text-gray-600 font-normal">
+                  ({option.count.toLocaleString()})
+                </span>
               </span>
             </label>
           ))}
+
+          {/* Clear button */}
+          {value.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onChange([])}
+              className="mt-2 text-sm text-[#7800B0] underline"
+            >
+              Clear
+            </button>
+          )}
         </div>
       )}
     </div>
-  )
+  );
 }

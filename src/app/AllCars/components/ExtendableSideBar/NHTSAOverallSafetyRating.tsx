@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import { AiFillStar, AiOutlineStar } from "react-icons/ai";
 
@@ -19,7 +19,11 @@ const RATINGS: NHTSARating[] = [
   { stars: 0, label: "No rating", count: 23443, isNoRating: true }
 ];
 
-export default function NHTSAOverallSafetyRating() {
+type Props = {
+  onChange: (selected: string[]) => void; // ✅ callback to parent
+};
+
+export default function NHTSAOverallSafetyRating({ onChange }: Props) {
   const [open, setOpen] = useState(false);
   const [checked, setChecked] = useState<boolean[]>(Array(RATINGS.length).fill(false));
 
@@ -31,6 +35,12 @@ export default function NHTSAOverallSafetyRating() {
     });
   };
 
+  // whenever `checked` changes, notify parent
+  useEffect(() => {
+    const selected = RATINGS.filter((_, i) => checked[i]).map(r => r.label);
+    onChange(selected);
+  }, [checked, onChange]);
+
   return (
     <div className="border-b border-gray-200 pb-4 bg-white">
       {/* Header */}
@@ -41,7 +51,9 @@ export default function NHTSAOverallSafetyRating() {
       >
         <span className="font-medium text-black text-lg">NHTSA overall safety rating</span>
         <ChevronDownIcon
-          className={`h-5 w-5 text-black transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`h-5 w-5 text-black transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
         />
       </button>
       {open && (
@@ -73,7 +85,7 @@ export default function NHTSAOverallSafetyRating() {
                   <polyline points="4,10 8,15 16,6" />
                 </svg>
               </span>
-              
+
               {/* For No Rating: Text right after checkbox */}
               {option.isNoRating ? (
                 <span className="text-[16px] font-normal text-black">
@@ -89,17 +101,25 @@ export default function NHTSAOverallSafetyRating() {
                     {Array.from({ length: 5 }).map((_, idx) => {
                       if (idx < option.stars) {
                         return (
-                          <AiFillStar key={idx} className="text-[#FFA800] w-5 h-5 -ml-1 first:ml-0" />
+                          <AiFillStar
+                            key={idx}
+                            className="text-[#FFA800] w-5 h-5 -ml-1 first:ml-0"
+                          />
                         );
                       }
-                      // Half star logic
                       if (option.half && idx === option.stars) {
                         return (
-                          <AiOutlineStar key={idx} className="text-[#FFA800] w-5 h-5 -ml-1" />
+                          <AiOutlineStar
+                            key={idx}
+                            className="text-[#FFA800] w-5 h-5 -ml-1"
+                          />
                         );
                       }
                       return (
-                        <AiOutlineStar key={idx} className="text-gray-300 w-5 h-5 -ml-1" />
+                        <AiOutlineStar
+                          key={idx}
+                          className="text-gray-300 w-5 h-5 -ml-1"
+                        />
                       );
                     })}
                   </span>

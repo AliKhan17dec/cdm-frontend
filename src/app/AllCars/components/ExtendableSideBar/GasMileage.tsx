@@ -1,16 +1,40 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
-const MIN_MPG = 9;
+const MIN_MPG = 1;
 const MAX_MPG = 131;
 
-export default function GasMileage() {
+type Props = {
+  /** Controlled value: [minMPG, maxMPG] */
+  value: [number, number];
+  /** Called whenever user changes the MPG range */
+  onChange: (range: [number, number]) => void;
+};
+
+export default function GasMileage({ value, onChange }: Props) {
   const [open, setOpen] = useState(false);
-  const [range, setRange] = useState<[number, number]>([MIN_MPG, MAX_MPG]);
+  // keep an internal mirror so dragging feels snappy
+  const [range, setRange] = useState<[number, number]>([
+    Math.max(MIN_MPG, Math.min(MAX_MPG, value?.[0] ?? MIN_MPG)),
+    Math.max(MIN_MPG, Math.min(MAX_MPG, value?.[1] ?? MAX_MPG)),
+  ]);
   const [dragging, setDragging] = useState<null | 0 | 1>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+
+  // sync internal state when parent value changes
+  useEffect(() => {
+    if (!Array.isArray(value) || value.length !== 2) return;
+    const next: [number, number] = [
+      Math.max(MIN_MPG, Math.min(MAX_MPG, value[0])),
+      Math.max(MIN_MPG, Math.min(MAX_MPG, value[1])),
+    ];
+    // avoid loops if identical
+    if (next[0] !== range[0] || next[1] !== range[1]) {
+      setRange(next);
+    }
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function clamp(val: number, min: number, max: number) {
     return Math.max(min, Math.min(max, val));
@@ -29,20 +53,29 @@ export default function GasMileage() {
     const rect = trackRef.current.getBoundingClientRect();
     const clientX = e.clientX;
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1);
-    let value = Math.round(MIN_MPG + percent * (MAX_MPG - MIN_MPG));
+    let valuePx = Math.round(MIN_MPG + percent * (MAX_MPG - MIN_MPG));
     const [min, max] = range;
 
+    let next: [number, number] = range;
+
     if (dragging === 0) {
-      value = clamp(value, MIN_MPG, max - 1);
-      setRange([value, max]);
+      valuePx = clamp(valuePx, MIN_MPG, max - 1);
+      next = [valuePx, max];
     } else if (dragging === 1) {
-      value = clamp(value, min + 1, MAX_MPG);
-      setRange([min, value]);
+      valuePx = clamp(valuePx, min + 1, MAX_MPG);
+      next = [min, valuePx];
+    }
+
+    if (next[0] !== range[0] || next[1] !== range[1]) {
+      setRange(next);
+      onChange(next); // notify parent immediately while dragging
     }
   }
+
   function onPointerLeave() {
     setDragging(null);
   }
+
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (dragging !== null) onPointerMove(e);
   }

@@ -1,11 +1,24 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { HeartIcon } from "@heroicons/react/24/outline";
 import { fetchAllListings } from "@/lib/api";
-import type { CarListing } from "../../../Data/CarData"; // Adjust this import if you have a shared types location
-import LeadForm from "./LeadForm"; // <-- Import LeadForm component
+import type { CarListing } from "../../../Data/CarData";
+import LeadForm from "./LeadForm";
+
+type Props = {
+  mileageMax: number | null; // null = Any
+  yearRange: { min: number | null; max: number | null }; // null bounds = Any
+  transmissions: string[]; // e.g. ["Automatic"]
+  makes: string[];
+  doors: number[]; // e.g. [2,4]
+  deals: string[]; // e.g. ["Great Deal","Good Deal"]
+  photosOnly: boolean; // NEW: hide vehicles without photos when true
+  daysOnMarket?: [number, number]; // NEW: [minDays, maxDays] (maxDays==1000 means 1000+)
+  gasMpg?: [number, number];
+  nhtsaRatings?: string[];
+};
 
 const dealIconMap: Record<string, string> = {
   "Great Deal": "/icons/Great Deal.svg",
@@ -17,17 +30,128 @@ const dealIconMap: Record<string, string> = {
   "No Rating": "/icons/No Rating.svg",
 };
 
-export default function CarCardGrid() {
+// Parse mileage like "45,000 mi" or "45000" into a number
+function mileageToNumber(value: unknown): number | null {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    const digits = value.replace(/[^\d]/g, "");
+    if (!digits) return null;
+    return Number(digits);
+  }
+  return null;
+}
+
+// Normalize transmission text for matching
+function normalizeTransmission(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const v = value.toLowerCase().trim();
+  if (v.startsWith("auto")) return "automatic";
+  if (v.startsWith("manu")) return "manual";
+  return v;
+}
+
+function normalizeMake(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  return value.trim().toLowerCase();
+}
+
+// NEW helper: safely parse numbers from strings like "30 MPG" or "30 (combined)"
+function parseNumeric(value: unknown): number | null {
+  if (typeof value === "number" && !Number.isNaN(value)) return value;
+  if (typeof value === "string") {
+    const match = value.match(/[\d.]+/);
+    if (!match) return null;
+    const n = Number(match[0]);
+    return Number.isNaN(n) ? null : n;
+  }
+  return null;
+}
+
+
+function daysSince(dateValue: unknown): number | null {
+  if (!dateValue) return null;
+  const d = new Date(String(dateValue));
+  if (isNaN(d.getTime())) return null;
+  const now = new Date();
+  const diffMs = now.getTime() - d.getTime();
+  return Math.floor(diffMs / (1000 * 60 * 60 * 24));
+}
+
+
+/** ----- DOORS HELPERS (checks measurements.doors, etc.) ----- **/
+function wordToNumber(s: string): number | null {
+  const v = s.toLowerCase();
+  if (v.includes("two")) return 2;
+  if (v.includes("four")) return 4;
+  return null;
+}
+
+function extractDoors(value: unknown): number | null {
+  if (typeof value === "number") return value;
+  if (typeof value === "string") {
+    const numMatch = value.match(/\d+/);
+    if (numMatch) return Number(numMatch[0]);
+    const wordNum = wordToNumber(value);
+    if (wordNum != null) return wordNum;
+    return null;
+  }
+  return null;
+}
+
+function getListingDoors(c: any): number | null {
+  const candidates = [
+    c?.doors,
+    c?.door,
+    c?.numberOfDoors,
+    c?.numDoors,
+    c?.doorsCount,
+    c?.doorCount,
+    c?.measurements?.doors, // string like "4" in your data
+    c?.features,
+    c?.title,
+    c?.subtitle,
+    c?.description,
+  ];
+  for (const v of candidates) {
+    const n = extractDoors(v);
+    if (n != null) return n;
+  }
+  return null;
+}
+function getAverageSafetyRating(c: any): number | null {
+  const ratings = c?.safetyRatings;
+  if (!ratings) return null;
+  const values = [ratings.side, ratings.frontal, ratings.overall, ratings.rollover]
+    .map((n) => Number(n))
+    .filter((n) => !isNaN(n));
+  if (values.length !== 4) return null; // require all 4
+  const avg = values.reduce((a, b) => a + b, 0) / 4;
+  return Math.round(avg); // round to nearest whole number
+}
+
+
+export default function CarCardGrid({
+  mileageMax,
+  yearRange,
+  transmissions,
+  makes,
+  doors,
+  deals,
+  photosOnly,
+  daysOnMarket,
+  gasMpg,
+  nhtsaRatings,
+}: Props) {
   const [carListings, setCarListings] = useState<CarListing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [cardsPerRow, setCardsPerRow] = useState(3);
-  const [showPopup, setShowPopup] = useState(false); // State to show popup
-  const [selectedListingId, setSelectedListingId] = useState<string>(""); // State to hold selected listing ID
-  const [selectedDealerId, setSelectedDealerId] = useState<string>(""); // State to hold selected dealer ID
+  const [showPopup, setShowPopup] = useState(false);
+  const [selectedListingId, setSelectedListingId] = useState<string>("");
+  const [selectedDealerId, setSelectedDealerId] = useState<string>("");
 
-  // Fetch live listings from backend API
+  // Fetch live listings
   useEffect(() => {
     async function loadCars() {
       try {
@@ -43,7 +167,7 @@ export default function CarCardGrid() {
     loadCars();
   }, []);
 
-  // Dynamically determine cards per row based on screen width
+  // Responsive columns
   useEffect(() => {
     const updateLayout = () => {
       const width = window.innerWidth;
@@ -61,14 +185,131 @@ export default function CarCardGrid() {
   }, []);
 
   const CARDS_PER_PAGE = cardsPerRow * 4;
-  const totalPages = Math.ceil(carListings.length / CARDS_PER_PAGE);
 
-  const paginatedCars = carListings.slice(
+  // Apply mileage + year + transmission + make + doors + deals + photos filters
+  const filteredListings = useMemo(() => {
+    const selectedTrans = new Set(
+      (transmissions ?? []).map((t) => normalizeTransmission(t) || t.toLowerCase())
+    );
+    const selectedMakes = new Set((makes ?? []).map((m) => normalizeMake(m) || ""));
+    const selectedDoors = new Set(doors ?? []);
+    const selectedDeals = new Set(deals ?? []); // exact labels: "Great Deal", etc.
+
+    return carListings.filter((c) => {
+      // mileage
+      if (mileageMax != null) {
+        const m = mileageToNumber((c as any).mileage);
+        if (m == null || m > mileageMax) return false;
+      }
+
+      // year (only if a bound is set)
+      const hasYearFilter = yearRange?.min != null || yearRange?.max != null;
+      if (hasYearFilter) {
+        const yearNum = Number((c as any).year);
+        if (Number.isNaN(yearNum)) return false;
+        if (yearRange?.min != null && yearNum < yearRange.min) return false;
+        if (yearRange?.max != null && yearNum > yearRange.max) return false;
+      }
+
+      // transmission
+      if (selectedTrans.size > 0) {
+        const carTrans = normalizeTransmission((c as any).transmission);
+        if (!carTrans) return false;
+        const ok = Array.from(selectedTrans).some((sel) => carTrans.startsWith(sel));
+        if (!ok) return false;
+      }
+
+      // make
+      if (selectedMakes.size > 0) {
+        const carMake = normalizeMake((c as any).make);
+        if (!carMake || !selectedMakes.has(carMake)) return false;
+      }
+
+      // doors
+      if (selectedDoors.size > 0) {
+        const doorNum = getListingDoors(c);
+        if (doorNum == null || !selectedDoors.has(doorNum)) return false;
+      }
+
+      // deal rating
+      if (selectedDeals.size > 0) {
+        const dealLabel = (c as any).deal; // strings like "Good Deal"
+        if (!dealLabel || !selectedDeals.has(dealLabel)) return false;
+      }
+
+      // photos (NEW)
+      if (photosOnly) {
+        const imgs = (c as any).images as string[] | undefined;
+        if (!imgs || imgs.length === 0) return false;
+        // also guard against empty strings
+        const hasRealImage = imgs.some((u) => typeof u === "string" && u.trim().length > 0);
+        if (!hasRealImage) return false;
+      }
+            // days on market (NEW)
+      if (Array.isArray(daysOnMarket)) {
+        const created = (c as any).createdAt;
+        const d = daysSince(created);
+        if (d != null) {
+          const [minDays, maxDays] = daysOnMarket;
+          if (d < minDays) return false;
+          if (maxDays < 1000 && d > maxDays) return false; // 1000 means 1000+
+        }
+      }
+
+            // gas mileage (NEW) — check combined MPG if available
+      if (Array.isArray(gasMpg)) {
+        const combinedRaw = (c as any)?.fuelEconomy?.combined ?? (c as any)?.mpg;
+        const mpgVal = parseNumeric(combinedRaw);
+        if (mpgVal != null) {
+          const [minMpg, maxMpg] = gasMpg;
+          if (mpgVal < minMpg || mpgVal > maxMpg) return false;
+        }
+      }
+
+            // NHTSA safety rating (NEW)
+      if (Array.isArray(nhtsaRatings) && nhtsaRatings.length > 0) {
+        const avg = getAverageSafetyRating(c);
+
+        if (nhtsaRatings.includes("No rating")) {
+          if (avg == null) return true; // show cars with no rating
+        }
+
+        if (avg != null) {
+          if (nhtsaRatings.includes("5 stars") && avg === 5) return true;
+          if (nhtsaRatings.includes("4+ stars") && avg >= 4) return true;
+          if (nhtsaRatings.includes("3+ stars") && avg >= 3) return true;
+        }
+
+        // if none matched, hide listing
+        return false;
+      }
+
+
+
+
+      return true;
+    });
+  }, [carListings, mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings]);
+
+  const totalPages = Math.ceil(filteredListings.length / CARDS_PER_PAGE);
+
+  const paginatedCars = filteredListings.slice(
     (currentPage - 1) * CARDS_PER_PAGE,
     currentPage * CARDS_PER_PAGE
   );
 
-  // Generate compact pagination with ellipsis
+  // Reset page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings]);
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(totalPages || 1);
+    }
+  }, [currentPage, totalPages]);
+
+  // Pagination model
   const getPagination = () => {
     const pages: (number | string)[] = [];
     for (let i = 1; i <= totalPages; i++) {
@@ -86,10 +327,11 @@ export default function CarCardGrid() {
     );
   };
 
-  // Loading and error states
+  // States
   if (loading) return <div className="p-6 text-center">Loading cars...</div>;
   if (error) return <div className="p-6 text-red-500">{error}</div>;
-  if (!carListings.length) return <div className="p-6 text-gray-500">No listings found.</div>;
+  if (!filteredListings.length)
+    return <div className="p-6 text-gray-500">No listings match the current filters.</div>;
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -138,8 +380,8 @@ export default function CarCardGrid() {
                 <div className="mb-3">
                   <div className="flex flex-col gap-0.5">
                     <div className="flex justify-between items-baseline">
-                      <span className="text-[18px] text-black font-medium leading-tight">
-                        {car.mileage}
+                      <span className="text-[15px] text-black font-medium leading-tight">
+                        {car.mileage} mi
                       </span>
                       <span className="text-[24px] font-bold text-[#7800B0] leading-tight">
                         ${car.price}
@@ -168,14 +410,14 @@ export default function CarCardGrid() {
                     </span>
                   </div>
                 </div>
-                <p className="text-[15px] text-gray-600 mb-4">{car.features}</p>
+                <p className="text-[15px] text-gray-600 mb-4">{(car as any).features}</p>
                 <div className="flex gap-6 mb-3 flex-col xs:flex-row">
                   <button
                     onClick={(e) => {
-                      e.preventDefault(); // Prevents Link from navigating
-                      setSelectedListingId(car.id); // Store the selected car's ID
-                      setSelectedDealerId(car.dealerId); // Store the selected dealer's ID
-                      setShowPopup(true); // Open the form popup
+                      e.preventDefault();
+                      setSelectedListingId(car.id);
+                      setSelectedDealerId((car as any).dealerId);
+                      setShowPopup(true);
                     }}
                     className="flex-1 bg-[#7800B0] text-white py-2 px-4 rounded-full text-sm font-medium hover:bg-white hover:text-[#7800B0] border-2 border-[#7800B0] transition-colors"
                   >
@@ -184,7 +426,7 @@ export default function CarCardGrid() {
                 </div>
               </div>
               <div className="bg-[#EFE3F5] px-5 py-2 flex items-center justify-between rounded-b-2xl">
-                <span className="text-[15px] text-black">{car.location}</span>
+                <span className="text-[15px] text-black">{(car as any).location}</span>
                 <button className="flex gap-1 items-center">
                   <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block"></span>
                   <span className="w-2 h-2 bg-[#7800B0] rounded-full inline-block"></span>
@@ -201,7 +443,7 @@ export default function CarCardGrid() {
         <LeadForm
           listingId={selectedListingId}
           dealerId={selectedDealerId}
-          onClose={() => setShowPopup(false)} // Close the popup when canceled or after submission
+          onClose={() => setShowPopup(false)}
         />
       )}
 

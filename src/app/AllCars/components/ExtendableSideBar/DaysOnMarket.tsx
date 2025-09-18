@@ -1,16 +1,35 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 
 const MIN = 1;
 const MAX = 1000;
 
-export default function DaysOnMarket() {
+type Props = {
+  /** Current selected range in days (inclusive). Example: [1, 30] */
+  value: [number, number];
+  /** Called whenever the range changes */
+  onChange: (range: [number, number]) => void;
+};
+
+export default function DaysOnMarket({ value, onChange }: Props) {
   const [open, setOpen] = useState(false);
-  const [range, setRange] = useState<[number, number]>([MIN, MAX]);
+  const [range, setRange] = useState<[number, number]>([
+    value?.[0] ?? MIN,
+    value?.[1] ?? MAX,
+  ]);
   const [dragging, setDragging] = useState<null | 0 | 1>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+
+  // Keep internal state in sync with parent value
+  useEffect(() => {
+    const v0 = value?.[0] ?? MIN;
+    const v1 = value?.[1] ?? MAX;
+    if (v0 !== range[0] || v1 !== range[1]) {
+      setRange([v0, v1]);
+    }
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function clamp(val: number, min: number, max: number) {
     return Math.max(min, Math.min(max, val));
@@ -29,15 +48,19 @@ export default function DaysOnMarket() {
     const rect = trackRef.current.getBoundingClientRect();
     const clientX = e.clientX;
     const percent = clamp((clientX - rect.left) / rect.width, 0, 1);
-    let value = Math.round(MIN + percent * (MAX - MIN));
+    let valueFromPointer = Math.round(MIN + percent * (MAX - MIN));
     const [min, max] = range;
 
     if (dragging === 0) {
-      value = clamp(value, MIN, max - 1);
-      setRange([value, max]);
+      valueFromPointer = clamp(valueFromPointer, MIN, max - 1);
+      const next: [number, number] = [valueFromPointer, max];
+      setRange(next);
+      onChange(next);
     } else if (dragging === 1) {
-      value = clamp(value, min + 1, MAX);
-      setRange([min, value]);
+      valueFromPointer = clamp(valueFromPointer, min + 1, MAX);
+      const next: [number, number] = [min, valueFromPointer];
+      setRange(next);
+      onChange(next);
     }
   }
 
@@ -70,7 +93,10 @@ export default function DaysOnMarket() {
         <div className="mt-3">
           {/* Range label */}
           <div className="text-black text-base mb-3 mt-1 leading-tight">
-            {range[0].toLocaleString()} days - {range[1] === MAX ? "1,000+ days" : `${range[1].toLocaleString()} days`}
+            {range[0].toLocaleString()} days -{" "}
+            {range[1] === MAX
+              ? "1,000+ days"
+              : `${range[1].toLocaleString()} days`}
           </div>
           {/* Slider */}
           <div
@@ -83,14 +109,6 @@ export default function DaysOnMarket() {
           >
             {/* Track */}
             <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 bg-[#7800B0] rounded-full" />
-            {/* Selected range highlight (optional) */}
-            {/* <div
-              className="absolute top-1/2 -translate-y-1/2 h-1 bg-[#7800B0] rounded-full"
-              style={{
-                left: `${((range[0] - MIN) / (MAX - MIN)) * 100}%`,
-                width: `${((range[1] - range[0]) / (MAX - MIN)) * 100}%`,
-              }}
-            /> */}
             {/* Left Thumb */}
             <button
               type="button"

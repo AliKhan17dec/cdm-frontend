@@ -14,6 +14,11 @@ import {
   Settings,
   Edit,
   Trash2,
+  Scale3d,
+  RectangleEllipsis,
+  History,
+  Star,
+  
 } from "lucide-react";
 import Image from "next/image";
 // keep your real implementations
@@ -373,7 +378,7 @@ function ListingForm({
       } overflow-hidden bg-white`}
     >
       {!hideHeader && (
-        <div className="bg-gradient-to-r from-purple-600 to-purple-700 px-8 py-6">
+        <div className="bg-[#7800B0] px-8 py-6">
           <div className="flex items-center gap-3">
             <Car className="w-6 h-6 text-white" />
             <h2 className="text-2xl font-bold text-white">
@@ -391,7 +396,7 @@ function ListingForm({
         {/* Images */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Camera className="w-5 h-5 text-purple-600" />
+            <Camera className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Vehicle Images</h3>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -426,7 +431,7 @@ function ListingForm({
                       <p className="text-sm text-slate-500 mb-4">JPG, PNG, WebP up to 2MB</p>
                     </div>
                     <label className="inline-block">
-                      <span className="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-lg cursor-pointer transition-colors duration-200">
+                      <span className="bg-[#7800B0] hover:bg-purple-700 text-white font-medium py-2 px-6 rounded-lg cursor-pointer transition-colors duration-200">
                         Choose File
                       </span>
                       <input
@@ -470,7 +475,7 @@ function ListingForm({
         {/* Basic Info */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <FileText className="w-5 h-5 text-purple-600" />
+            <FileText className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Basic Information</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -510,7 +515,7 @@ function ListingForm({
                       name={key}
                       value={val}
                       onChange={handleInputChange}
-                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-slate-700"
+                      className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-none text-slate-700"
                     />
                   </div>
                 );
@@ -548,7 +553,7 @@ function ListingForm({
         {/* Overview */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Settings className="w-5 h-5 text-purple-600" />
+            <Settings className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Vehicle Overview</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -561,7 +566,7 @@ function ListingForm({
                 name="trim"
                 value={overview.trim}
                 onChange={handleOverviewChange}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
               />
             </div>
             <div className="space-y-2">
@@ -573,7 +578,7 @@ function ListingForm({
                 name="vin"
                 value={overview.vin}
                 onChange={handleOverviewChange}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
               />
             </div>
             <div className="space-y-2">
@@ -585,7 +590,7 @@ function ListingForm({
                 name="stockNumber"
                 value={overview.stockNumber}
                 onChange={handleOverviewChange}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
               />
             </div>
             <div className="space-y-2">
@@ -593,7 +598,7 @@ function ListingForm({
               <select
                 value={overview.bodyType}
                 onChange={(e) => setOverview((p) => ({ ...p, bodyType: e.target.value }))}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
               >
                 <option value="">Select Body Type</option>
                 {[
@@ -617,7 +622,7 @@ function ListingForm({
         {/* Fuel Economy */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Gauge className="w-5 h-5 text-purple-600" />
+            <Gauge className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Fuel Economy</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -634,7 +639,7 @@ function ListingForm({
                   name={String(name)}
                   value={String(value)}
                   onChange={handler as any}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
                 />
               </div>
             ))}
@@ -642,7 +647,10 @@ function ListingForm({
         </div>
         {/* Measurements */}
         <div className="bg-slate-50 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6">Vehicle Measurements</h3>
+          <div className="flex items-center gap-3 mb-6">
+            <Scale3d className="w-5 h-5 text-[#7800B0]" />
+            <h3 className="text-lg font-semibold text-slate-900">Vehicle Measurements</h3>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               ["doors", "Doors", measurements.doors, handleMeasurementsChange],
@@ -657,7 +665,7 @@ function ListingForm({
                   name={String(name)}
                   value={String(value)}
                   onChange={handler as any}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
                 />
               </div>
             ))}
@@ -666,7 +674,7 @@ function ListingForm({
         {/* Safety Features */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
-            <Shield className="w-5 h-5 text-purple-600" />
+            <Shield className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Safety Features</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -695,7 +703,10 @@ function ListingForm({
         </div>
         {/* Options */}
         <div className="bg-slate-50 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6">Additional Options</h3>
+          <div className="flex items-center gap-3 mb-6">
+            <RectangleEllipsis className="w-5 h-5 text-[#7800B0]" />
+            <h3 className="text-lg font-semibold text-slate-900">Additional Options</h3>
+          </div>
           <div className="space-y-2">
             <label htmlFor="options" className="text-sm font-medium text-slate-700">
               Options (comma-separated)
@@ -706,13 +717,16 @@ function ListingForm({
               value={optionsInput}
               onChange={(e) => setOptionsInput(e.target.value)}
               placeholder="e.g. Bluetooth, Backup Camera, Leather Seats"
-              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+              className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
             />
           </div>
         </div>
         {/* History */}
         <div className="bg-slate-50 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6">Vehicle History</h3>
+          <div className="flex items-center gap-3 mb-6">
+            <History className="w-5 h-5 text-[#7800B0]" />
+            <h3 className="text-lg font-semibold text-slate-900">Vehicle History</h3>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-700">Accident Count</label>
@@ -721,7 +735,7 @@ function ListingForm({
                 name="accidentCount"
                 value={history.accidentCount}
                 onChange={handleHistoryChange}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
               />
             </div>
             <div className="space-y-2">
@@ -750,7 +764,10 @@ function ListingForm({
         </div>
         {/* Safety Ratings */}
         <div className="bg-slate-50 rounded-xl p-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6">Safety Ratings</h3>
+          <div className="flex items-center gap-3 mb-6">
+            <Star className="w-5 h-5 text-[#7800B0]" />
+            <h3 className="text-lg font-semibold text-slate-900">Safety Ratings</h3>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               ["overall", "Overall Rating", safetyRatings.overall, handleSafetyRatingsChange],
@@ -765,7 +782,7 @@ function ListingForm({
                   name={String(name)}
                   value={String(value)}
                   onChange={handler as any}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-blacknp"
                 />
               </div>
             ))}
@@ -995,7 +1012,7 @@ export default function ListingManagement() {
               setShowCreateForm(true);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2"
+            className="bg-[#7800B0] text-white border-2 border-[#7800B0] font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 hover:bg-transparent hover:text-[#7800B0]"
           >
             <Plus className="w-5 h-5" />
             Add New Listing

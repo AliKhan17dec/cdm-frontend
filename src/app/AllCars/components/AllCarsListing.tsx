@@ -33,15 +33,34 @@ import DealerRating from "./ExtendableSideBar/Dealerrating";
 import SellerTypeOption from "./ExtendableSideBar/SellerType";
 import { carListings } from "../../Data/CarData"; // Only used for result count
 
+
 export default function CarMarketplace() {
   const [activeTab, setActiveTab] = useState<"license" | "make">("license");
   const [selectedMake, setSelectedMake] = useState<string>("All Makes");
   const [selectedModel, setSelectedModel] = useState<string>("All Models");
   const [selectedZipCode, setSelectedZipCode] = useState<string>("Zip Code");
   const [active, setActive] = useState<"car" | "body" | "price">("car");
+  const [mileageMax, setMileageMax] = useState<number | null>(null);
+  const [yearRange, setYearRange] = useState<{ min: number | null; max: number | null }>({
+  min: null,
+  max: null,
+  });
+  // with your other useState calls at the top
+  const [transmissions, setTransmissions] = useState<string[]>([]);
+  const [makes, setMakes] = useState<string[]>([]);
+  const [doors, setDoors] = useState<number[]>([]);
+  const [dealRatings, setDealRatings] = useState<string[]>([]);
+  const [hideNoPhotos, setHideNoPhotos] = useState(false);
+  const [daysOnMarket, setDaysOnMarket] = useState<[number, number]>([1, 1000]);
+  const [gasMpg, setGasMpg] = useState<[number, number]>([9, 131]);
+  const [nhtsaRatings, setNhtsaRatings] = useState<string[]>([]);
+
+
+
+
 
   return (
-    <div className=" flex flex-col md:flex-row min-h-screen px-6 md:px-20 lg:px-14 xl:px-10 2xl:px-28 bg-gray-50 mt-6 lg:mt-14">
+    <div className=" flex flex-col md:flex-row min-h-screen px-6 md:px-20 lg:px-14 xl:px-10 2xl:px-28 bg-white mt-6 lg:mt-14">
       {/* Sidebar */}
       <div className="w-full md:w-80 bg-white p-3 md:p-6 shadow-sm md:rounded-xl mb-4 md:mb-0 border-b md:border-none">
         {/* Tab Navigation */}
@@ -168,27 +187,31 @@ export default function CarMarketplace() {
         <div className="space-y-4">
           <LocationAndDelivery />
           <PriceAndPayment />
-          <Mileage />
-          <Years />
+          <Mileage value={mileageMax} onChange={setMileageMax}/>
+          <Years 
+          minYear={yearRange.min}
+          maxYear={yearRange.max}
+          onChange={setYearRange}
+          />
           <OnlineShoppingOptions />
           <ExteriorColorFilter />
           <InteriorColorFilter />
-          <Transmission />
-          <Make />
+          <Transmission value={transmissions} onChange={setTransmissions}/>
+          <Make value={makes} onChange={setMakes}/>
           <FuelType />
           <Engine />
           <HybridAndElectric />
           <NewUsedCpo />
           <Features />
           <NumberOfSeatsOption />
-          <NumberOfDoorOption />
-          <DealRatings />
-          <PhotosOption />
+          <NumberOfDoorOption value={doors} onChange={setDoors}/>
+          <DealRatings value={dealRatings} onChange={setDealRatings}/>
+          <PhotosOption value={hideNoPhotos} onChange={setHideNoPhotos}/>
           <VehicleHistoryOption />
           <VehiclesHistory2 />
-          <DaysOnMarket />
-          <GasMileage />
-          <NHTSAOverallSafetyRating />
+          <DaysOnMarket value={daysOnMarket} onChange={setDaysOnMarket}/>
+          <GasMileage value={gasMpg} onChange={setGasMpg}/>
+          <NHTSAOverallSafetyRating onChange={setNhtsaRatings}/>
           <PriceDropsption />
           <DealerRating />
           <SellerTypeOption />
@@ -213,7 +236,7 @@ export default function CarMarketplace() {
         </div>
 
         {/* Car Listings Grid */}
-        <CarCardGrid />
+        <CarCardGrid mileageMax={mileageMax} yearRange={yearRange} transmissions={transmissions} makes={makes} doors={doors} deals={dealRatings} photosOnly={hideNoPhotos} daysOnMarket={daysOnMarket} gasMpg={gasMpg} nhtsaRatings={nhtsaRatings}/>
 
       </div>
     </div>
