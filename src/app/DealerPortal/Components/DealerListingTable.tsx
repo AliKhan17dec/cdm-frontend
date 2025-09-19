@@ -585,107 +585,145 @@ const DealerListingTable: React.FC<DealerListingTableProps> = ({
                           </div>
 
                           {/* Overview */}
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-  {["trim", "vin", "stockNumber", "bodyType"].map((field) => {
-    const value = editForm?.overview?.[field] || "";
+                          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                            {["trim", "vin", "stockNumber", "bodyType"].map(
+                              (field) => {
+                                const value = editForm?.overview?.[field] || "";
 
-    // Special-case: Body Type as custom dropdown
-    if (field === "bodyType") {
-      return (
-        <div key={field} className="flex flex-col gap-1 text-black">
-          <label className="text-black font-normal text-sm mb-1">
-            Body Type
-          </label>
-          <div className="relative">
-            {/* Custom Dropdown Button */}
-            <button
-              type="button"
-              className="w-full border p-2 rounded text-sm text-left flex items-center justify-between"
-              onClick={() => {
-                const dropdown = document.getElementById("bodyType-dropdown");
-                const chevron = document.getElementById("bodyType-chevron");
-                dropdown?.classList.toggle("hidden");
-                chevron?.classList.toggle("rotate-90");
-              }}
-            >
-              <span>{value || "Select Body Type"}</span>
-              {/* Chevron Icon */}
-              <svg
-                id="bodyType-chevron"
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 text-gray-600 transition-transform duration-200"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </button>
+                                // Special-case: Body Type as custom dropdown
+                                if (field === "bodyType") {
+                                  return (
+                                    <div
+                                      key={field}
+                                      className="flex flex-col gap-1 text-black"
+                                    >
+                                      <label className="text-black font-normal text-sm mb-1">
+                                        Body Type
+                                      </label>
+                                      <div className="relative">
+                                        {/* Custom Dropdown Button */}
+                                        <button
+                                          type="button"
+                                          className="w-full border p-2 rounded text-sm text-left flex items-center justify-between"
+                                          onClick={() => {
+                                            const dropdown =
+                                              document.getElementById(
+                                                "bodyType-dropdown"
+                                              );
+                                            const chevron =
+                                              document.getElementById(
+                                                "bodyType-chevron"
+                                              );
+                                            dropdown?.classList.toggle(
+                                              "hidden"
+                                            );
+                                            chevron?.classList.toggle(
+                                              "rotate-90"
+                                            );
+                                          }}
+                                        >
+                                          <span>
+                                            {value || "Select Body Type"}
+                                          </span>
+                                          {/* Chevron Icon */}
+                                          <svg
+                                            id="bodyType-chevron"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            className="h-4 w-4 text-gray-600 transition-transform duration-200"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                          >
+                                            <path
+                                              strokeLinecap="round"
+                                              strokeLinejoin="round"
+                                              strokeWidth={2}
+                                              d="M19 9l-7 7-7-7"
+                                            />
+                                          </svg>
+                                        </button>
 
-            {/* Dropdown Options */}
-            <ul
-              id="bodyType-dropdown"
-              className="absolute z-10 mt-1 w-full bg-white border rounded shadow-lg max-h-60 overflow-auto hidden"
-            >
-              {[
-                "SUVs / Crossover",
-                "Sedans",
-                "Pickup Trucks",
-                "Coupes",
-                "Hatchbacks",
-                "Convertibles",
-                "Wagons",
-                "Minivans",
-              ].map((type) => (
-                <li key={type}>
-                  <button
-                    type="button"
-                    className="w-full text-left px-4 py-2 text-sm hover:bg-[#7800B0] hover:text-white transition-colors"
-                    onClick={() => {
-                      // Simulate event for handleNestedChange
-                      const event = {
-                        target: { name: "bodyType", value: type },
-                      };
-                      handleNestedChange(event, "overview");
+                                        {/* Dropdown Options */}
+                                        <ul
+                                          id="bodyType-dropdown"
+                                          className="absolute z-10 mt-1 w-full bg-white border rounded shadow-lg max-h-60 overflow-auto hidden"
+                                        >
+                                          {[
+                                            "SUVs / Crossover",
+                                            "Sedans",
+                                            "Pickup Trucks",
+                                            "Coupes",
+                                            "Hatchbacks",
+                                            "Convertibles",
+                                            "Wagons",
+                                            "Minivans",
+                                          ].map((type) => (
+                                            <li key={type}>
+                                              <button
+                                                type="button"
+                                                className="w-full text-left px-4 py-2 text-sm hover:bg-[#7800B0] hover:text-white transition-colors"
+                                                onClick={() => {
+                                                  // Simulate event for handleNestedChange
+                                                  const event = {
+                                                    target: {
+                                                      name: "bodyType",
+                                                      value: type,
+                                                    },
+                                                  };
+                                                  handleNestedChange(
+                                                    event,
+                                                    "overview"
+                                                  );
 
-                      // Close dropdown and reset chevron
-                      document.getElementById("bodyType-dropdown")?.classList.add("hidden");
-                      document.getElementById("bodyType-chevron")?.classList.remove("rotate-90");
-                    }}
-                  >
-                    {type}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      );
-    }
+                                                  // Close dropdown and reset chevron
+                                                  document
+                                                    .getElementById(
+                                                      "bodyType-dropdown"
+                                                    )
+                                                    ?.classList.add("hidden");
+                                                  document
+                                                    .getElementById(
+                                                      "bodyType-chevron"
+                                                    )
+                                                    ?.classList.remove(
+                                                      "rotate-90"
+                                                    );
+                                                }}
+                                              >
+                                                {type}
+                                              </button>
+                                            </li>
+                                          ))}
+                                        </ul>
+                                      </div>
+                                    </div>
+                                  );
+                                }
 
-    // Default: text inputs for other overview fields
-    return (
-      <div key={field} className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-gray-700">
-          {toLabel(field)}
-        </label>
-        <input
-          type="text"
-          name={field}
-          value={value}
-          placeholder={`Enter ${toLabel(field)}`}
-          onChange={(e) => handleNestedChange(e, "overview")}
-          className="border p-2 rounded text-sm text-black"
-        />
-      </div>
-    );
-  })}
-</div>
+                                // Default: text inputs for other overview fields
+                                return (
+                                  <div
+                                    key={field}
+                                    className="flex flex-col gap-1"
+                                  >
+                                    <label className="text-sm font-medium text-gray-700">
+                                      {toLabel(field)}
+                                    </label>
+                                    <input
+                                      type="text"
+                                      name={field}
+                                      value={value}
+                                      placeholder={`Enter ${toLabel(field)}`}
+                                      onChange={(e) =>
+                                        handleNestedChange(e, "overview")
+                                      }
+                                      className="border p-2 rounded text-sm text-black"
+                                    />
+                                  </div>
+                                );
+                              }
+                            )}
+                          </div>
 
                           {/* Fuel Economy */}
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

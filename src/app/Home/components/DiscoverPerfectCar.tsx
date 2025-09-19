@@ -28,7 +28,7 @@ export default function DiscoverPerfectCar() {
           {buttons.map((label) => (
             <div
               key={label}
-              className="flex px-5 py-2.5 justify-center items-center gap-2.5 bg-[#F6F6F6] border border-[#282828] rounded-full cursor-pointer whitespace-nowrap hover:bg-[#7800B0] hover:text-white text-[#282828]"
+              className="flex px-5 py-2.5 justify-center items-center gap-2.5 bg-[#F6F6F6] border border-[#282828] rounded-full cursor-pointer whitespace-nowrap hover:bg-[#7800B0] hover:text-white text-[#282828] transition-all duration-300"
             >
               <div className="  text-center font-geist-mono lg:text-[18px]  md:text-[14px] font-normal ">
                 {label}

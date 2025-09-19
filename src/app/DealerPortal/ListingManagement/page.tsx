@@ -18,7 +18,6 @@ import {
   RectangleEllipsis,
   History,
   Star,
-  
 } from "lucide-react";
 import Image from "next/image";
 // keep your real implementations
@@ -29,18 +28,19 @@ import {
   deleteListing,
   updateListing,
 } from "@/lib/api";
+
 /* ============================================================================
    Reusable ListingForm (used for both Create AND Edit)
    ========================================================================== */
 type ListingFormProps = {
   mode: "create" | "edit";
-  // pass the whole listing for edit; for create you can pass null/undefined
   initialListing?: any | null;
   onCancel: () => void;
-  onSaved: () => Promise<void>; // parent can reload list, collapse accordion, etc.
-  hideHeader?: boolean; // for inline, hide top purple header
-  compact?: boolean; // for inline, tighten paddings
+  onSaved: () => Promise<void>;
+  hideHeader?: boolean;
+  compact?: boolean;
 };
+
 function ListingForm({
   mode,
   initialListing,
@@ -51,14 +51,21 @@ function ListingForm({
 }: ListingFormProps) {
   const isEdit = mode === "edit";
   const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
-  // -------------------- STATE (same fields in BOTH modes) --------------------
+
+  // -------------------- STATE --------------------
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // Images
+
+  // Main image state: existing vs new
+  const [existingMainImageUrl, setExistingMainImageUrl] = useState<string | null>(null);
   const [mainImageFile, setMainImageFile] = useState<File | null>(null);
   const [mainImagePreview, setMainImagePreview] = useState<string | null>(null);
-  const [subImageFiles, setSubImageFiles] = useState<File[]>([]);
-  const [subImagePreviews, setSubImagePreviews] = useState<string[]>([]);
-  // Flat fields - REMOVED 'condition' from here!
+
+  // Sub images: existing vs new
+  const [existingSubImages, setExistingSubImages] = useState<string[]>([]);
+  const [newSubImageFiles, setNewSubImageFiles] = useState<File[]>([]);
+  const [newSubImagePreviews, setNewSubImagePreviews] = useState<string[]>([]);
+
+  // Flat fields
   const [formData, setFormData] = useState({
     title: "",
     year: "",
@@ -82,44 +89,51 @@ function ListingForm({
     sponsored: "",
     features: "",
   });
-  // Nested - CONDITION IS NOW ONLY HERE
+
+  // Nested
   const [overview, setOverview] = useState({
     trim: "",
-    condition: "Used", // 👈 THIS IS THE SINGLE SOURCE OF TRUTH
+    condition: "Used",
     vin: "",
     stockNumber: "",
     bodyType: "",
   });
+
   const [fuelEconomy, setFuelEconomy] = useState({
     tankSize: "",
     city: "",
     highway: "",
     combined: "",
   });
+
   const [measurements, setMeasurements] = useState({
     doors: "",
     frontLegroom: "",
     backLegroom: "",
     cargoVolume: "",
   });
+
   const [history, setHistory] = useState({
     accidentCount: "",
     ownerCount: "",
     hasCleanTitle: "true",
   });
+
   const [safetyRatings, setSafetyRatings] = useState({
     overall: "",
     side: "",
     frontal: "",
     rollover: "",
   });
-  // Arrays
+
   const [safety, setSafety] = useState<string[]>([]);
   const [optionsInput, setOptionsInput] = useState("");
+
   // Prefill in edit mode
   useEffect(() => {
     if (!isEdit || !initialListing) return;
     const L = initialListing;
+
     // flat
     setFormData({
       title: L.title ?? "",
@@ -144,26 +158,30 @@ function ListingForm({
       sponsored: L.sponsored ?? "",
       features: L.features ?? "",
     });
-    // 👇 This line handles backward compatibility: if old listing had top-level condition, use it
+
+    // condition (back-compat)
     setOverview({
       trim: L.overview?.trim ?? "",
-      condition: L.overview?.condition ?? (L.condition ?? "Used"), // 👈 Fallback to top-level if needed
+      condition: L.overview?.condition ?? (L.condition ?? "Used"),
       vin: L.overview?.vin ?? "",
       stockNumber: L.overview?.stockNumber ?? "",
       bodyType: L.overview?.bodyType ?? "",
     });
+
     setFuelEconomy({
       tankSize: L.fuelEconomy?.tankSize ?? "",
       city: L.fuelEconomy?.city ?? "",
       highway: L.fuelEconomy?.highway ?? "",
       combined: L.fuelEconomy?.combined ?? "",
     });
+
     setMeasurements({
       doors: L.measurements?.doors ?? "",
       frontLegroom: L.measurements?.frontLegroom ?? "",
       backLegroom: L.measurements?.backLegroom ?? "",
       cargoVolume: L.measurements?.cargoVolume ?? "",
     });
+
     setHistory({
       accidentCount:
         L.history?.accidentCount !== undefined
@@ -176,6 +194,7 @@ function ListingForm({
           ? String(L.history.hasCleanTitle)
           : "true",
     });
+
     setSafetyRatings({
       overall:
         L.safetyRatings?.overall !== undefined
@@ -192,24 +211,28 @@ function ListingForm({
           ? String(L.safetyRatings.rollover)
           : "",
     });
+
     setSafety(L.safety ?? []);
     setOptionsInput(Array.isArray(L.options) ? L.options.join(", ") : "");
-    // --- IMAGE HANDLING (BACKWARD COMPATIBLE) ---
-    // Try to use mainImage/subImages first (new structure)
-    let mainImg = L.mainImage || null;
-    let subImgs = L.subImages || [];
 
-    // Fallback: If new fields are empty, try to extract from the old 'images' array
+    // --- IMAGE HANDLING (BACKWARD COMPATIBLE) ---
+    // Prefer structured fields; fall back to legacy `images`
+    let mainImg: string | null = L.mainImage || null;
+    let subImgs: string[] = Array.isArray(L.subImages) ? L.subImages : [];
+
     if (!mainImg && Array.isArray(L.images) && L.images.length > 0) {
-      mainImg = L.images[0]; // First image is main
-      subImgs = L.images.slice(1); // Rest are sub-images
+      mainImg = L.images[0] || null;
+      subImgs = L.images.slice(1);
     }
 
-    setMainImagePreview(mainImg);
-    setSubImagePreviews(subImgs);
-    setMainImageFile(null); // Clear file inputs — we’re editing, uploading new ones only if chosen
-    setSubImageFiles([]);
+    setExistingMainImageUrl(mainImg ?? null);
+    setMainImagePreview(mainImg ?? null);
+    setExistingSubImages(subImgs);
+    setMainImageFile(null);
+    setNewSubImageFiles([]);
+    setNewSubImagePreviews([]);
   }, [isEdit, initialListing]);
+
   // ------------------------------- Handlers ---------------------------------
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -217,35 +240,42 @@ function ListingForm({
     const { name, value } = e.target;
     setFormData((p) => ({ ...p, [name]: value }));
   };
+
   const handleOverviewChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setOverview((p) => ({ ...p, [name]: value }));
   };
+
   const handleFuelEconomyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFuelEconomy((p) => ({ ...p, [name]: value }));
   };
+
   const handleMeasurementsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setMeasurements((p) => ({ ...p, [name]: value }));
   };
+
   const handleHistoryChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setHistory((p) => ({ ...p, [name]: value }));
   };
+
   const handleSafetyRatingsChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setSafetyRatings((p) => ({ ...p, [name]: value }));
   };
+
   const handleSafetyChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = e.target;
     setSafety((prev) =>
       checked ? [...prev, value] : prev.filter((s) => s !== value)
     );
   };
-  // images
+
+  // -------- Images
   const handleMainImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -255,10 +285,16 @@ function ListingForm({
     }
     setMainImageFile(f);
     setMainImagePreview(URL.createObjectURL(f));
-    // Clear sub-images if replacing main — avoids confusion
-    setSubImageFiles([]);
-    setSubImagePreviews([]);
+    // When choosing a new main image, it's fine to keep existing sub images.
   };
+
+  const removeMainImage = () => {
+    // Clear both preview and the existing url marker so submit knows it's removed
+    setMainImageFile(null);
+    setMainImagePreview(null);
+    setExistingMainImageUrl(null);
+  };
+
   const handleSubImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -266,80 +302,97 @@ function ListingForm({
       alert("File too large! Maximum size is 2MB.");
       return;
     }
-    setSubImageFiles((p) => [...p, f]);
-    setSubImagePreviews((p) => [...p, URL.createObjectURL(f)]);
+    setNewSubImageFiles((p) => [...p, f]);
+    setNewSubImagePreviews((p) => [...p, URL.createObjectURL(f)]);
   };
-  const removeSubImage = (idx: number) => {
-    setSubImageFiles((p) => p.filter((_, i) => i !== idx));
-    setSubImagePreviews((p) => p.filter((_, i) => i !== idx));
+
+  // Remove an EXISTING sub image by index (from existingSubImages)
+  const removeExistingSubImage = (idx: number) => {
+    setExistingSubImages((p) => p.filter((_, i) => i !== idx));
   };
-  const removeMainImage = () => {
-    if (subImageFiles.length > 0) {
-      const [nextMainFile, ...restFiles] = subImageFiles;
-      const [nextPreview, ...restPreviews] = subImagePreviews;
-      setMainImageFile(nextMainFile);
-      setMainImagePreview(nextPreview);
-      setSubImageFiles(restFiles);
-      setSubImagePreviews(restPreviews);
-    } else {
-      setMainImageFile(null);
-      setMainImagePreview(null);
-    }
+
+  // Remove a NEWLY ADDED sub image by index (from newSubImageFiles/previews)
+  const removeNewSubImage = (idx: number) => {
+    setNewSubImageFiles((p) => p.filter((_, i) => i !== idx));
+    setNewSubImagePreviews((p) => p.filter((_, i) => i !== idx));
   };
+
   // year list
   const currentYear = useMemo(() => new Date().getFullYear(), []);
   const yearOptions = useMemo(
     () => Array.from({ length: 40 }, (_, i) => currentYear - i),
     [currentYear]
   );
+
   // ------------------------------- Submit -----------------------------------
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
       // --- IMAGE UPLOAD LOGIC ---
-      // For NEW listing: start with empty strings
-      let mainImageUrl = isEdit ? initialListing?.mainImage || "" : "";
-      let subImageUrls: string[] = isEdit ? [...(initialListing?.subImages || [])] : [];
-      // If user uploads a new main image
+      // Start from current state (which already reflects user removals)
+      let mainImageUrl = existingMainImageUrl || "";
+      let subImageUrls: string[] = [...existingSubImages];
+
+      // Upload new main if chosen
       if (mainImageFile) {
         mainImageUrl = await uploadToCloudinary(mainImageFile);
+      } else if (!mainImagePreview && isEdit) {
+        // User explicitly removed the main image
+        mainImageUrl = "";
       }
-      // If user uploads new sub-images
-      for (const file of subImageFiles) {
+
+      // Upload new sub images
+      const uploadedNewSubUrls: string[] = [];
+      for (const file of newSubImageFiles) {
         const url = await uploadToCloudinary(file);
-        subImageUrls.push(url);
+        uploadedNewSubUrls.push(url);
       }
-      // --- BUILD PAYLOAD TO MATCH BACKEND EXPECTATIONS ---
+
+      // Combine & dedupe
+      const combinedSub = [...subImageUrls, ...uploadedNewSubUrls];
+      const seen = new Set<string>();
+      const dedupedSub = combinedSub.filter((u) => {
+        if (!u) return false;
+        if (seen.has(u)) return false;
+        seen.add(u);
+        return true;
+      });
+
+      // Back-compat images array: main (if any) first, then subs
+      const imagesArray = [mainImageUrl, ...dedupedSub].filter(Boolean);
+
+      // --- BUILD PAYLOAD ---
       const parsedOptions = optionsInput
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
+
       const payload = {
         ...formData,
         year: formData.year ? Number(formData.year) : null,
         price: formData.price ? Number(formData.price) : null,
-        averageprice: formData.averageprice
-          ? Number(formData.averageprice)
-          : null,
-        // ✅ BACKEND EXPECTS THESE FIELDS — DO NOT REMOVE
-        mainImage: mainImageUrl, // Required string
-        subImages: subImageUrls, // Required array of strings
-        // ✅✅✅ ADDED BACK FOR BACKEND COMPATIBILITY ✅✅✅
-        // Your backend is still expecting the 'images' array.
-        images: [mainImageUrl, ...subImageUrls].filter(Boolean), // 👈 This is the fix
-        // ❌ DO NOT SEND 'images' — backend doesn't use it
-        overview: { ...overview }, // 👈 condition comes FROM HERE
+        averageprice: formData.averageprice ? Number(formData.averageprice) : null,
+
+        // Image fields
+        mainImage: mainImageUrl,
+        subImages: dedupedSub,
+        images:
+          imagesArray.length > 0
+            ? imagesArray
+            : isEdit
+            ? [] // after removals, if empty, send empty array
+            : [],
+
+        overview: { ...overview },
         fuelEconomy: { ...fuelEconomy },
         measurements: { ...measurements },
         safety: [...safety],
         options: parsedOptions,
         history: {
-          accidentCount: history.accidentCount
-            ? Number(history.accidentCount)
-            : 0,
+          accidentCount: history.accidentCount ? Number(history.accidentCount) : 0,
           ownerCount: history.ownerCount ? Number(history.ownerCount) : 0,
-          hasCleanTitle: history.hasCleanTitle === "true", // ✅ Convert to boolean
+          hasCleanTitle: history.hasCleanTitle === "true",
         },
         safetyRatings: {
           overall: safetyRatings.overall ? Number(safetyRatings.overall) : 0,
@@ -351,6 +404,7 @@ function ListingForm({
         dealerRating: isEdit ? initialListing?.dealerRating ?? 5 : 5,
         dealerReviewCount: isEdit ? initialListing?.dealerReviewCount ?? 0 : 0,
       };
+
       if (isEdit && initialListing?.id) {
         await updateListing(String(initialListing.id), payload);
         alert("Listing updated!");
@@ -370,6 +424,7 @@ function ListingForm({
       setIsSubmitting(false);
     }
   };
+
   // ------------------------------- UI (shared) -------------------------------
   return (
     <div
@@ -392,6 +447,7 @@ function ListingForm({
           </p>
         </div>
       )}
+
       <form onSubmit={handleSubmit} className={`${compact ? "p-6 space-y-6" : "p-8 space-y-8"}`}>
         {/* Images */}
         <div className="bg-slate-50 rounded-xl p-6">
@@ -399,6 +455,7 @@ function ListingForm({
             <Camera className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Vehicle Images</h3>
           </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Main image */}
             <div className="space-y-3">
@@ -445,25 +502,48 @@ function ListingForm({
                 )}
               </div>
             </div>
+
             {/* Additional images */}
             <div className="space-y-3">
               <label className="text-sm font-medium text-slate-700">Additional Images</label>
               <div className="grid grid-cols-3 gap-3">
-                {subImagePreviews.map((img, idx) => (
+                {/* Existing sub images (removable) */}
+                {existingSubImages.map((img, idx) => (
                   <div
-                    key={idx}
+                    key={`existing-${idx}`}
                     className="relative aspect-square rounded-lg overflow-hidden border-2 border-slate-200"
                   >
-                    <Image src={img || "/placeholder.svg"} alt={`Additional ${idx + 1}`} fill className="object-cover" />
+                    <Image src={img || "/placeholder.svg"} alt={`Existing ${idx + 1}`} fill className="object-cover" />
                     <button
                       type="button"
-                      onClick={() => removeSubImage(idx)}
+                      onClick={() => removeExistingSubImage(idx)}
                       className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs transition-colors"
+                      title="Remove existing image"
                     >
                       <X className="w-3 h-3" />
                     </button>
                   </div>
                 ))}
+
+                {/* Newly added previews (removable) */}
+                {newSubImagePreviews.map((img, idx) => (
+                  <div
+                    key={`new-${idx}`}
+                    className="relative aspect-square rounded-lg overflow-hidden border-2 border-slate-200"
+                  >
+                    <Image src={img || "/placeholder.svg"} alt={`New ${idx + 1}`} fill className="object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => removeNewSubImage(idx)}
+                      className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs transition-colors"
+                      title="Remove new image"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+
+                {/* Add button */}
                 <label className="aspect-square border-2 border-dashed border-slate-300 rounded-lg flex items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-purple-50 transition-colors">
                   <Plus className="w-6 h-6 text-slate-400" />
                   <input type="file" accept="image/*" onChange={handleSubImageChange} className="hidden" />
@@ -472,12 +552,14 @@ function ListingForm({
             </div>
           </div>
         </div>
+
         {/* Basic Info */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <FileText className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Basic Information</h3>
           </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {/* Year */}
             <div className="space-y-2">
@@ -499,11 +581,14 @@ function ListingForm({
                 ))}
               </select>
             </div>
-            {/* Render all formData fields EXCEPT 'condition' and 'year' */}
+
+            {/* Other fields (except condition & year) */}
             {Object.entries(formData)
-              .filter(([k]) => k !== "year" && k !== "condition") // 👈 EXCLUDE 'condition' here
+              .filter(([k]) => k !== "year" && k !== "condition")
               .map(([key, val]) => {
-                const label = key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase());
+                const label = key
+                  .replace(/([A-Z])/g, " $1")
+                  .replace(/^./, (s) => s.toUpperCase());
                 return (
                   <div key={key} className="space-y-2">
                     <label htmlFor={key} className="text-sm font-medium text-black">
@@ -521,17 +606,18 @@ function ListingForm({
                 );
               })}
           </div>
-          {/* Condition is ONLY rendered inside Overview section */}
+
+          {/* Condition */}
           <div className="mt-6 pt-6 border-t border-slate-200">
             <label className="text-sm font-medium text-slate-700 mb-3 block">Condition</label>
             <div className="flex gap-6">
               <label className="flex items-center gap-3 cursor-pointer">
                 <input
                   type="radio"
-                  name="condition" // 👈 Still named 'condition' for radio group
+                  name="condition"
                   value="New"
-                  checked={overview.condition === "New"} // 👈 CHECK AGAINST overview.condition
-                  onChange={(e) => handleOverviewChange(e)} // 👈 Use handleOverviewChange
+                  checked={overview.condition === "New"}
+                  onChange={(e) => handleOverviewChange(e)}
                   className="w-4 h-4 text-purple-600 focus:ring-purple-500"
                 />
                 <span className="text-sm font-medium text-slate-700">New</span>
@@ -539,10 +625,10 @@ function ListingForm({
               <label className="flex items-center gap-3 cursor-pointer">
                 <input
                   type="radio"
-                  name="condition" // 👈 Same name for radio group
+                  name="condition"
                   value="Used"
-                  checked={overview.condition === "Used"} // 👈 CHECK AGAINST overview.condition
-                  onChange={(e) => handleOverviewChange(e)} // 👈 Use handleOverviewChange
+                  checked={overview.condition === "Used"}
+                  onChange={(e) => handleOverviewChange(e)}
                   className="w-4 h-4 text-purple-600 focus:ring-purple-500"
                 />
                 <span className="text-sm font-medium text-slate-700">Used</span>
@@ -550,6 +636,7 @@ function ListingForm({
             </div>
           </div>
         </div>
+
         {/* Overview */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -619,6 +706,7 @@ function ListingForm({
             </div>
           </div>
         </div>
+
         {/* Fuel Economy */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -645,6 +733,7 @@ function ListingForm({
             ))}
           </div>
         </div>
+
         {/* Measurements */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -671,13 +760,14 @@ function ListingForm({
             ))}
           </div>
         </div>
+
         {/* Safety Features */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
             <Shield className="w-5 h-5 text-[#7800B0]" />
             <h3 className="text-lg font-semibold text-slate-900">Safety Features</h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               "ABS Brakes",
               "Curtain Airbags",
@@ -688,7 +778,10 @@ function ListingForm({
               "Blind Spot Monitoring",
               "Passenger Airbag",
             ].map((item) => (
-              <label key={item} className="flex items-center gap-3 cursor-pointer p-3 rounded-lg hover:bg-white transition-colors">
+              <label
+                key={item}
+                className="flex items-center gap-3 cursor-pointer p-3 rounded-lg hover:bg-white transition-colors"
+              >
                 <input
                   type="checkbox"
                   value={item}
@@ -701,6 +794,7 @@ function ListingForm({
             ))}
           </div>
         </div>
+
         {/* Options */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -721,6 +815,7 @@ function ListingForm({
             />
           </div>
         </div>
+
         {/* History */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -762,6 +857,7 @@ function ListingForm({
             </div>
           </div>
         </div>
+
         {/* Safety Ratings */}
         <div className="bg-slate-50 rounded-xl p-6">
           <div className="flex items-center gap-3 mb-6">
@@ -782,12 +878,13 @@ function ListingForm({
                   name={String(name)}
                   value={String(value)}
                   onChange={handler as any}
-                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-blacknp"
+                  className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
                 />
               </div>
             ))}
           </div>
         </div>
+
         {/* Actions */}
         <div className="flex justify-end gap-4 pt-6 border-t border-slate-200">
           <button
@@ -800,15 +897,22 @@ function ListingForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 disabled:from-slate-400 disabled:to-slate-500 text-white font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:cursor-not-allowed"
+            className="bg-[#7800B0] hover:bg-transparent border-2 border-[#7800B0] hover:text-[#7800B0] disabled:from-slate-400 disabled:to-slate-500 text-white font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all disabled:cursor-not-allowed duration-300"
           >
-            {isSubmitting ? (isEdit ? "Updating Listing..." : "Creating Listing...") : isEdit ? "Update Listing" : "Create Listing"}
+            {isSubmitting
+              ? isEdit
+                ? "Updating Listing..."
+                : "Creating Listing..."
+              : isEdit
+              ? "Update Listing"
+              : "Create Listing"}
           </button>
         </div>
       </form>
     </div>
   );
 }
+
 /* ============================================================================
    Listing Table with inline accordion that renders the SAME ListingForm
    ========================================================================== */
@@ -824,6 +928,7 @@ function DealerListingTable({
   onReload: () => Promise<void>;
 }) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
   if (loadingListings) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -831,6 +936,7 @@ function DealerListingTable({
       </div>
     );
   }
+
   if (listings.length === 0) {
     return (
       <div className="text-center py-12">
@@ -840,6 +946,7 @@ function DealerListingTable({
       </div>
     );
   }
+
   return (
     <div className="overflow-x-auto">
       <table className="w-full">
@@ -856,13 +963,14 @@ function DealerListingTable({
           {listings.map((listing) => {
             const id = String(listing.id);
             const isOpen = expandedId === id;
-            // --- FIX FOR IMAGE DISPLAY ---
+
             // Use mainImage if exists, else fall back to images[0], else placeholder
             const mainImageToShow =
               listing.mainImage ||
               (Array.isArray(listing.images) && listing.images.length > 0
                 ? listing.images[0]
                 : "/placeholder.svg?height=48&width=64&query=car");
+
             return (
               <FragmentRow key={id}>
                 <tr className="border-b border-slate-100 hover:bg-slate-50">
@@ -929,6 +1037,7 @@ function DealerListingTable({
                     </div>
                   </td>
                 </tr>
+
                 {isOpen && (
                   <tr className="border-b border-slate-200">
                     <td colSpan={5} className="bg-slate-50">
@@ -956,10 +1065,12 @@ function DealerListingTable({
     </div>
   );
 }
+
 // Helper component to satisfy React's "unique key" when rendering sibling rows
 function FragmentRow({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
+
 /* ============================================================================
    Page
    ========================================================================== */
@@ -967,13 +1078,17 @@ export default function ListingManagement() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [listings, setListings] = useState<any[]>([]);
   const [loadingListings, setLoadingListings] = useState(true);
+
   const loadListings = async () => {
     setLoadingListings(true);
     try {
       const res = await fetchMyListings();
       setListings(res);
     } catch (e: any) {
-      if (typeof window !== "undefined" && e.message?.toLowerCase().includes("unauthorized")) {
+      if (
+        typeof window !== "undefined" &&
+        e.message?.toLowerCase().includes("unauthorized")
+      ) {
         window.location.href = "/Auth/login";
         return;
       }
@@ -982,9 +1097,11 @@ export default function ListingManagement() {
       setLoadingListings(false);
     }
   };
+
   useEffect(() => {
     loadListings();
   }, []);
+
   const handleDeleteListing = async (listingId: string) => {
     try {
       await deleteListing(String(listingId));
@@ -998,6 +1115,7 @@ export default function ListingManagement() {
       }
     }
   };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -1018,7 +1136,8 @@ export default function ListingManagement() {
             Add New Listing
           </button>
         </div>
-        {/* CREATE form (same UI) */}
+
+        {/* CREATE form */}
         {showCreateForm && (
           <ListingForm
             mode="create"
@@ -1029,6 +1148,7 @@ export default function ListingManagement() {
             }}
           />
         )}
+
         {/* Listings block */}
         <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
           <div className="p-6 border-b border-slate-200">
@@ -1047,6 +1167,7 @@ export default function ListingManagement() {
               </button>
             </div>
           </div>
+
           <div className="p-6">
             <DealerListingTable
               listings={listings}

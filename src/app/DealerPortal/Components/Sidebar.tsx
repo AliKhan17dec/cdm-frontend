@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Button from "@/components/Button";
 import { Search } from "lucide-react";
@@ -16,7 +16,7 @@ const navigationItems = [
   { name: "Instant Cash Offers", link: "/AdminPanel/InstantCashOffers" },
   { name: "Dealer Management", link: "/AdminPanel/DealerManagement" },
   { name: "Role Management", link: "/AdminPanel/RoleManagement" },
-  { name: "Monetization", link: "/AdminPanel/Monetization" }
+  { name: "Monetization", link: "/AdminPanel/Monetization" },
   // Add more navigation items here as needed
 ];
 
@@ -53,19 +53,21 @@ const SideBar = () => {
             const isActive = pathname === item.link; // Check if the current route matches the item's link
             return (
               <Link href={item.link} key={index} passHref>
-  <div
-    className={`flex items-center gap-3 px-3 py-2 text-gray-300 rounded-lg cursor-pointer ${
-      isActive ? "bg-[rgba(120,0,176,0.50)]" : "hover:bg-slate-700"
-    }`}
-  >
-    <div
-      className={`w-4 h-4 rounded ${
-        isActive ? "bg-[#7800B0]" : "bg-gray-500"
-      }`}
-    ></div>
-    <span className="text-[12px]">{item.name}</span>
-  </div>
-</Link>
+                <div
+                  className={`flex items-center gap-3 px-3 py-2 text-gray-300 rounded-lg cursor-pointer ${
+                    isActive
+                      ? "bg-[rgba(120,0,176,0.50)]"
+                      : "hover:bg-slate-700"
+                  }`}
+                >
+                  <div
+                    className={`w-4 h-4 rounded ${
+                      isActive ? "bg-[#7800B0]" : "bg-gray-500"
+                    }`}
+                  ></div>
+                  <span className="text-[12px]">{item.name}</span>
+                </div>
+              </Link>
             );
           })}
         </div>
