@@ -18,6 +18,8 @@ type Props = {
   daysOnMarket?: [number, number]; // NEW: [minDays, maxDays] (maxDays==1000 means 1000+)
   gasMpg?: [number, number];
   nhtsaRatings?: string[];
+  exteriorColors?: string[];
+  interiorColors?: string[];
 };
 
 const dealIconMap: Record<string, string> = {
@@ -54,6 +56,88 @@ function normalizeMake(value: unknown): string | null {
   if (typeof value !== "string") return null;
   return value.trim().toLowerCase();
 }
+
+// Normalize a user/prop color key to a canonical key
+function normalizeColorKey(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  return value.trim().toLowerCase().replace(/\s+|-/g, "");
+}
+
+// Map a raw listing color string to a canonical key
+function colorLabelToKey(value: string): string | null {
+  const v = value.toLowerCase();
+  if (v.includes("black") || v === "blk") return "black";
+  if (v.includes("white") || v.includes("off white") || v.includes("offwhite")) return "white";
+  if (v.includes("silver")) return "silver";
+  if (v.includes("gray") || v.includes("grey")) return "gray";
+  if (v.includes("blue")) return "blue";
+  if (v.includes("brown")) return "brown";
+  if (v.includes("gold")) return "gold";
+  if (v.includes("green")) return "green";
+  if (v.includes("orange")) return "orange";
+  if (v.includes("pink")) return "pink";
+  if (v.includes("purple")) return "purple";
+  if (v.includes("red")) return "red";
+  if (v.includes("teal") || v.includes("aqua") || v.includes("turquoise")) return "teal";
+  if (v.includes("yellow")) return "yellow";
+  if (v.includes("unknown") || v.includes("n/a") || v.includes("na")) return "unknown";
+  return null;
+}
+
+// Try to read exterior color from different fields in a listing
+function getListingExteriorColor(c: any): string | null {
+  const candidates: unknown[] = [
+    c?.exteriorColor,
+    c?.exteriorcolour,
+    c?.color,
+    c?.colour,
+    c?.exterior?.color,
+    c?.paint,
+    c?.paintColor,
+    c?.bodyColor,
+    c?.details?.exteriorColor,
+    c?.title,
+    c?.subtitle,
+    c?.description
+  ];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    if (typeof raw === "string") {
+      const key = colorLabelToKey(raw) || normalizeColorKey(raw);
+      if (key) return key;
+    }
+  }
+  return null; // treat as unknown if nothing found
+}
+
+// Try to read interior color from different fields in a listing
+function getListingInteriorColor(c: any): string | null {
+  const candidates: unknown[] = [
+    c?.interiorColor,
+    c?.interiorcolour,
+    c?.interior?.color,
+    c?.upholstery,
+    c?.seatColor,
+    c?.cabinColor,
+    c?.details?.interiorColor,
+    c?.interior,      // sometimes raw string
+    c?.description,   // last resort
+    c?.title,
+    c?.subtitle,
+  ];
+
+  for (const raw of candidates) {
+    if (!raw) continue;
+    if (typeof raw === "string") {
+      const key = colorLabelToKey(raw) || normalizeColorKey(raw);
+      if (key) return key;
+    }
+  }
+  return null; // treat as unknown if nothing found
+}
+
+
 
 // NEW helper: safely parse numbers from strings like "30 MPG" or "30 (combined)"
 function parseNumeric(value: unknown): number | null {
@@ -141,6 +225,8 @@ export default function CarCardGrid({
   daysOnMarket,
   gasMpg,
   nhtsaRatings,
+  exteriorColors,
+  interiorColors,
 }: Props) {
   const [carListings, setCarListings] = useState<CarListing[]>([]);
   const [loading, setLoading] = useState(true);
@@ -194,6 +280,9 @@ export default function CarCardGrid({
     const selectedMakes = new Set((makes ?? []).map((m) => normalizeMake(m) || ""));
     const selectedDoors = new Set(doors ?? []);
     const selectedDeals = new Set(deals ?? []); // exact labels: "Great Deal", etc.
+    const selectedColors = new Set((exteriorColors ?? []).map((k) => normalizeColorKey(k) || ""));
+    const selectedInterior = new Set((interiorColors ?? []).map((k) => normalizeColorKey(k) || ""));
+
 
     return carListings.filter((c) => {
       // mileage
@@ -236,6 +325,18 @@ export default function CarCardGrid({
         const dealLabel = (c as any).deal; // strings like "Good Deal"
         if (!dealLabel || !selectedDeals.has(dealLabel)) return false;
       }
+
+// exterior color (NEW)
+if (selectedColors.size > 0) {
+  const carColorKey = getListingExteriorColor(c) || "unknown";
+  if (!selectedColors.has(carColorKey)) return false;
+}
+
+// interior color (NEW)
+if (selectedInterior.size > 0) {
+  const carInteriorKey = getListingInteriorColor(c) || "unknown";
+  if (!selectedInterior.has(carInteriorKey)) return false;
+}
 
       // photos (NEW)
       if (photosOnly) {
@@ -289,7 +390,7 @@ export default function CarCardGrid({
 
       return true;
     });
-  }, [carListings, mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings]);
+  }, [carListings, mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings, exteriorColors, interiorColors]);
 
   const totalPages = Math.ceil(filteredListings.length / CARDS_PER_PAGE);
 
@@ -301,7 +402,7 @@ export default function CarCardGrid({
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings]);
+  }, [mileageMax, yearRange, transmissions, makes, doors, deals, photosOnly, daysOnMarket, gasMpg, nhtsaRatings, exteriorColors, interiorColors]);
 
   useEffect(() => {
     if (currentPage > totalPages) {

@@ -54,6 +54,9 @@ export default function CarMarketplace() {
   const [daysOnMarket, setDaysOnMarket] = useState<[number, number]>([1, 1000]);
   const [gasMpg, setGasMpg] = useState<[number, number]>([9, 131]);
   const [nhtsaRatings, setNhtsaRatings] = useState<string[]>([]);
+  const [exteriorColors, setExteriorColors] = useState<string[]>([]);
+  const [interiorColors, setInteriorColors] = useState<string[]>([]);
+
 
 
 
@@ -194,8 +197,8 @@ export default function CarMarketplace() {
           onChange={setYearRange}
           />
           <OnlineShoppingOptions />
-          <ExteriorColorFilter />
-          <InteriorColorFilter />
+          <ExteriorColorFilter value={exteriorColors} onChange={setExteriorColors}/>
+          <InteriorColorFilter value={interiorColors} onChange={setInteriorColors}/>
           <Transmission value={transmissions} onChange={setTransmissions}/>
           <Make value={makes} onChange={setMakes}/>
           <FuelType />
@@ -236,7 +239,7 @@ export default function CarMarketplace() {
         </div>
 
         {/* Car Listings Grid */}
-        <CarCardGrid mileageMax={mileageMax} yearRange={yearRange} transmissions={transmissions} makes={makes} doors={doors} deals={dealRatings} photosOnly={hideNoPhotos} daysOnMarket={daysOnMarket} gasMpg={gasMpg} nhtsaRatings={nhtsaRatings}/>
+        <CarCardGrid mileageMax={mileageMax} yearRange={yearRange} transmissions={transmissions} makes={makes} doors={doors} deals={dealRatings} photosOnly={hideNoPhotos} daysOnMarket={daysOnMarket} gasMpg={gasMpg} nhtsaRatings={nhtsaRatings} exteriorColors={exteriorColors} interiorColors={interiorColors}/>
 
       </div>
     </div>
